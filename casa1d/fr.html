@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal House</title>
+    <meta name="description" content="Animal House. C'est ce que c'est si ça te plaît.">
+    <link rel="alternate" hreflang="it" href="index.html">
+    <link rel="alternate" hreflang="en" href="en.html">
+    <link rel="alternate" hreflang="fr" href="fr.html">
+    <meta name="theme-color" content="#0b0b1a">
+    <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script>document.documentElement.classList.add("js");</script>
+    <style>
+        html, body { background: #0b0b1a; color: #eaddcf; }
+    </style>
+    <style type="text/tailwindcss">
+        @theme {
+            --color-night: #0b0b1a;
+            --color-cream: #eaddcf;
+            --color-tan: #bda88e;
+            --color-orange: #d65d0e;
+            --color-ink: #3e3228;
+            --color-bulb: #ffeba1;
+            --font-sans: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+
+        html { scroll-behavior: smooth; color-scheme: dark; }
+        body { font-family: "DM Mono", ui-monospace, monospace; }
+
+        ::selection { background: #d65d0e; color: #eaddcf; }
+
+        :focus-visible {
+            outline: 2px solid #d65d0e;
+            outline-offset: 3px;
+        }
+
+        #casa, #manifesto, #roster, #party, #contatto { scroll-margin-top: 4.5rem; }
+        .room { scroll-margin-top: 7.5rem; }
+
+        @keyframes logo-in {
+            from { opacity: 0; transform: scale(0.86); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes logo-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes fade-up {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: none; }
+        }
+        @keyframes cue {
+            0%, 100% { transform: scaleY(0.45); opacity: 0.35; }
+            50% { transform: scaleY(1); opacity: 1; }
+        }
+
+        .logo-in { animation: logo-in 1.1s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .logo-float { animation: logo-float 5.5s ease-in-out 1.1s infinite; }
+        .enter { animation: fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .enter-late { animation-delay: 0.28s; }
+        .enter-later { animation-delay: 0.5s; }
+        .cue-line {
+            transform-origin: top;
+            animation: cue 1.8s ease-in-out infinite;
+        }
+
+        .js .reveal {
+            opacity: 0;
+            translate: 0 16px;
+            transition: opacity 0.7s ease, translate 0.7s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+        }
+        .js .reveal.in { opacity: 1; translate: 0 0; }
+        .js article.reveal.in:hover {
+            translate: 0 -0.25rem;
+            border-color: #d65d0e;
+        }
+
+        #nav.is-stuck {
+            background: rgb(11 11 26 / 0.92);
+            border-bottom: 1px solid rgb(189 168 142 / 0.4);
+            backdrop-filter: blur(12px);
+        }
+
+        .room-index, .nav-scroll { scrollbar-width: none; }
+        .room-index::-webkit-scrollbar, .nav-scroll::-webkit-scrollbar { display: none; }
+        .room-link { color: #eaddcf; opacity: 0.7; }
+        .room-link:hover,
+        .room-link.is-active { color: #d65d0e; opacity: 1; }
+
+        .party-word {
+            display: inline-block;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        .party-word.is-out { opacity: 0; transform: translateY(-0.35em); }
+
+        #party {
+            background-image: radial-gradient(rgb(62 50 40 / 0.045) 0.7px, transparent 0.7px);
+            background-size: 4px 4px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .logo-in, .logo-float, .enter, .cue-line { animation: none; }
+            .js .reveal, .party-word { opacity: 1; translate: none; transform: none; transition: none; }
+        }
+    </style>
+</head>
+<body class="bg-night text-cream antialiased">
+    <header id="nav" class="fixed inset-x-0 top-0 z-50 h-14 transition-colors">
+        <div class="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-5">
+            <a href="#casa" class="shrink-0 rounded-full" aria-label="Animal House">
+                <img src="../assets/images/logo2.png" alt="" class="h-9 w-9 rounded-full object-cover" width="36" height="36">
+            </a>
+            <div class="flex min-w-0 items-center gap-3 sm:gap-6">
+                <nav class="nav-scroll flex min-w-0 items-center gap-3 overflow-x-auto text-[0.68rem] uppercase tracking-[0.14em] sm:gap-5 sm:text-xs sm:tracking-[0.18em]" aria-label="Sections">
+                    <a href="#casa" class="shrink-0 hover:text-orange">Maison</a>
+                    <a href="#roster" class="shrink-0 hover:text-orange">Roster</a>
+                    <a href="#party" class="shrink-0 hover:text-orange">Party</a>
+                    <a href="#contatto" class="shrink-0 hover:text-orange">Contact</a>
+                </nav>
+                <nav class="flex shrink-0 items-center gap-1.5 border-l border-tan/40 pl-3 text-[0.68rem] tracking-[0.14em] sm:pl-5 sm:text-xs" aria-label="Langue">
+                    <a href="index.html" lang="it" class="hover:text-orange">IT</a>
+                    <span class="text-tan" aria-hidden="true">/</span>
+                    <a href="en.html" lang="en" class="hover:text-orange">EN</a>
+                    <span class="text-tan" aria-hidden="true">/</span>
+                    <a href="fr.html" lang="fr" class="text-orange" aria-current="page">FR</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="casa" class="relative flex min-h-svh flex-col items-center justify-center px-5 pt-14 pb-16">
+            <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(214,93,14,0.2),transparent_58%)]" aria-hidden="true"></div>
+            <div class="logo-float relative">
+                <img src="../assets/images/logo2.png" alt="Animal House" class="logo-in h-auto max-h-[46svh] w-auto max-w-[min(78vw,26rem)]" width="523" height="484">
+            </div>
+            <p class="enter enter-late relative mt-8 max-w-xl text-center text-sm uppercase tracking-[0.22em] text-cream sm:text-base">
+                C'est ce que c'est si ça te plaît
+            </p>
+            <a href="#manifesto" class="enter enter-later absolute bottom-8 flex flex-col items-center gap-3 text-[0.65rem] uppercase tracking-[0.28em] text-tan" aria-label="Aller au manifeste">
+                <span class="cue-line block h-8 w-px bg-cream/80"></span>
+            </a>
+        </section>
+
+        <section id="manifesto" class="mx-auto max-w-3xl px-5 py-24 md:py-32">
+            <p class="reveal text-xs uppercase tracking-[0.28em] text-orange">La maison</p>
+            <div class="mt-8 space-y-6 text-lg leading-relaxed md:text-xl">
+                <p class="reveal text-2xl leading-snug text-cream md:text-3xl" style="transition-delay: 40ms">
+                    Il n'y a pas de place pour les exégèses, ni pour les comités d'accueil.
+                </p>
+                <p class="reveal" style="transition-delay: 80ms">
+                    <span class="text-orange">ANIMAL HOUSE</span> ne s'explique pas : on la subit, ou on l'habite.
+                </p>
+                <p class="reveal" style="transition-delay: 120ms">
+                    C'est l'acte brut d'exister, avant que la culture n'arrive pour redresser les pieds des chaises.
+                </p>
+                <p class="reveal" style="transition-delay: 160ms">
+                    Un besoin purement biologique, une agrégation spontanée d'âmes qui se sont reniflées dans le noir et ont décidé, par droit d'instinct, de faire meute.
+                </p>
+            </div>
+            <ul class="mt-12 flex flex-wrap gap-3">
+                <li class="reveal rounded-full border border-tan px-4 py-2 text-xs uppercase tracking-[0.18em] text-bulb" style="transition-delay: 40ms">Liens réels</li>
+                <li class="reveal rounded-full border border-tan px-4 py-2 text-xs uppercase tracking-[0.18em] text-bulb" style="transition-delay: 100ms">Coopération féroce</li>
+                <li class="reveal rounded-full border border-tan px-4 py-2 text-xs uppercase tracking-[0.18em] text-bulb" style="transition-delay: 160ms">Identité sauvage</li>
+            </ul>
+        </section>
+
+        <section id="roster" class="pb-8 md:pb-16">
+            <div class="mx-auto max-w-6xl px-5 pt-8 md:pt-16">
+                <p class="reveal text-xs uppercase tracking-[0.28em] text-orange">Roster</p>
+                <h2 class="reveal mt-4 max-w-3xl text-3xl uppercase leading-tight md:text-5xl">Projets présents dans la maison</h2>
+            </div>
+            <div id="room-index" class="sticky top-14 z-30 mt-8 border-y border-tan/30 bg-night/90 backdrop-blur"></div>
+            <div id="rooms" class="mx-auto max-w-6xl px-5"></div>
+        </section>
+
+        <section id="party" class="bg-cream text-ink">
+            <div class="mx-auto max-w-6xl px-5 py-24 md:py-32">
+                <p class="reveal text-xs uppercase tracking-[0.28em] text-orange">Animal House Party</p>
+                <p class="reveal mt-4 max-w-xl text-sm leading-relaxed md:text-base">
+                    Projet électroacoustique d'improvisation collective en masque d'animal
+                </p>
+                <h2 class="reveal mt-10 text-3xl leading-none md:text-5xl lg:text-6xl">
+                    <span class="uppercase">Animal House Party</span>
+                    est
+                    <span id="party-word" class="party-word italic text-orange">altérée</span>.
+                </h2>
+
+                <div class="reveal mt-12 overflow-hidden rounded-2xl border-2 border-tan bg-ink shadow-[0_18px_50px_rgba(62,50,40,0.18)]">
+                    <iframe
+                        id="party-video"
+                        class="aspect-video w-full"
+                        title="Vidéo provisoire d'Animal House Party"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen></iframe>
+                </div>
+                <p class="reveal mt-3 text-xs uppercase tracking-[0.18em] text-ink/60">Vidéo provisoire</p>
+
+                <div class="mt-14 max-w-2xl space-y-6 text-base leading-relaxed md:text-lg">
+                    <p class="reveal">
+                        Ce n'est pas une scène pour les reprises, c'est un port de terre et de pur passage. On entre masqués en bêtes, chacun déformé à sa manière, aucune ligne écrite, aucun canevas à respecter. Le masque ici ne cache pas : il dénude. Il ruine la fiction civile et révèle le nerf à vif, la plume, le bec, le croc. Rien n'est préparé, parce que le calcul nous dégoûte. Seul règne le culte honnête, le « comme ça vient ».
+                    </p>
+                    <p class="reveal text-2xl leading-snug md:text-4xl">
+                        S'il y a le chaos, alors nous sommes vivants. Si c'est parfait, nous avons échoué.
+                    </p>
+                    <p class="reveal">
+                        Nous soignons nos espèces rares comme le dernier avant-poste contre l'anesthésie du monde. Nous exportons l'Animal House Party partout où il y a un plancher à faire trembler, poussant dans la mêlée les esprits qui nous ont touchés en chemin. Aucune morale, aucun genre, aucune transaction. Si vous cherchez le calme, vous vous êtes trompés de numéro. Si vous cherchez l'habitat de votre délire, vous êtes à la maison.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contatto" class="bg-night text-cream">
+        <div class="mx-auto flex max-w-6xl flex-col gap-12 px-5 py-20 md:flex-row md:items-end md:justify-between">
+            <div>
+                <p class="text-xs uppercase tracking-[0.28em] text-tan">Contact</p>
+                <div class="mt-6 flex flex-col gap-6">
+                    <a href="https://www.instagram.com/animalhou_se/" target="_blank" rel="noopener noreferrer" class="group">
+                        <span class="block text-2xl uppercase tracking-wide group-hover:text-orange md:text-3xl">Instagram</span>
+                    </a>
+                    <a href="mailto:mail@animalhouselab.art" class="group">
+                        <span class="block text-2xl uppercase tracking-wide group-hover:text-orange md:text-3xl">Mail</span>
+                        <span class="mt-1 block text-sm normal-case tracking-normal text-tan">mail@animalhouselab.art</span>
+                    </a>
+                </div>
+            </div>
+            <a href="../index.html" class="text-xs uppercase tracking-[0.22em] text-tan hover:text-orange">La maison</a>
+        </div>
+    </footer>
+
+    <script src="roster.js" defer></script>
+</body>
+</html>
