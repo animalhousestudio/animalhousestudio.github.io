@@ -40,3 +40,11 @@ export const MUSIC_MONOLITH_PLACEMENT = Object.freeze({
   z: LANDING_Z - monolithForward / WORLD_SCALE,
   yaw: Math.atan2(monolithLeft, monolithForward),
 });
+
+// Beside the monolith, on its local right, clear of the screen and the hull.
+const goatSideMetres = 1.35;
+export const GOAT_HEAD_MAN_PLACEMENT = Object.freeze({
+  x: MUSIC_MONOLITH_PLACEMENT.x + Math.cos(MUSIC_MONOLITH_PLACEMENT.yaw) * goatSideMetres / WORLD_SCALE,
+  z: MUSIC_MONOLITH_PLACEMENT.z - Math.sin(MUSIC_MONOLITH_PLACEMENT.yaw) * goatSideMetres / WORLD_SCALE,
+  yaw: MUSIC_MONOLITH_PLACEMENT.yaw,
+});

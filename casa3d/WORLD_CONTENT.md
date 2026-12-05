@@ -155,6 +155,16 @@ Allontanarsi dal
 monolite lascia l'audio in riproduzione. Sala informazioni e ritorno
 riprendono disco, traccia, posizione, modalità e stato dalla sessione.
 `?review&view=monolith` porta di fronte al pannello.
+A circa 1,35 m sul lato del monolite, fuori dallo scafo e dalla zona del
+pulsante Play, sta un uomo con testa di capra bianca, corna ad anelli,
+maglietta scura e pantaloni lunghi da yoga con una fascia ocra alla caviglia.
+La radice `ArrivalGoatMan` (`arrival-goat-man`) è residente in
+`outdoor:arrival` e tenuta fuori dal batch del giardino. Il collider è un
+parallelepipedo invisibile creato subito. L'aspetto è il GLB facoltativo
+`goat-man` ([sorgente Blender](art/goat-man-v01/README.md)), richiesto dopo il
+caricamento del mondo; se manca resta solo il collider. La clip `Idle` di
+3,2 s respira, sposta il peso e muove capo e orecchie. Con
+`prefers-reduced-motion` resta ferma. Non cammina e non ha interazioni.
 
 Dopo **ATTERRA**, il volo di 14 secondi attraversa banchi densi blu, turchesi, magenta e gialli. Cinque bengala bianchi e oro accompagnano la discesa. Il getto più alto è verticale al centro, con due coppie che si aprono ai lati. Ciascun getto parte dal bordo inferiore e conserva una base rossa con scintille dello stesso colore. I riccioli del fumo cambiano forma lungo il percorso. I bengala perdono pressione, scoppiettano e lasciano cadere le ultime braci mentre il fumo si dirada. Dietro la casa si aprono 32 scoppi di scintille e scie che si spengono prima della frenata sopra il vialetto.
 Ogni gruppo di effetti libera le proprie risorse al termine della sua fase.

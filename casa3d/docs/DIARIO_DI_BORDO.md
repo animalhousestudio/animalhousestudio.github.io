@@ -20,6 +20,89 @@ e [WORLD_CONTENT.md](../WORLD_CONTENT.md); l'inventario in
 - Aggiornare registro/stato/guide se cambiano. Non riscrivere risultati storici
   come nuove misure: aggiungere una voce che li supera e rimandare ad essa.
 
+## 2026-12-05 - CAPRA-ARRIVO-V02 - Uomo capra modellato in Blender
+
+**Implementato.** Subagente Opus 5.5 per il modello, integrazione nel runtime
+a parte. Le primitive di `CAPRA-ARRIVO` (22 mesh, 7 materiali, 1.672
+triangoli) sembravano un giocattolo. Sono sostituite da
+[goat-man-v01](../art/goat-man-v01/README.md): una mesh scuoiata su 22 ossa,
+un materiale, un atlante JPEG 1024 × 1024 e la sola clip `Idle` di 3,2 s,
+generati da script con Blender 5.2.5 LTS. Il GLB ha 11.914 triangoli e pesa
+698.332 byte. `ArrivalGoatMan` conserva collocazione, quota, scala,
+`streamingBoundary` e lo scafo invisibile, che viene creato subito e resta
+l'unico collider. Il modello è facoltativo:
+- ha un proprio `LoadingManager`;
+- viene richiesto entro 90 m solo dopo il caricamento del mondo;
+- viene compilato con `prepareVisual` prima di comparire;
+- se il caricamento fallisce resta solo lo scafo.
+
+Il mixer avanza a massimo 30 Hz solo in campo entro 40 m. Si ferma in volo,
+sott'acqua e a pagina nascosta, e con movimento ridotto tiene il primo
+fotogramma. I bounds locali coprono l'ingombro animato. Registrato come asset
+`goat-man`.
+
+**Verificato.**
+- `node --test test/*.test.mjs`: 281 test superati, sette per l'uomo capra.
+- `node casa3d/art/goat-man-v01/measure.mjs` riproduce hash e conteggi del
+  manifest. L'ingombro animato arriva a 0,9728 m dal centro di culling, entro
+  il raggio di 1,05 m.
+- In `?review&view=monolith` il modello si carica e la clip avanza. Con il
+  modello presente la scena passa da 914 a 915 chiamate e da 1.173.274 a
+  1.185.188 triangoli. [Prima](../art/goat-man-v01/prima/monolith.png) ·
+  [dopo](../art/goat-man-v01/dopo/monolith.png) ·
+  [da vicino](../art/goat-man-v01/dopo/in-gioco.png).
+
+**Da verificare.** Tempi CPU/GPU e costo delle ombre su dispositivi reali.
+Comparsa del modello durante il primo atterraggio su rete lenta. Limiti
+visivi annotati nel pacchetto: dita semplici, cucitura tra torso e gambe
+visibile da dietro, spalle un po' imbottite.
+
+## 2026-11-20 - CAPRA-ARRIVO - Uomo con testa di capra accanto al monolite
+
+**Implementato.** Nessun modello di capra nel progetto: `ArrivalGoatMan` è
+costruito in metri in `src/rooms/goatHeadMan.mjs` e posato 1,35 m sul fianco
+del monolite, piedi sulla quota del terreno, scala `1 / WORLD_SCALE`. Testa
+bianca, maglietta scura, pantaloni lunghi con fascia ocra. Ondeggia in circa
+3,2 s e si ferma con il resto degli arrivi (avvio, atterraggio, sott'acqua,
+scheda nascosta) e con `prefers-reduced-motion`. Collider solo lo scafo
+invisibile. `streamingBoundary` lo tiene fuori dal batch del giardino.
+Registrato come `arrival-goat-man` in `outdoor:arrival`.
+
+**Verificato.** `node --test test/goatHeadMan.test.mjs`: due test superati
+(fianco a 1,35 m, piedi sulla quota, solo lo scafo collide, l'idle muove la
+testa e `prefers-reduced-motion` la ferma). In `?review&view=monolith` la
+radice è in scena, davanti alla camera, e l'idle ha già inclinato la testa.
+
+**Da verificare.** Aspetto a occhio nella stessa vista: il fotogramma non è
+uscito perché la pagina rilascia il contesto GL su `pagehide`.
+
+## 2026-11-20 - ORSO-CARICAMENTO - Orso visibile solo a modello pronto
+
+**Implementato.** `FirstPersonBear` resta nascosto finché il GLB, il respiro,
+le zampe e il passo sono pronti. Lo splash lo attende già insieme al mondo.
+Durante la compilazione GPU, dietro il video, il corpo viene incluso e poi
+nascosto di nuovo fino all'atterraggio.
+
+**Verificato.** Controllo sul sorgente. La suite del passo non copre questa
+visibilità.
+
+**Da verificare.** Nessun lampo dell'orso prima di ATTERRA e nessun scatto
+quando compare a fine volo.
+
+## 2026-11-20 - ORSO-PASSO - Piedi alternati in cammino
+
+**Implementato.** Il clip dell'orso è solo il respiro `Idle_Hold_Review`.
+Durante il passo a terra, `src/player/bearWalk.mjs` piega coscia, stinco e
+piede, con sinistra e destra a mezzo ciclo di distanza. La zampa libera
+oscilla in fase opposta; lecca-lecca e tazza restano fermi. Il ciclo dura
+3,45 m, circa mezzo secondo a 7,6 m/s. Giostra, nuoto e jetpack non usano
+questo passo.
+
+**Verificato.** `node --test test/bearWalk.test.mjs`: tre test superati
+(piedi opposti, zampa occupata ferma, ritorno all'idle da fermo).
+
+**Da verificare.** Passo sul telefono e con lo sguardo verso i piedi.
+
 ## 2026-11-20 - GIOSTRA-CARRELLI-ROSSI - Carrozzeria e stazione
 
 **Implementato.** Codex. Scocca affusolata rosso laccato, abitacoli aperti,

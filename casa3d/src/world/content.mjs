@@ -21,6 +21,7 @@ export const WORLD_CONTENT = Object.freeze([
   { id: 'landing-mug', root: 'LandingMug', zone: Z.ASTEROID, kind: 'structure' },
   { id: 'landing-jetpack', root: 'LandingJetpack', zone: Z.ARRIVAL, kind: 'structure' },
   { id: 'music-monolith', root: 'MusicMonolith', zone: Z.ARRIVAL, kind: 'structure', asset: 'music-monolith' },
+  { id: 'arrival-goat-man', root: 'ArrivalGoatMan', zone: Z.ARRIVAL, kind: 'structure', asset: 'goat-man' },
   { id: 'chocolate-fountain', root: 'ChocolateTritonFountain', zone: Z.ASTEROID, kind: 'decoration', asset: 'fountain' },
   { id: 'crashed-ufo', root: 'CrashedUFO', zone: Z.ASTEROID, kind: 'decoration' },
   { id: 'landing-keyboard', root: 'AsteroidKeyboard', zone: Z.ARRIVAL, kind: 'decoration' },

@@ -1,0 +1,99 @@
+{
+  "asset": "goat-man-v01",
+  "blender": "5.2.5 LTS",
+  "source": {
+    "path": "casa3d/art/goat-man-v01/GoatMan_v01.blend",
+    "sha256": "ea3b7ac6bfd1926f3a469bb8146c528c2fe4c5752ff4b037c6eb8c48f5205e2f"
+  },
+  "atlas": {
+    "path": "casa3d/art/goat-man-v01/atlante.jpg",
+    "sha256": "4d75ab3ea377f17fcaacd549a9e07e1a1817bb0d8274f84f16dd8916270759c3"
+  },
+  "glb": {
+    "path": "casa3d/src/assets/models/props/goat-man.glb",
+    "sha256": "dc99ed654c86374eb0ac0a2c3864a5ec0327bf7a1083bd997936ca1a351425bc",
+    "bytes": 698332
+  },
+  "sceneRoots": [
+    "GoatMan"
+  ],
+  "meshNodes": [
+    "GoatMan_Body"
+  ],
+  "primitives": 1,
+  "triangles": 11914,
+  "vertices": 7067,
+  "materials": 1,
+  "textures": [
+    {
+      "name": "GoatMan_Atlas",
+      "mimeType": "image/jpeg",
+      "size": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "vertexColors": "COLOR_0 = occlusione ambientale per vertice (moltiplica l'atlante)",
+  "bones": [
+    "root",
+    "hips",
+    "spine",
+    "chest",
+    "neck",
+    "head",
+    "ear.L",
+    "ear.R",
+    "shoulder.L",
+    "upper_arm.L",
+    "forearm.L",
+    "hand.L",
+    "shoulder.R",
+    "upper_arm.R",
+    "forearm.R",
+    "hand.R",
+    "thigh.L",
+    "shin.L",
+    "foot.L",
+    "thigh.R",
+    "shin.R",
+    "foot.R"
+  ],
+  "boneCount": 22,
+  "clips": [
+    {
+      "name": "Idle",
+      "duration": 3.2
+    }
+  ],
+  "units": "metres",
+  "height_m": 1.8285,
+  "restBounds_m": {
+    "min": [
+      -0.2603,
+      0,
+      -0.1748
+    ],
+    "max": [
+      0.2603,
+      1.8285,
+      0.2089
+    ]
+  },
+  "forward": "+Z",
+  "up": "+Y",
+  "trianglesPerPart": {
+    "head": 3360,
+    "eyes": 560,
+    "horns": 832,
+    "ears": 672,
+    "beard": 294,
+    "neck": 224,
+    "torso": 1500,
+    "sleeves": 640,
+    "arms": 720,
+    "hands": 1160,
+    "legs": 1280,
+    "shoes": 672
+  }
+}

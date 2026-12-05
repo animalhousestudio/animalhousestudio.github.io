@@ -169,10 +169,11 @@ La build corrente carica il volo senza immagini dedicate.
 | Fari e fumo | [asteroidAtmosphere.mjs](../src/rooms/asteroidAtmosphere.mjs) | 70 custodie istanziate, di cui 14 sui montanti alti della giostra, quattro ai lati della casa e 52 per il fumo. Tre SpotLight senza ombre, tre coni e 936 quad di fumo istanziati. Una texture procedurale RGBA 64×64, nessun collider. |
 | Ascensore, videocitofono, jetpack, tazza e sala separata | Contratti e moduli collegati in [WORLD_CONTENT.md](../WORLD_CONTENT.md) | Contenuti costruiti o assemblati nel runtime. Non dedurne il costo o il comportamento dai soli manifest dei GLB; verificare interazioni, timer, risorse aggiuntive e rientro nel mondo. |
 
-## Personaggio animato all'arrivo
+## Personaggi animati all'arrivo
 
 | Asset | Sorgente, stato e conteggi |
 | --- | --- |
+| [goat-man.glb](../src/assets/models/props/goat-man.glb) | [Uomo capra v01, sorgente e prove](../art/goat-man-v01/README.md). Il [manifest](../art/goat-man-v01/runtime-export.json) registra 698.332 byte, 11.914 triangoli, 7.067 vertici, 22 ossa, la sola clip `Idle` da 3,2 s e un materiale con un atlante JPEG 1024 × 1024. In metri, origine ai piedi, scala `1 / WORLD_SCALE` sulla radice `ArrivalGoatMan` (`arrival-goat-man`). Il collider è uno scafo invisibile residente; il GLB non collide. Gli [ingombri animati](../art/goat-man-v01/ingombri.json) arrivano a 0,9728 m dal centro di culling, entro il raggio di 1,05 m. Sostituisce l'ospite di primitive Three.js. |
 | [scimmia-npc.glb](../src/assets/models/props/scimmia-npc.glb) | [Scimmia v03, sorgente e prove](../art/scimmia-npc-v03/README.md). Il [manifest](../art/scimmia-npc-v03/runtime-export.json) registra 730.424 byte, 13.668 triangoli, 21 ossa, quattro clip e un materiale con un atlante JPEG 768 × 1024. Scala `1 / WORLD_SCALE`, caricamento facoltativo al clic su ATTERRA e nessun collider NPC. Gli [ingombri animati](../art/scimmia-npc-v03/ingombri.json) rientrano nella sfera di culling esistente. |
 
 ## Sorgenti in preparazione

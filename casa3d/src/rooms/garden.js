@@ -13,6 +13,8 @@ import { addLynxTemple } from './lynxTemple.mjs';
 import { lynxTempleFootprintContains } from './lynxTempleLayout.mjs';
 import { addLollipopBasket } from './lollipopBasket.mjs';
 import { addMusicMonolith } from './musicMonolith.mjs';
+import { addGoatHeadMan } from './goatHeadMan.mjs';
+import { STATIC_ASSETS } from '../world/assetCatalog.mjs';
 import { addContactBooth } from './contactBooth.mjs';
 import { contactBoothClearing } from './contactBoothLayout.mjs';
 import { scatteredPickupClearing } from './arrivalLayout.mjs';
@@ -115,6 +117,10 @@ export function createGarden({ prepareVisual = async () => {} } = {}){
   g.userData.lynxTempleReady = addLynxTemple(g);
   g.userData.lollipopBasketReady = addLollipopBasket(g);
   g.userData.musicMonolithReady = addMusicMonolith(g);
+  addGoatHeadMan(g, {
+    loadModel: () => new GLTFLoader(new THREE.LoadingManager()).loadAsync(STATIC_ASSETS['goat-man'].url),
+    prepareVisual,
+  });
   g.userData.contactBoothReady = addContactBooth(g);
   g.userData.optimizeStaticGarden = () => {
     const baseline = ['127.0.0.1', 'localhost'].includes(location.hostname) && new URLSearchParams(location.search).has('baseline');

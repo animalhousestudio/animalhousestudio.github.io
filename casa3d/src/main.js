@@ -46,6 +46,7 @@ import { coasterVisualQuality } from './rooms/coasterQuality.mjs';
 import { createCoasterLook } from './player/coasterLook.mjs';
 import { addLandingMug } from './rooms/landingMug.mjs';
 import { MUSIC_MONOLITH_PLACEMENT } from './rooms/arrivalLayout.mjs';
+import { updateGoatHeadMan } from './rooms/goatHeadMan.mjs';
 import { boothReachable, boothContainsVisitor, contactBoothApproach, CONTACT_BOOTH } from './rooms/contactBoothLayout.mjs';
 import { experienceUrl, saveReturnState, takeReturnState } from './contact/navigation.mjs';
 import './contact/contact.css';
@@ -179,6 +180,7 @@ function renderWorld(now = performance.now()) {
 // Rooms (each returns a Group)
 const worldZones = createWorldZones();
 const garden = createGarden({ prepareVisual: model => renderer.compileAsync(model, camera, scene) }); world.add(garden);
+const goatMan = garden.getObjectByName('ArrivalGoatMan');
 const basement = createInterior(0); world.add(basement);
 const kitchen = createInterior(2); world.add(kitchen);
 const upperGallery = createInterior(3); world.add(upperGallery);
@@ -251,7 +253,7 @@ function buildCollisionWorld() {
     delete garden.userData.collisionSource;
   } else colliders.addRoot(exterior);
   for (const room of [basement, kitchen, living, upperGallery, observatory]) colliders.addRoot(room);
-  for (const name of ['ContactBooth', 'AsteroidSurfaceDetails', 'NaturalRocks', 'NaturalTrees', 'RoundStoneLandscape', 'BlenderSoccerPitch', 'LandingBeehive', 'LollipopBasket', 'MusicMonolith', 'ChocolateTritonFountain', 'DeepGardenPond', 'DeepGardenPondExit', 'AsteroidCoaster', 'GardenStage', 'LynxTemple']) {
+  for (const name of ['ContactBooth', 'AsteroidSurfaceDetails', 'NaturalRocks', 'NaturalTrees', 'RoundStoneLandscape', 'BlenderSoccerPitch', 'LandingBeehive', 'LollipopBasket', 'MusicMonolith', 'ArrivalGoatMan', 'ChocolateTritonFountain', 'DeepGardenPond', 'DeepGardenPondExit', 'AsteroidCoaster', 'GardenStage', 'LynxTemple']) {
     const root = garden.getObjectByName(name);
     if (root) colliders.addRoot(root);
   }
@@ -725,9 +727,15 @@ Promise.all([playerBody.ready, asteroidReady, garden.userData.exteriorReady, gar
   worldZones.refreshBounds();
   loadProgress.value = 94;
   // Compile materials behind the opaque video before allowing the first flight.
-  await Promise.all([renderer.compileAsync(scene, camera), renderer.compileAsync(spaceSky.scene, spaceSky.camera),
-    renderer.compileAsync(garden.userData.pond.submergedScene, camera),
-    renderer.compileAsync(garden.userData.coaster.submergedScene, camera)]);
+  // The bear stays hidden until this finishes, so it has to be forced into the compile.
+  playerBody.retainForCompile(true);
+  try {
+    await Promise.all([renderer.compileAsync(scene, camera), renderer.compileAsync(spaceSky.scene, spaceSky.camera),
+      renderer.compileAsync(garden.userData.pond.submergedScene, camera),
+      renderer.compileAsync(garden.userData.coaster.submergedScene, camera)]);
+  } finally {
+    playerBody.retainForCompile(false);
+  }
   renderWorld();
   loadProgress.value = 100;
   await new Promise(resolve => window.setTimeout(resolve, 250));
@@ -1131,6 +1139,11 @@ function animate(){
       catColony?.update(dt, camera, {
         enabled: pondActorsEnabled && !underwater && !rideQuality.active,
         reducedMotion: reducedEffects.matches,
+      });
+      if (goatMan) updateGoatHeadMan(goatMan, dt, camera, {
+        enabled: !bootingScene && !landingIntro && !underwater && !document.hidden,
+        reducedMotion: reducedEffects.matches,
+        preload: arrivalReady,
       });
       // Decide fountain detail using this frame's camera, after movement/arrival.
       garden.userData.animateChocolate?.(now * .001, camera, renderer.domElement.height, !bootingScene && !underwater);

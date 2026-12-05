@@ -1,7 +1,7 @@
 # Stato del progetto e passaggio di consegne
 
-Aggiornato il **12 novembre 2026**, a partire da `7c58fec`, dalle modifiche
-locali del 20 ottobre e dall'integrazione del monolite musicale. La pagina
+Aggiornato il **5 dicembre 2026**, a partire dal checkout del 20 novembre
+e dall'integrazione del passo dell'orso e dell'uomo con testa di capra. La pagina
 descrive il checkout locale.
 
 Per lavorare: [indice](../README.md), [prestazioni](../PERFORMANCE.md),
@@ -18,13 +18,13 @@ le versioni eliminate restano recuperabili nella cronologia Git.
 
 | Area | Stato corrente e riferimento |
 | --- | --- |
-| Organizzazione | 10 zone e 33 collocazioni: `src/world/catalog.mjs` e `content.mjs`. Distinte dal catalogo dei modelli riutilizzabili. |
-| Arrivo | Monolite e jetpack presso il vialetto, stazione della giostra a destra. Cesto, alveare, tazza e cabina occupano radure separate. ATTERRA avvia il [volo nel fumo colorato](../art/arrivo-basi-rosse-v07/README.md) con cinque getti dritti a ventaglio, basi rosse e braci fino alla dissolvenza del fumo e 32 scoppi di particelle con scia. La musica parte da 03.112. Le raffiche della giostra accompagnano il giro fuori dai tunnel subacquei. |
+| Organizzazione | 10 zone e 34 collocazioni: `src/world/catalog.mjs` e `content.mjs`. Distinte dal catalogo dei modelli riutilizzabili. |
+| Arrivo | Monolite e jetpack presso il vialetto, uomo con testa di capra a 1,35 m dal fianco del monolite, stazione della giostra a destra. Cesto, alveare, tazza e cabina occupano radure separate. ATTERRA avvia il [volo nel fumo colorato](../art/arrivo-basi-rosse-v07/README.md) con cinque getti dritti a ventaglio, basi rosse e braci fino alla dissolvenza del fumo e 32 scoppi di particelle con scia. La musica parte da 03.112. Le raffiche della giostra accompagnano il giro fuori dai tunnel subacquei. |
 | Colore | I materiali del mondo, del percorso subacqueo e delle esperienze autonome condividono una curva tonale illustrata. Il cielo ha pennellate malva e turchesi, la casa riceve luce calda e conserva i vetri trasparenti. |
 | Atmosfera esterna | Dopo l'atterraggio si attivano il fumo, i fari in quota con cadenza casuale e la sequenza dei quattro fari a terra. Tutti i fasci puntano sulla casa. L'area di atterraggio resta libera dal fumo. In volo la casa è in penombra. `?review&view=atmosphere`, `?review&view=atmosphere-house` e `?review&view=atmosphere-back`. |
 | Casa | Modello v10 caricato all'avvio; correzioni runtime, vetri semplificati, istanze e batch spaziali. Collisioni catturate prima di sostituire le mesh. Cabina ascensore alta 3,20 m nel runtime. |
 | Terreno | [Base v05](../art/asteroid-v05/README.md) con bordo e aperture preservati. Nelle radure, [conche e dossi raccordati](../art/asteroid-sculpt-v01/README.md) condividono la griglia di quote con la camminata. La [regolite ocra](../art/asteroid-regolith-v01/README.md) e i [settori di pietrisco v06](../art/asteroid-v06/README.md) si caricano vicino al suolo. `?review&view=terrain`, `terrain-ufo` e `terrain-regolith`. |
-| NPC all'arrivo | La [scimmia v03](../art/scimmia-npc-v03/README.md) porta la maschera illustrata, gli occhi ambra e il ghigno dorato del riferimento. Cammina sulle nocche, raccoglie le gambe in volo e si guarda intorno durante le soste. Parte alle spalle a sinistra e percorre 25 montanti della giostra in entrambe le direzioni. Vista locale `?review&view=monkey`. |
+| NPC all'arrivo | La [scimmia v03](../art/scimmia-npc-v03/README.md) porta la maschera illustrata, gli occhi ambra e il ghigno dorato del riferimento. Cammina sulle nocche, raccoglie le gambe in volo e si guarda intorno durante le soste. Parte alle spalle a sinistra e percorre 25 montanti della giostra in entrambe le direzioni. Vista locale `?review&view=monkey`. Accanto al monolite sta l'[uomo con testa di capra v01](../art/goat-man-v01/README.md), un GLB Blender scuoiato con la sola clip `Idle`. Vista locale `?review&view=monolith`. |
 | Gatti sull’asteroide | 24 gatti in nove radure, di cui uno presso l’atterraggio. Taglia aumentata del 20% rispetto alla prima versione, corporature e livree individuali, camminata, lavaggio di una zampa e riposo. Il modello condiviso si carica in prossimità. Viste locali `?review&view=cats`, `cats-groom` e `cats-rest`. [Sorgente e prove](../art/cat-colony-v01/README.md). |
 | NPC nei laghetti | Lo squalo gira in circa 112 s. Passa sotto i binari e nuota in curva per oltre 10 s con la dorsale a filo d'acqua in ciascun laghetto. Viste locali `?review&view=shark`, `?review&view=shark-tunnel` e `?review&view=shark-surface`. |
 | Banco nei laghetti | 36 pesci in 83,77 s, con movimenti sui tre assi. Corsie opposte a fianco del carrello e due curve nei laghetti. Uno spazio di nuoto distinto dallo squalo. Viste locali `?review&view=fish`, `fish-outbound`, `fish-return`, `fish-pond-near` e `fish-pond-far`. [Prove e conteggi](../art/banco-acquario-v01/README.md). |
@@ -70,6 +70,11 @@ le versioni eliminate restano recuperabili nella cronologia Git.
   errore di compilazione e non prova da solo un problema di FPS.
 
 ## Test e debito tecnico
+
+Il 5 dicembre 2026 la suite conta **281 test superati**. Comprende i tre test
+del passo dell'orso e i sette dell'uomo con testa di capra v01: collocazione,
+manifest e budget del GLB, ingombri animati, collider, caricamento facoltativo
+con rinuncia, cadenza e movimento ridotto, visibilità per campo e distanza.
 
 Il 20 novembre 2026 la suite conta **271 test superati**. Per l'arrivo
 sono coperti il moto del volume a camera ferma, il cambio di prospettiva,

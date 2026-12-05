@@ -1,0 +1,28 @@
+{
+  "glb": "casa3d/src/assets/models/props/goat-man.glb",
+  "clip": {
+    "name": "Idle",
+    "duration": 3.2
+  },
+  "sampleRateHz": 60,
+  "samples": 193,
+  "triangles": 11914,
+  "vertices": 7067,
+  "bones": 22,
+  "min": [
+    -0.2808,
+    0,
+    -0.2093
+  ],
+  "max": [
+    0.2684,
+    1.8312,
+    0.2106
+  ],
+  "center": [
+    0,
+    0.95,
+    0
+  ],
+  "maxDistanceFromCenter": 0.9728
+}

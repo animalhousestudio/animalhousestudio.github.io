@@ -82,6 +82,7 @@ con abort completo. L'errore del far richiesto segue invece l'errore di avvio.
 
 | Sistema | Soluzione corrente da preservare | Fonte |
 | --- | --- | --- |
+| Uomo capra all'arrivo | GLB opzionale richiesto entro 90 m dopo il caricamento del mondo, mai durante l'avvio. Una draw, 11.914 triangoli, un atlante JPEG 1024 × 1024. `Idle` a massimo 30 Hz entro 40 m e in campo; ferma con movimento ridotto, in volo, sott'acqua e a pagina nascosta. Collider sempre residente e indipendente dal modello. | [Modello e confronto nel gioco](art/goat-man-v01/README.md) |
 | Scimmia all'arrivo | GLB opzionale al clic su ATTERRA, una draw, 13.668 triangoli e un atlante JPEG incorporato da 768 × 1024. Pose in campo entro 65 m a massimo 30 Hz. In presa, aggiornamenti fino a 12 Hz entro 12 m e posa ferma oltre. | [Modello e confronto nel gioco](art/scimmia-npc-v03/README.md) |
 | Prato | Temporaneamente disattivato da `MEADOW_ENABLED`. Quando attivo usa celle con culling e densità e dettaglio a distanza, geometrie e materiali condivisi e bounds che includono il vento. | `src/rooms/layout.mjs`, `src/rooms/fluffyGrass.mjs` |
 | Giostra | Asset al massimo medium. Vicino a casa e lago solo far, senza nuove richieste opzionali. Quando il prato è attivo, in giostra l'erba sparisce oltre 9 m dal terreno, sfuma fino al 3% vicino al suolo ed è limitata alle celle locali. Alla discesa tornano i criteri normali. | `src/rooms/coasterQuality.mjs`, `src/main.js` |
