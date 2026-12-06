@@ -14,7 +14,7 @@ Prima leggere l'[indice del progetto](casa3d/README.md), lo
 - Runtime Node.js/npm; dipendenze e comandi in `casa3d/package.json`, versioni
   risolte in `casa3d/package-lock.json`.
 - Sorgenti in `casa3d/src/`; HTML da modificare: `casa3d/index.template.html`.
-- Modello principale: `casa3d/src/assets/models/mansion-v10.glb`.
+- Modello principale: `casa3d/src/assets/models/mansion-exterior-v01.glb`.
   Il [registro asset](casa3d/docs/ASSET_REGISTER.md) collega sorgenti ed export.
 - `casa3d/dist/` è output locale. `casa3d/index.html` e `casa3d/assets/` sono
   la copia pubblicabile: non correggere a mano i bundle.
@@ -40,6 +40,9 @@ npm.cmd --prefix .\casa3d run dev -- --host 127.0.0.1 --port 5174 --strictPort
 
 Aprire [la verifica locale dei sorgenti](http://127.0.0.1:5174/index.template.html?review).
 Il pannello `?review` è abilitato solo su localhost/127.0.0.1.
+Le viste `&view=house`, `house-entry`, `house-back`, `house-roof` e `intercom`
+mostrano la casa chiusa. Aggiungere `&mansion=v10` per confrontare la casa
+percorribile con la stessa camera.
 Il prototipo greybox è rimosso; i vecchi URL aprono il mondo principale.
 `Ctrl+C` ferma il server nel terminale in cui è stato avviato.
 

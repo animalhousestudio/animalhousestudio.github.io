@@ -1,0 +1,30 @@
+{
+  "blender": "5.2.0 LTS",
+  "source": "Pinguini_psichedelici.blend",
+  "sha256": "8acfa6f4b784b236ddb1241b8988aaafd626cd09576ccb6e6f9fc02530c8e179",
+  "bytes": 646608,
+  "mesh_vertices": 1398,
+  "triangles_per_penguin": 2748,
+  "unique_penguin_meshes": 1,
+  "bones": 6,
+  "penguin_materials": 4,
+  "material_slots_per_penguin": 1,
+  "image_textures": 0,
+  "height_metres_unscaled": 1.144,
+  "preview_penguins": 4,
+  "walk_fps": 24,
+  "walk_playback_frames": 432,
+  "renders": [
+    "Livree_pinguini.png",
+    "Fila_indiana.png"
+  ],
+  "verification": {
+    "result": "pass",
+    "frames_evaluated": 432,
+    "minimum_root_spacing_m": 0.7953,
+    "minimum_root_to_stone_clearance_m": 0.4061,
+    "lowest_sole_m": 0.0,
+    "highest_grounded_sole_m": 0,
+    "max_pose_element_error_at_loop": 4.3e-07
+  }
+}

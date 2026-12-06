@@ -28,10 +28,17 @@ pacchetto dell'asset quando cambia l'inventario.
 
 `toon-cat` è un GLB opzionale da **205.288 byte**, condiviso da 24 esemplari.
 Una mesh da 2.636 triangoli, un materiale, una texture 64², 36 ossa e una
-clip di camminata. Le forme, i mantelli, le nuove pose e la scala aggiornata
-del 20% sono applicati nel runtime. Ombre, margini dei percorsi e bounds visivi
+clip di camminata. Le forme, i mantelli, le nuove pose e la scala pari a 1,44
+volte quella iniziale sono applicati nel runtime. Ombre, margini dei percorsi e bounds visivi
 seguono la taglia aggiornata. Ogni gatto visibile usa una draw. Le ombre di contatto usano un
 batch condiviso. [Attribuzione, SHA-256 e prove](../art/cat-colony-v01/README.md).
+
+## Colonia di pinguini sull'asteroide
+
+[`penguin.glb`](../src/assets/models/props/penguin.glb) pesa 148.804 byte.
+Una mesh con 2.748 triangoli, sei ossa, quattro palette ai vertici e zero
+texture. Origine alle zampe, scala `1 / WORLD_SCALE`, nessun collider.
+[Sorgente, manifest e limiti runtime](../art/penguin-colony-v01/README.md).
 
 ## Modelli con dettaglio progressivo
 
@@ -97,7 +104,7 @@ non chiude questa verifica e non misura prestazioni su dispositivi target.
 
 | Asset caricato | Sorgente e pipeline conservati | Conteggi attestati / trattamento |
 | --- | --- | --- |
-| [mansion-v10.glb](../src/assets/models/mansion-v10.glb) | [sorgente v10](../art/mansion-v10/mansion-v10-circular-lift.blend), [compact_elevator.py](../art/mansion-v10/compact_elevator.py), [export_house.py](../art/mansion-v10/export_house.py) | [11.632.948 byte](../art/mansion-v10/export-report.json); [347.992 triangoli del sorgente destinato all'export](../art/mansion-v10/README.md). Correzioni, materiali, collisioni e raggruppamenti sono applicati anche a runtime. |
+| [mansion-exterior-v01.glb](../src/assets/models/mansion-exterior-v01.glb) | [Casa esterno veranda blu](../art/mansion-exterior-v01/casa-esterno-veranda-blu.blend), [export e manifest](../art/mansion-exterior-v01/README.md) | 17.395.732 byte e 331.626 triangoli prima del batching. Casa Lince con aggetto in laterizio, persiane, veranda provenzale, tettoie in mattoni blu e cupola più alta. Porte, scala e corrimano dal sorgente. Il citofono interattivo è inserito dal runtime. |
 | [asteroid.glb](../src/assets/models/asteroid.glb) | [asteroid-v03.blend](../art/asteroid-v03/asteroid-v03.blend), [revise_asteroid_v03.py](../art/asteroid-v03/revise_asteroid_v03.py), a partire dalla [v02](../art/asteroid-v02/README.md) | [10.560 triangoli, 1.050.448 byte](../art/asteroid-v03/stats.json) del GLB base; il file attivo e [asteroid-v03.glb](../art/asteroid-v03/asteroid-v03.glb) hanno lo stesso SHA-256 al censimento. I fori dei laghi sono applicati a runtime. |
 | [garden-stage.glb](../src/assets/models/props/garden-stage.glb) | [garden-stage.blend](../art/garden-stage-v01/garden-stage.blend), [build_stage.py](../art/garden-stage-v01/build_stage.py), [resize_stage.py](../art/garden-stage-v01/resize_stage.py), [export_stage.py](../art/garden-stage-v01/export_stage.py) | [18.320 triangoli, 1.853.828 byte](../art/garden-stage-v01/export-report.json), 10 materiali; cinque texture del legno 512². Scala `1 / WORLD_SCALE`, collider semplici separati. |
 | [lollipop-basket.glb](../src/assets/models/props/lollipop-basket.glb) | [lollipop-basket.blend](../art/lollipop-basket-v01/lollipop-basket.blend), [build_basket.py](../art/lollipop-basket-v01/build_basket.py) | [32.407 triangoli, 1.077.088 byte](../art/lollipop-basket-v01/manifest.json), sei materiali, logo incorporato; scala `1 / WORLD_SCALE`, collider cilindrico separato. |
@@ -108,13 +115,11 @@ non chiude questa verifica e non misura prestazioni su dispositivi target.
 | [rocks-natural.glb](../src/assets/models/rocks-natural.glb) | [rocks-natural.blend](../art/rocks-v01/rocks-natural.blend), [import_rocks.py](../art/rocks-v01/import_rocks.py) | [Import report](../art/rocks-v01/import-report.json): Rock_A 1.646 e Rock_B 192 triangoli; texture al massimo 1024. [naturalRocks.mjs](../src/rooms/naturalRocks.mjs) gestisce distribuzione e istanze. |
 | [entry-stairs.glb](../src/assets/models/entry-stairs.glb) | [entry-stairs.blend](../art/entry/entry-stairs.blend), [build_entry.py](../art/entry/build_entry.py), profilo condiviso [entryProfile.json](../src/rooms/entryProfile.json) | Il profilo condiviso guida esportazione e supporto del personaggio; manca un manifest dedicato con conteggi/hash nel pacchetto `art/entry/`. |
 
-La casa principale predefinita è **v10**, selezionata in
-[garden.js](../src/rooms/garden.js); la presenza di
-[art/mansion-v11/](../art/mansion-v11/) non la rende attiva. Il
-[README v10](../art/mansion-v10/README.md) descrive la consegna del sorgente e
-la pausa di verifica di allora: non è il riepilogo delle successive correzioni
-runtime. Per lo stato corrente e le verifiche aperte usare
-[PROJECT_STATE.md](PROJECT_STATE.md).
+La casa predefinita è **exterior-v01**. Il [GLB completo v10](../src/assets/models/mansion-v10.glb)
+rimane disponibile in locale con `?review&mansion=v10`. L'archivio contiene
+11.632.948 byte e 347.992 triangoli e usa le finiture e collisioni degli interni.
+La revisione in [art/mansion-v11/](../art/mansion-v11/) resta documentazione
+di authoring. Per il quadro corrente usare [PROJECT_STATE.md](PROJECT_STATE.md).
 
 ### Riscontri e limiti per i residenti recenti
 
@@ -168,15 +173,22 @@ La build corrente carica il volo senza immagini dedicate.
 | Indicatore traccia e graffito CAMBIA | [musicMonolithDisplay.mjs](../src/rooms/musicMonolithDisplay.mjs) | Due piani da quattro triangoli complessivi, con texture 490 × 68 e 272 × 144. L'indicatore si aggiorna al cambio di stato. Scritta e graffi vengono disegnati all'avvio sullo stesso piano, in basso a destra. |
 | Fari e fumo | [asteroidAtmosphere.mjs](../src/rooms/asteroidAtmosphere.mjs) | 70 custodie istanziate, di cui 14 sui montanti alti della giostra, quattro ai lati della casa e 52 per il fumo. Tre SpotLight senza ombre, tre coni e 936 quad di fumo istanziati. Una texture procedurale RGBA 64×64, nessun collider. |
 | Ascensore, videocitofono, jetpack, tazza e sala separata | Contratti e moduli collegati in [WORLD_CONTENT.md](../WORLD_CONTENT.md) | Contenuti costruiti o assemblati nel runtime. Non dedurne il costo o il comportamento dai soli manifest dei GLB; verificare interazioni, timer, risorse aggiuntive e rientro nel mondo. |
+| Ritratto del citofono | `src/assets/textures/intercom-cat.jpg`, ritaglio da [`art/mansion-v08/cat-Ginger.png`](../art/mansion-v08/cat-Ginger.png) | JPEG 128 × 128 da 3.996 byte, mostrato a 44 px nella risposta della casa chiusa. Risorsa DOM, senza collisioni né passaggi di rendering 3D. |
 
-## Personaggi animati all'arrivo
+## Goat e camminata del protagonista
+
+L’orso misura 1,80 m fino alle orecchie e ha gli occhi a 1,63 m. La capra misura circa 1,92 m fino alle corna. La scala della radice porta gli occhi a circa 1,71 m dal terreno per il confronto dal vialetto rialzato. La stessa trasformazione si applica al collider e agli ingombri animati. Il contenuto `arrival-goat-man` usa [goat-man.glb](../src/assets/models/props/goat-man.glb). Il [pacchetto Blender](../art/goat-man-v01/README.md) include sorgente, script, manifest SHA-256 e ingombri animati. Una mesh da 11.914 triangoli, un materiale e un atlante JPEG 1024 × 1024 per 698.332 byte. Il modello si carica entro 90 m e si anima in vista entro 40 m, al massimo a 30 Hz. Un collider fisso è presente dall’avvio. Gli artigli aperti hanno cinque profili ricurvi per zampa con colore ai vertici. Nella presa il runtime allunga gli artigli del GLB del 22% dalla base. Il [ciclo di camminata](../src/player/bearWalk.mjs) anima lo scheletro del protagonista esistente senza asset aggiuntivi.
+
+## Personaggio animato all'arrivo
 
 | Asset | Sorgente, stato e conteggi |
 | --- | --- |
-| [goat-man.glb](../src/assets/models/props/goat-man.glb) | [Uomo capra v01, sorgente e prove](../art/goat-man-v01/README.md). Il [manifest](../art/goat-man-v01/runtime-export.json) registra 698.332 byte, 11.914 triangoli, 7.067 vertici, 22 ossa, la sola clip `Idle` da 3,2 s e un materiale con un atlante JPEG 1024 × 1024. In metri, origine ai piedi, scala `1 / WORLD_SCALE` sulla radice `ArrivalGoatMan` (`arrival-goat-man`). Il collider è uno scafo invisibile residente; il GLB non collide. Gli [ingombri animati](../art/goat-man-v01/ingombri.json) arrivano a 0,9728 m dal centro di culling, entro il raggio di 1,05 m. Sostituisce l'ospite di primitive Three.js. |
 | [scimmia-npc.glb](../src/assets/models/props/scimmia-npc.glb) | [Scimmia v03, sorgente e prove](../art/scimmia-npc-v03/README.md). Il [manifest](../art/scimmia-npc-v03/runtime-export.json) registra 730.424 byte, 13.668 triangoli, 21 ossa, quattro clip e un materiale con un atlante JPEG 768 × 1024. Scala `1 / WORLD_SCALE`, caricamento facoltativo al clic su ATTERRA e nessun collider NPC. Gli [ingombri animati](../art/scimmia-npc-v03/ingombri.json) rientrano nella sfera di culling esistente. |
 
 ## Sorgenti in preparazione
+
+La [variante Lince della casa](../art/mansion-exterior-v01/README.md#prova-lince-in-blender)
+è l'esterno predefinito nei sorgenti.
 
 | Asset | Sorgente e stato |
 | --- | --- |

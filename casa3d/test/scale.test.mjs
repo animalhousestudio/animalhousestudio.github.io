@@ -29,5 +29,5 @@ test('5x environment uses authored upper slabs with aligned human eye height',as
     assert.ok(Math.abs(hits[0].point.y-FLOOR_Y[i])<.005,`Floor ${i} is ${hits[0].point.y}`);
   }
   assert.equal(WORLD_SCALE,5);
-  assert.equal(EYE_HEIGHT,2);
+  assert.ok(Math.abs(EYE_HEIGHT - 1.627) < .001);
 });

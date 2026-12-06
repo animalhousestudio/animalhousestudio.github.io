@@ -1,8 +1,6 @@
 # Stato del progetto e passaggio di consegne
 
-Aggiornato il **5 dicembre 2026**, a partire dal checkout del 20 novembre
-e dall'integrazione del passo dell'orso e dell'uomo con testa di capra. La pagina
-descrive il checkout locale.
+Aggiornato il **6 dicembre 2026**, dopo l'introduzione dei comandi in tre fasi.
 
 Per lavorare: [indice](../README.md), [prestazioni](../PERFORMANCE.md),
 [inserimento contenuti](../WORLD_CONTENT.md), [registro asset](ASSET_REGISTER.md),
@@ -10,22 +8,27 @@ Per lavorare: [indice](../README.md), [prestazioni](../PERFORMANCE.md),
 
 ## Soluzione raggiunta
 
-Il mondo principale è l'asteroide con `mansion-v10`, paesaggio, casa percorribile,
-ascensore, giostra, due laghetti collegati, tempietto, palco e oggetti all'arrivo.
+La [casa Lince](../art/mansion-exterior-v01/README.md#prova-lince-in-blender)
+è l'esterno predefinito nei sorgenti del gioco.
+
+Il mondo principale è l'asteroide con `mansion-exterior-v01`, paesaggio, casa
+chiusa, giostra, due laghetti collegati, tempietto, palco e oggetti all'arrivo.
 Il prototipo greybox, il suo modello, i sorgenti, i test e i pacchetti dedicati
 sono rimossi. I vecchi URL `?scene=greybox` aprono il mondo principale;
 le versioni eliminate restano recuperabili nella cronologia Git.
 
 | Area | Stato corrente e riferimento |
 | --- | --- |
-| Organizzazione | 10 zone e 34 collocazioni: `src/world/catalog.mjs` e `content.mjs`. Distinte dal catalogo dei modelli riutilizzabili. |
-| Arrivo | Monolite e jetpack presso il vialetto, uomo con testa di capra a 1,35 m dal fianco del monolite, stazione della giostra a destra. Cesto, alveare, tazza e cabina occupano radure separate. ATTERRA avvia il [volo nel fumo colorato](../art/arrivo-basi-rosse-v07/README.md) con cinque getti dritti a ventaglio, basi rosse e braci fino alla dissolvenza del fumo e 32 scoppi di particelle con scia. La musica parte da 03.112. Le raffiche della giostra accompagnano il giro fuori dai tunnel subacquei. |
+| Organizzazione | 10 zone e 36 collocazioni a catalogo, di cui sei riservate alla casa percorribile d'archivio. `src/world/catalog.mjs` e `content.mjs`. |
+| Arrivo | Monolite e jetpack presso il vialetto, stazione della giostra a destra. Cesto, alveare, tazza e cabina occupano radure separate. Il logo e ATTERRA avviano il [volo nel fumo colorato](../art/arrivo-basi-rosse-v07/README.md) con cinque getti dritti a ventaglio, basi rosse e braci fino alla dissolvenza del fumo e 32 scoppi di particelle con scia. La musica parte da 03.112. Le raffiche della giostra accompagnano il giro fuori dai tunnel subacquei. |
 | Colore | I materiali del mondo, del percorso subacqueo e delle esperienze autonome condividono una curva tonale illustrata. Il cielo ha pennellate malva e turchesi, la casa riceve luce calda e conserva i vetri trasparenti. |
 | Atmosfera esterna | Dopo l'atterraggio si attivano il fumo, i fari in quota con cadenza casuale e la sequenza dei quattro fari a terra. Tutti i fasci puntano sulla casa. L'area di atterraggio resta libera dal fumo. In volo la casa è in penombra. `?review&view=atmosphere`, `?review&view=atmosphere-house` e `?review&view=atmosphere-back`. |
-| Casa | Modello v10 caricato all'avvio; correzioni runtime, vetri semplificati, istanze e batch spaziali. Collisioni catturate prima di sostituire le mesh. Cabina ascensore alta 3,20 m nel runtime. |
+| Casa | Casa Lince con persiane, orecchie intarsiate, aggetto in laterizio, veranda provenzale, tettoie in mattoni blu e cupola più alta con feritoia aperta. I passaggi laterali sono chiusi. Il videocitofono riflette il personaggio e, dopo 0,7 s dalla chiamata, mostra la risposta scritta con il ritratto del gatto. Cantina, ascensore e luci interne disponibili in locale con `?review&mansion=v10`. [Sorgente e prove](../art/mansion-exterior-v01/README.md). |
 | Terreno | [Base v05](../art/asteroid-v05/README.md) con bordo e aperture preservati. Nelle radure, [conche e dossi raccordati](../art/asteroid-sculpt-v01/README.md) condividono la griglia di quote con la camminata. La [regolite ocra](../art/asteroid-regolith-v01/README.md) e i [settori di pietrisco v06](../art/asteroid-v06/README.md) si caricano vicino al suolo. `?review&view=terrain`, `terrain-ufo` e `terrain-regolith`. |
-| NPC all'arrivo | La [scimmia v03](../art/scimmia-npc-v03/README.md) porta la maschera illustrata, gli occhi ambra e il ghigno dorato del riferimento. Cammina sulle nocche, raccoglie le gambe in volo e si guarda intorno durante le soste. Parte alle spalle a sinistra e percorre 25 montanti della giostra in entrambe le direzioni. Vista locale `?review&view=monkey`. Accanto al monolite sta l'[uomo con testa di capra v01](../art/goat-man-v01/README.md), un GLB Blender scuoiato con la sola clip `Idle`. Vista locale `?review&view=monolith`. |
-| Gatti sull’asteroide | 24 gatti in nove radure, di cui uno presso l’atterraggio. Taglia aumentata del 20% rispetto alla prima versione, corporature e livree individuali, camminata, lavaggio di una zampa e riposo. Il modello condiviso si carica in prossimità. Viste locali `?review&view=cats`, `cats-groom` e `cats-rest`. [Sorgente e prove](../art/cat-colony-v01/README.md). |
+| Protagonista e goat | L'orso misura 1,80 m. Nella falcata in piedi, a sguardo orizzontale, la zampa sinistra libera oscilla nella metà inferiore dello schermo. Gli occhi della capra sono a circa 1,71 m dal suolo. Il goat animato si trova 1,35 m a destra del monolite. Durante la corsa a quattro zampe gli occhi scendono a circa 72 cm e le zampe anteriori entrano a turno nel campo visivo. Sul terreno la camminata è a 6 m/s e la corsa raggiunge 13,68 m/s. Il leccalecca nella destra si ritira mentre la zampa si abbassa e ricompare quando l'orso si rialza. Vista locale `?review&view=goat`. |
+| NPC all'arrivo | La [scimmia v03](../art/scimmia-npc-v03/README.md) porta la maschera illustrata, gli occhi ambra e il ghigno dorato del riferimento. Cammina sulle nocche, raccoglie le gambe in volo e si guarda intorno durante le soste. Parte alle spalle a sinistra e percorre 25 montanti della giostra in entrambe le direzioni. Vista locale `?review&view=monkey`. |
+| Gatti sull'asteroide | 24 gatti in nove radure, di cui uno presso l'atterraggio. Taglia aumentata di un ulteriore 20%, corporature e livree individuali, camminata, lavaggio di una zampa e riposo. Il modello condiviso si carica in prossimità. Viste locali `?review&view=cats`, `cats-groom` e `cats-rest`. [Sorgente e prove](../art/cat-colony-v01/README.md). |
+| Pinguini sull'asteroide | 36 posti in sei radure, con file che si allargano e si ricompongono, solitari in giro e pose da fermi con battito delle pinne e tentativo di volo. Viste locali `?review&view=penguins`, `penguins-roam` e `penguins-hop`. [Sorgente e budget](../art/penguin-colony-v01/README.md). |
 | NPC nei laghetti | Lo squalo gira in circa 112 s. Passa sotto i binari e nuota in curva per oltre 10 s con la dorsale a filo d'acqua in ciascun laghetto. Viste locali `?review&view=shark`, `?review&view=shark-tunnel` e `?review&view=shark-surface`. |
 | Banco nei laghetti | 36 pesci in 83,77 s, con movimenti sui tre assi. Corsie opposte a fianco del carrello e due curve nei laghetti. Uno spazio di nuoto distinto dallo squalo. Viste locali `?review&view=fish`, `fish-outbound`, `fish-return`, `fish-pond-near` e `fish-pond-far`. [Prove e conteggi](../art/banco-acquario-v01/README.md). |
 | Dettaglio progressivo | Fontana, alveare e tempietto partono far e richiedono medium/near secondo dimensione proiettata; fallback, isteresi, coda limitata e rilascio degli opzionali. |
@@ -35,14 +38,16 @@ le versioni eliminate restano recuperabili nella cronologia Git.
 | Effetti | Fontana e acqua hanno limiti locali. Erba 3D temporaneamente disattivata. Giostra con profilo ridotto e scene dedicate sott'acqua. Le regole precise sono in `PERFORMANCE.md`. |
 | Interazioni | Input e capsule condivisi; pickup, porte, ascensore, citofono e cabina mantengono controller propri. Le funzioni sono descritte in `WORLD_CONTENT.md`. |
 | Sala informazioni | Il pulsante nella cabina lascia il mondo per discesa/sala autonoma. La sala riusa moduli leggeri senza caricare asset del mondo. Messaggio ancora bozza locale con invio disattivato. |
-| Interfaccia del mondo | CREDITS in basso a destra nella schermata iniziale apre le attribuzioni. Nel gioco il pulsante `?` apre per tre secondi un avviso rosso a schermo intero. |
+| Interfaccia del mondo | ATTERRA e CREDITS sono bianchi su fondo trasparente. CREDITS apre le attribuzioni. Dopo il volo si abilitano in sequenza visuale, camminata e corsa. Il menu ! mostra i tre obiettivi e segna il primo con una riga al centro della parola. Nel gioco il pulsante `?` apre per tre secondi un avviso rosso a schermo intero. |
 | Comandi | Su touch, azioni contestuali. Su desktop, gamepad con mappatura standard, movimento analogico, visuale progressiva e comandi dedicati al jetpack. Vedi `WORLD_CONTENT.md`. |
 | Diagnostica | `?review` locale apre viste ripetibili, con pannello esplicito tramite `&panel` per FPS/render CPU, draw/triangoli, richieste LOD, risorse e collisioni. |
 
 ## Cosa non è ancora risolto
 
-- **Nessun occultamento per stanza/portali.** Il GLB della casa mescola interno
-  ed esterno. Nascondere un piano romperebbe finestre, torri e vano ascensore.
+- **Nessun occultamento per stanza/portali.** Durante la chiusura si usa un
+  export dedicato. I solai strutturali e gli elementi leggibili da veranda,
+  voliera e cupola sono mantenuti. La riapertura richiederà riprendere il
+  modello completo e conciliare i lavori sugli interni e sull'esterno.
 - **Nessuno streaming integrale del mondo.** Casa, terreno, asset residenti e
   collisioni si caricano all'avvio; oggi si scarica il dettaglio opzionale dei
   tre modelli progressivi. Le richieste di rete già partite non vengono abortite.
@@ -71,10 +76,25 @@ le versioni eliminate restano recuperabili nella cronologia Git.
 
 ## Test e debito tecnico
 
-Il 5 dicembre 2026 la suite conta **281 test superati**. Comprende i tre test
-del passo dell'orso e i sette dell'uomo con testa di capra v01: collocazione,
-manifest e budget del GLB, ingombri animati, collider, caricamento facoltativo
-con rinuncia, cadenza e movimento ridotto, visibilità per campo e distanza.
+Il 6 dicembre la suite completa supera 295 test, inclusi lo sblocco progressivo dei comandi con movimento e corsa tenuti premuti, il limite in altezza della zampa sinistra nella falcata in piedi, la proiezione delle zampe su schermi orizzontali e verticali e il controllo del busto durante la transizione con lo sguardo fino a 85° verso il basso.
+
+Il 5 dicembre la suite completa supera 293 test. In `?review&view=goat`
+sono stati verificati la visuale da dietro durante la corsa e il ritorno alla
+prima persona con il leccalecca. Fin dall'atterraggio sono disponibili gli
+obiettivi. Durante il gioco sono attivi il puntino e i suggerimenti per
+camminare e correre.
+
+Il 2 dicembre 2026 `node --test --test-reporter dot casa3d/test/*.test.mjs`
+supera **276 test** con il GLB della Casa Lince. Resta la prova visiva locale.
+
+Il 1 dicembre 2026 `node --test casa3d/test/*.test.mjs` supera **276 test**.
+I controlli coprono percorsi, colori ai vertici, salto e budget dei pinguini,
+taglia dei gatti, appoggio sulla scala Blender e collisioni delle ante. La
+prova di gioco nel browser è a cura dell'utente.
+
+La variante con casa chiusa supera **273 test** con
+`node --test casa3d/test/*.test.mjs`. I casi nuovi coprono la risposta breve e
+il collider delle ante fisse anche se un controller ne richiede l'apertura.
 
 Il 20 novembre 2026 la suite conta **271 test superati**. Per l'arrivo
 sono coperti il moto del volume a camera ferma, il cambio di prospettiva,

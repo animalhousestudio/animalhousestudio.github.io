@@ -30,8 +30,8 @@ gruppi con ingombri e visibilità indipendenti.
 
 ## Cosa è già operativo
 
-- Il catalogo registra 32 contenuti in 10 zone, compresi cabina, giostra,
-  secondo laghetto e tazza. I cataloghi sono la fonte del conteggio corrente.
+- Il catalogo registra 33 contenuti in 10 zone, di cui sei per gli interni
+  della casa d'archivio. I cataloghi sono la fonte del conteggio corrente.
 - Solo le radici dichiarate `kind: 'decoration'` possono essere nascoste dal
   registro quando il loro ingombro è fuori dall'inquadratura. I figli nascosti
   dall'autore restano nascosti. I bounds sono calcolati alla registrazione,
@@ -148,13 +148,14 @@ Il piccolo schermo sotto ANIMALE ARTIFICIALE mostra il brano selezionato e
 lo stato Play o Pausa. Il graffito rosso CAMBIA, sotto i quattro graffi in
 basso a destra, alterna i due dischi e avvia il primo brano del disco scelto. Copertina, titolo
 ed elenco cambiano insieme. Il primo disco è `animale-artificiale`.
-**ATTERRA** avvia la musica nello stesso gesto che dà il via al volo.
+Un clic sul logo o su **ATTERRA** avvia il volo e la musica.
 Una nuova sessione parte da `03.112`, passa a `03.113` e poi al disco da
 nove tracce, dalla `01.101`. Con Ripeti attivo i dischi si alternano.
 Allontanarsi dal
 monolite lascia l'audio in riproduzione. Sala informazioni e ritorno
 riprendono disco, traccia, posizione, modalità e stato dalla sessione.
 `?review&view=monolith` porta di fronte al pannello.
+
 A circa 1,35 m sul lato del monolite, fuori dallo scafo e dalla zona del
 pulsante Play, sta un uomo con testa di capra bianca, corna ad anelli,
 maglietta scura e pantaloni lunghi da yoga con una fascia ocra alla caviglia.
@@ -183,23 +184,13 @@ alveare e tazza occupano radure separate, rispettivamente a `(40, 0, -90)`,
 `(70, 0, 80)` e `(-75, 0, -100)` metri mondo. Il jetpack resta presso
 l'atterraggio. Le posizioni sono in `arrivalLayout.mjs`.
 
-All'avvio della sessione il leccalecca del personaggio è nascosto, compresi
-stecco e loghi. La raccolta rivela l'oggetto originale nella posa già realizzata;
-lo stato si applica anche dopo il caricamento asincrono del personaggio.
-Il cesto rimane pieno. Una ricarica del gioco avvia una nuova sessione.
-
-Si raccoglie entro tre metri con **E**, clic/tocco sul cesto o con il pulsante
-**Prendi un leccalecca**. Il comando touch già presente invia la stessa azione.
-Il bersaglio deve essere visibile e raggiungibile senza pareti interposte;
-il menu, l'atterraggio e i controlli bloccati impediscono la raccolta. Trascinamenti,
-secondo puntatore e gesti annullati non attivano l'interazione sulla scena.
-La raccolta è unica per sessione e non cambia posizione del giocatore.
+Il protagonista atterra con il leccalecca originale nella mano destra. Il cesto resta pieno. La tazza raccoglibile occupa la sinistra. Senza tazza, il braccio sinistro scende al fianco e si piega durante il movimento. Le braccia compiono un ciclo ogni due cicli delle gambe, con oscillazione ridotta sul lato del leccalecca.  Durante lo sprint il busto si inclina, la visuale si abbassa e le zampe anteriori toccano il terreno. Il busto resta intero e la testa è esclusa dalla visuale in prima persona. Le prese tornano visibili al rallentamento. Si corre con Maiusc, R1 o spingendo il joystick touch al bordo. In giostra gli oggetti vengono temporaneamente nascosti per appoggiare entrambe le zampe alla barra.
 
 La geometria intrecciata è solo visiva; un cilindro stabile descrive l'ingombro
 fisico. Il batching rimane all'interno della radice. Sorgente modificabile,
 generatore, hash e render del GLB reimportato sono in `art/lollipop-basket-v01/`.
 Le viste **Cesto · raccolta** e **Leccalecca · in mano** nel pannello `?review`
-posizionano la camera, mantenendo la raccolta reale. `world-diagnostics`
+posizionano la camera, mantenendo lo stato dell’inventario. `world-diagnostics`
 riporta stato del leccalecca e posizione del personaggio per il controllo browser.
 
 ## Scimmia all'arrivo
@@ -234,10 +225,23 @@ corporatura propri. Percorre un anello breve, si ferma a leccarsi una zampa,
 riparte e si accuccia. Le fasi sono sfalsate. La generazione dei percorsi
 campiona il terreno e controlla pendenze, sponde e geometria fisica al bootstrap.
 I gatti possono essere attraversati.
+La dimensione di ciascun gatto è 1,44 volte quella iniziale, pari a un ulteriore
+20% rispetto alla taglia precedente.
 
 `?review&view=cats` inquadra la prima radura. Le altre sono nel pannello
 `&panel`, insieme ai primi piani `cats-groom` e `cats-rest`.
 [Modello e prove](art/cat-colony-v01/README.md).
+
+## Pinguini sull'asteroide
+
+La radice `AsteroidPenguinColony` copre sei radure. Quattro file di cinque
+pinguini seguono il terreno per circa 29 secondi prima di allargarsi e
+ricomporsi. Sei individui girano da soli, dieci osservano, battono le pinne
+o provano a prendere il volo, ricadono e restano nella propria radura.
+Le posizioni vengono validate contro sponde, pendenze e volumi fisici.
+I pinguini si possono attraversare. Le viste locali sono
+`?review&view=penguins`, `penguins-roam` e `penguins-hop`.
+[Modello e conteggi](art/penguin-colony-v01/README.md).
 
 Le attribuzioni sono nel pannello **CREDITS** della schermata iniziale.
 Per aggiungerne una, inserire una voce nella lista `arrival-credits__list`
@@ -265,12 +269,13 @@ mostrano due istanti della composizione.
 
 ## Ascensore
 
-Il richiamo compare entro tre metri dal punto di imbarco del piano corrente,
+L'ascensore viene creato nella casa percorribile d'archivio, disponibile in
+locale con `?review&mansion=v10`. Il richiamo compare entro tre metri dal punto di imbarco del piano corrente,
 controllando separatamente la quota dei piedi. **Usa l’ascensore** è un pulsante
 per mouse e touch; **E** e il clic sulla pulsantiera aprono la stessa scelta.
 Menu, viaggio e altre interazioni bloccanti disattivano il richiamo. La cabina
 ha 3,20 metri di altezza libera, con vetri, montanti e cancello della stessa altezza.
-`?review&view=elevator` apre un punto di prova percorribile davanti alla cabina;
+`?review&mansion=v10&view=elevator` apre un punto di prova percorribile davanti alla cabina;
 la diagnostica riporta disponibilità, piano, viaggio e quota della cabina.
 
 ## Porta e videocitofono
@@ -279,29 +284,26 @@ la diagnostica riporta disponibilità, piano, viaggio e quota della cabina.
 `house:shell`, fissato allo stipite destro della porta, separato dalle ante.
 La geometria è costruita da `videoIntercom.mjs`; ingombri e sequenza sono in
 `intercomLayout.mjs`. Le misure del pannello sono in metri e la scala sotto
-la casa è `1 / WORLD_SCALE`. La lente si trova esattamente `EYE_HEIGHT` sopra
-il pianerottolo `ENTRY_STEPS.top`, a quota mondo 9,95 m.
+la casa è `1 / WORLD_SCALE`. La lente si trova 2,735 m sopra il pianerottolo.
 
-Il display usa una camera fissa alla lente e un render 256², aggiornato al massimo
-a 12 Hz soltanto entro 4,5 m e inquadrato. Renderizza una copia indipendente del
-vero personaggio: ripristina la testa per il display, sincronizza ossa, trasformazioni
-e oggetti impugnati, mantenendo la testa nascosta alla camera in prima persona.
-Le UV del display ribaltano orizzontalmente l'immagine. La camera del citofono
-conserva la stessa quota degli occhi; non segue verticalmente il personaggio.
+La camera alla lente punta agli occhi del personaggio. Il display riflette
+una copia del personaggio e dello scenario con un render 256², a massimo
+12 Hz quando è inquadrato entro 4,5 m. Le UV del display ribaltano
+orizzontalmente l'immagine. Il riflesso funziona anche con la casa chiusa.
 
 Entro 3 m, dalla parte esterna e senza ostacoli, E/clic/tocco o il pulsante
-**Suona il videocitofono** iniziano la chiamata. Finché manca il filmato viene
-mostrata una schermata di attesa di due secondi; il video definitivo andrà
-inserito in quel passaggio. Durante la chiamata i comandi di movimento sono
-bloccati, le pressioni ripetute non riavviano l'attesa e la porta resta chiusa.
-Al termine le ante si aprono verso l'interno con le collisioni dinamiche esistenti.
-Allontanandosi si richiudono e occorre una nuova chiamata per entrare; dall'interno
-si può sempre uscire. La vicinanza dall'esterno da sola non apre più la porta.
+**Suona il videocitofono** iniziano una chiamata di 0,7 secondi. La risposta
+«La casa è chiusa per ora. Ripassa più avanti.» compare come testo silenzioso
+accanto al ritratto fisso di un gatto arancione. Rimane visibile tre secondi
+con i comandi già riattivati. Le due ante restano chiuse e sono solidi statici.
+La casa percorribile d'archivio conserva la chiamata da due secondi e le
+ante dinamiche.
 
 La vista **Ingresso · videocitofono** in `?review` posiziona il personaggio sul
 pianerottolo alla corretta altezza. La diagnostica riporta quota della lente,
 posizione del giocatore, render eseguiti, fase della chiamata e angoli delle ante.
-Prove e riscontri sono in `art/entry-intercom-v01/`.
+Le viste `house`, `house-entry`, `house-back` e `house-roof` mostrano la
+variante esterna. [Dettagli e prove](art/mansion-exterior-v01/README.md).
 
 ## Giostra e laghetti collegati
 
@@ -359,6 +361,18 @@ Nel mondo il pulsante `?` apre l'avviso rosso a schermo intero su scena visibile
 L'avviso si chiude dopo tre secondi. Un clic sul messaggio o Escape lo chiude prima.
 
 ## Comandi
+
+Dopo il volo si può guardare intorno trascinando con il tasto destro del mouse,
+con un dito nella parte destra dello schermo o con la levetta destra.
+Dopo 3,5 secondi si sblocca il passo a 6 m/s. Dopo altri 3,5 secondi si può
+correre a 13,68 m/s. Il suggerimento segue il dispositivo usato e il tempo
+si ferma aprendo gli obiettivi. Il rientro dalla cabina e le viste di verifica
+dirette permettono subito tutti i movimenti.
+
+Nell'asteroide si corre a quattro zampe in prima persona. La visuale scende
+progressivamente fino a circa 72 cm dal terreno e segue la direzione dello
+sguardo. Le zampe anteriori entrano nel bordo inferiore a turno. Il leccalecca
+scende insieme alla zampa e torna in mano quando l'orso si rialza.
 
 Su touch la leva di movimento e il trascinamento restano disponibili. Il tasto
 di azione compare quando c'è un'interazione contestuale. L'ascensore mantiene

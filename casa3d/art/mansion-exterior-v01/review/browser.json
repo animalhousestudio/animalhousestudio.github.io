@@ -1,0 +1,221 @@
+{
+  "viewport": {
+    "width": 960,
+    "height": 580
+  },
+  "renderer": "Edge / SwiftShader",
+  "current": {
+    "intercom": {
+      "phase": "idle",
+      "available": true,
+      "doorOpen": false,
+      "angles": [
+        0,
+        0
+      ],
+      "lens": [
+        8.65,
+        10.685,
+        30.7595
+      ],
+      "frames": 5
+    },
+    "blockedPaths": [
+      {
+        "name": "ingresso",
+        "end": 6.569468133193913,
+        "limit": 6.38,
+        "blocked": true
+      },
+      {
+        "name": "veranda",
+        "end": -7.9950002,
+        "limit": -7.88,
+        "blocked": true
+      },
+      {
+        "name": "voliera",
+        "end": -7.7450002,
+        "limit": -7.63,
+        "blocked": true
+      },
+      {
+        "name": "ponte est",
+        "end": 8.005000047412109,
+        "limit": 7.89,
+        "blocked": true
+      },
+      {
+        "name": "ponte ovest",
+        "end": -7.655000047412109,
+        "limit": -7.54,
+        "blocked": true
+      },
+      {
+        "name": "torre est",
+        "end": 12.43500010517578,
+        "limit": 12.55,
+        "blocked": true
+      },
+      {
+        "name": "torre ovest",
+        "end": -11.0299998,
+        "limit": -11.16,
+        "blocked": true
+      },
+      {
+        "name": "cupola",
+        "x": -0.85,
+        "z": -1.6,
+        "blocked": true
+      },
+      {
+        "name": "cupola",
+        "x": -0.85,
+        "z": -1.045,
+        "blocked": true
+      },
+      {
+        "name": "cupola",
+        "x": -0.85,
+        "z": -0.49,
+        "blocked": true
+      },
+      {
+        "name": "cupola",
+        "x": 0.3,
+        "z": -1.6,
+        "blocked": true
+      },
+      {
+        "name": "cupola",
+        "x": 0.3,
+        "z": -1.045,
+        "blocked": true
+      },
+      {
+        "name": "cupola",
+        "x": 0.3,
+        "z": -0.49,
+        "blocked": true
+      },
+      {
+        "name": "cupola",
+        "x": 1.8,
+        "z": -1.6,
+        "blocked": true
+      },
+      {
+        "name": "cupola",
+        "x": 1.8,
+        "z": -1.045,
+        "blocked": true
+      },
+      {
+        "name": "cupola",
+        "x": 1.8,
+        "z": -0.49,
+        "blocked": true
+      },
+      {
+        "name": "cupola",
+        "x": 3.25,
+        "z": -1.6,
+        "blocked": true
+      },
+      {
+        "name": "cupola",
+        "x": 3.25,
+        "z": -1.045,
+        "blocked": true
+      },
+      {
+        "name": "cupola",
+        "x": 3.25,
+        "z": -0.49,
+        "blocked": true
+      },
+      {
+        "name": "cupola",
+        "x": 3.65,
+        "z": -1.6,
+        "blocked": true
+      },
+      {
+        "name": "cupola",
+        "x": 3.65,
+        "z": -1.045,
+        "blocked": true
+      },
+      {
+        "name": "cupola",
+        "x": 3.65,
+        "z": -0.49,
+        "blocked": true
+      }
+    ],
+    "front": {
+      "fps": 1.9817677368153923,
+      "renderMs": 5.199999995529652,
+      "calls": 561,
+      "triangles": 1102544,
+      "collisionTriangles": 688492
+    },
+    "entry": {
+      "fps": 0.9379103357692785,
+      "renderMs": 5.25,
+      "calls": 391,
+      "triangles": 915499,
+      "collisionTriangles": 688492
+    },
+    "rear": {
+      "fps": 0.9047317470272458,
+      "renderMs": 6.700000002980232,
+      "calls": 721,
+      "triangles": 1353895,
+      "collisionTriangles": 688492
+    },
+    "roof": {
+      "fps": 1.1998320235124174,
+      "renderMs": 5,
+      "calls": 404,
+      "triangles": 982817,
+      "collisionTriangles": 688492
+    }
+  },
+  "archive": {
+    "front": {
+      "fps": 0.6459322417084665,
+      "renderMs": 7.3499999940395355,
+      "calls": 777,
+      "triangles": 1127364,
+      "collisionTriangles": 712086
+    },
+    "entry": {
+      "fps": 0.6242586928057815,
+      "renderMs": 5.5,
+      "calls": 488,
+      "triangles": 922727,
+      "collisionTriangles": 712086
+    },
+    "rear": {
+      "fps": 0.30864197530864196,
+      "renderMs": 6.399999991059303,
+      "calls": 907,
+      "triangles": 1377769,
+      "collisionTriangles": 712086
+    },
+    "roof": {
+      "fps": 0.7315021396413663,
+      "renderMs": 6.4000000059604645,
+      "calls": 493,
+      "triangles": 998878,
+      "collisionTriangles": 712086
+    }
+  },
+  "models": [
+    "/casa3d/assets/mansion-exterior-v01-BO0HQcgK.glb",
+    "/casa3d/assets/mansion-v10-BBoBR4Pc.glb"
+  ],
+  "errors": []
+}

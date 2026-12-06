@@ -1,15 +1,16 @@
-import { EYE_HEIGHT, WORLD_SCALE } from './layout.mjs';
+import { WORLD_SCALE } from './layout.mjs';
 import { ENTRY_STEPS } from './entry.mjs';
 import { Group } from 'three';
 
 // Parent is the mansion in model units; the panel and lens are human-sized.
 export const INTERCOM_PLACEMENT = Object.freeze({ x: .08, y: ENTRY_STEPS.top, z: 6.7 });
-export const INTERCOM_LENS_HEIGHT = EYE_HEIGHT;
+export const INTERCOM_LENS_HEIGHT = 2.00;
 export const INTERCOM_SCREEN_HEIGHT = 1.68;
 export const INTERCOM_PANEL_SCALE = 1.5;
 export const INTERCOM_PANEL_CENTER_HEIGHT = 2.15;
 export const INTERCOM_REACH = 3;
 export const INTERCOM_CALL_SECONDS = 2;
+export const CLOSED_HOUSE_CALL_SECONDS = .7;
 export function placeIntercom(root) {
   root.position.set(INTERCOM_PLACEMENT.x, INTERCOM_PLACEMENT.y, INTERCOM_PLACEMENT.z);
   root.scale.setScalar(1 / WORLD_SCALE);
@@ -29,7 +30,8 @@ export function aimIntercomCamera(camera, lensPosition, viewerEye) {
   camera.updateMatrixWorld(true);
 }
 
-export function createIntercomCall({ getTarget, isBlocked, hasLineOfSight = () => true, onStart = () => {}, onOpen = () => {}, onFinish = () => {} }) {
+export function createIntercomCall({ getTarget, isBlocked, hasLineOfSight = () => true,
+  seconds = INTERCOM_CALL_SECONDS, onStart = () => {}, onFinish = () => {} }) {
   let phase = 'idle', startedAt = null;
   return {
     get phase() { return phase; },
@@ -44,9 +46,9 @@ export function createIntercomCall({ getTarget, isBlocked, hasLineOfSight = () =
       phase = 'calling'; startedAt = now; onStart(); return true;
     },
     update(now) {
-      if (phase !== 'calling' || !Number.isFinite(now) || now - startedAt < INTERCOM_CALL_SECONDS) return false;
+      if (phase !== 'calling' || !Number.isFinite(now) || now < startedAt + seconds) return false;
       phase = 'idle'; startedAt = null;
-      onOpen(); onFinish(); return true;
+      onFinish(); return true;
     },
   };
 }

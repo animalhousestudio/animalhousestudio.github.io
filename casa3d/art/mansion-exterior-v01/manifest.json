@@ -1,0 +1,25 @@
+{
+  "source": "casa-esterno-veranda-blu.blend",
+  "sourceSha256": "6e62d2887072d82383f3dcd02b8d8a4136a0345e59d18707070d1e565ee10f1e",
+  "asset": "mansion-exterior-v01.glb",
+  "sha256": "26c7df15f7440e89b6019d429cee32cef4cba072f91b122d20061aedcb39fe03",
+  "bytes": 17395732,
+  "sourceTriangles": 332906,
+  "exportTriangles": 331626,
+  "removedInteriorTriangles": 0,
+  "dissolvedDomeTriangles": 604,
+  "omittedInteractiveNodes": [
+    "EntryVideoIntercom",
+    "Intercom_CallButton",
+    "Intercom_Housing",
+    "Intercom_Lens",
+    "Intercom_MirroredScreen",
+    "Intercom_PanelAssembly",
+    "Intercom_ScreenBezel",
+    "Mesh_851",
+    "Mesh_853"
+  ],
+  "omittedNodes": [],
+  "hiddenMeshNodes": 270,
+  "meshNodes": 1765
+}

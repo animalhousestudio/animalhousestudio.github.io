@@ -12,9 +12,9 @@ import { stageFootprintContains } from './stageLayout.mjs';
 import { addLynxTemple } from './lynxTemple.mjs';
 import { lynxTempleFootprintContains } from './lynxTempleLayout.mjs';
 import { addLollipopBasket } from './lollipopBasket.mjs';
-import { addMusicMonolith } from './musicMonolith.mjs';
 import { addGoatHeadMan } from './goatHeadMan.mjs';
 import { STATIC_ASSETS } from '../world/assetCatalog.mjs';
+import { addMusicMonolith } from './musicMonolith.mjs';
 import { addContactBooth } from './contactBooth.mjs';
 import { contactBoothClearing } from './contactBoothLayout.mjs';
 import { scatteredPickupClearing } from './arrivalLayout.mjs';
@@ -38,6 +38,7 @@ import exteriorHomeV07Url from '../assets/models/mansion-v07.glb?url';
 import exteriorHomeV08Url from '../assets/models/mansion-v08.glb?url';
 import exteriorHomeV09Url from '../assets/models/mansion-v09.glb?url';
 import exteriorHomeV10Url from '../assets/models/mansion-v10.glb?url';
+import mansionExteriorUrl from '../assets/models/mansion-exterior-v01.glb?url';
 import entryStepsUrl from '../assets/models/entry-stairs.glb?url';
 import soccerPitchUrl from '../assets/models/soccer-pitch.glb?url';
 
@@ -101,13 +102,13 @@ function createGrassTexture() {
   return tile(new THREE.CanvasTexture(canvas), 14, 14);
 }
 
-export function createGarden({ prepareVisual = async () => {} } = {}){
+export function createGarden({ prepareVisual = async () => {}, mansionArchive = null } = {}){
   const g = new THREE.Group(); g.name = 'Garden'; g.userData.roomName = 'Giardino';
   g.userData.visualLods = [];
   g.userData.prepareVisual = prepareVisual;
-  const requestedMansion = new URLSearchParams(location.search).get('mansion');
-  const mansionVersion = ['v04', 'v05', 'v06', 'v07', 'v08', 'v09', 'v10'].includes(requestedMansion) ? requestedMansion : 'v10';
-  const mansionUrl = { v04: exteriorHomeV04Url, v05: exteriorHomeV05Url, v06: exteriorHomeV06Url, v07: exteriorHomeV07Url, v08: exteriorHomeV08Url, v09: exteriorHomeV09Url, v10: exteriorHomeV10Url }[mansionVersion];
+  const mansionUrl = mansionArchive
+    ? { v04: exteriorHomeV04Url, v05: exteriorHomeV05Url, v06: exteriorHomeV06Url, v07: exteriorHomeV07Url, v08: exteriorHomeV08Url, v09: exteriorHomeV09Url, v10: exteriorHomeV10Url }[mansionArchive]
+    : mansionExteriorUrl;
   g.userData.surfaceDetailsReady = addAsteroidProps(g);
   g.userData.surfaceDetailsReady.catch(err => console.error('Unable to load asteroid props', err));
   g.userData.beehiveReady = addLandingBeehive(g);
@@ -135,7 +136,7 @@ export function createGarden({ prepareVisual = async () => {} } = {}){
 
   g.userData.exteriorReady = Promise.all([
     new GLTFLoader().loadAsync(mansionUrl),
-    new GLTFLoader().loadAsync(entryStepsUrl),
+    mansionArchive ? new GLTFLoader().loadAsync(entryStepsUrl) : null,
   ]).then(([gltf, entry]) => {
     const exterior = gltf.scene;
     exterior.userData.geometryCleanup = removeDegenerateTriangles(exterior);
@@ -146,6 +147,10 @@ export function createGarden({ prepareVisual = async () => {} } = {}){
       if(child.isMesh){
         const materials=Array.isArray(child.material)?child.material:[child.material];
         for(const mat of materials){
+          if (mat.transparent) {
+            mat.depthWrite = false;
+            mat.forceSinglePass = true;
+          }
           if(/Glass|Amber_Window/i.test(mat.name)&&!/Trim/i.test(mat.name)){
             // Keep see-through panes without the physical transmission pass,
             // which otherwise draws the opaque world a second time per frame.
@@ -163,7 +168,7 @@ export function createGarden({ prepareVisual = async () => {} } = {}){
         child.visible = false;
       }
       // The playable cabin is created at runtime so it follows the controller.
-      if (mansionVersion !== 'v04' && child.name.startsWith('M05_Elevator_Cabin')) {
+      if (mansionArchive !== 'v04' && child.name.startsWith('M05_Elevator_Cabin')) {
         child.visible = false;
       }
       if (!child.isMesh) return;
@@ -182,23 +187,23 @@ export function createGarden({ prepareVisual = async () => {} } = {}){
         child.castShadow=false;child.receiveShadow=false;
       }
     });
-    if (mansionVersion === 'v10') {
+    if (mansionArchive === 'v10') {
       repairExterior(exterior);
       const towers = refineTowerFloors(exterior);
       const parquet = createParquetMaterial();
       const finishes = applyHouseFloorFinishes(exterior, parquet);
       exterior.userData.floorRefinement = { towers, finishes };
     }
-    prepareEntrySteps(exterior, entry.scene);
-    const entryDoor = prepareEntryDoor(exterior);
+    prepareEntrySteps(exterior, entry?.scene);
+    const entryDoor = prepareEntryDoor(exterior, { locked: !mansionArchive, authoredPivots: !mansionArchive });
     g.userData.intercom = addVideoIntercom(exterior);
     g.userData.entryDoor = entryDoor;
-    g.userData.updateEntryDoor = entryDoor.update;
+    if (mansionArchive) g.userData.updateEntryDoor = entryDoor.update;
     // Older house variants can contain a pickup; the arrival owns it now.
     const legacyJetpack = exterior.getObjectByName('JETPACK_Pickup');
     if (legacyJetpack) legacyJetpack.visible = false;
-    if (mansionVersion === 'v04') fitStairOpenings(exterior);
-    g.userData.access = prepareAccess(exterior, { authoredThresholds: ['v07', 'v08', 'v09', 'v10'].includes(mansionVersion) });
+    if (mansionArchive === 'v04') fitStairOpenings(exterior);
+    g.userData.access = prepareAccess(exterior, { authoredThresholds: !mansionArchive || ['v07', 'v08', 'v09', 'v10'].includes(mansionArchive) });
     g.userData.collisionSource = captureCollisionSource(exterior);
     instanceStaticMeshes(exterior, { cellSize: 10 });
     const baseline = ['127.0.0.1', 'localhost'].includes(location.hostname) && new URLSearchParams(location.search).has('baseline');

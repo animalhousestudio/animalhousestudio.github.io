@@ -226,22 +226,34 @@ export class CollisionWorld {
   // Use the same permanent physics as movement, so visual LOD and batching
   // cannot allow a pickup through a wall or a closed door.
   hasLineOfSight(from, to) {
+    return this.#segmentHitDistance(from, to, .025, true) === Infinity;
+  }
+
+  firstHitDistance(from, to) {
+    return this.#segmentHitDistance(from, to, 0, false);
+  }
+
+  #segmentHitDistance(from, to, endTolerance, stopAtFirst) {
     this.updateDynamic();
     const distance = from.distanceTo(to);
-    if (distance < 1e-7) return true;
+    if (distance < 1e-7) return Infinity;
     const ray = new Ray(from.clone(), to.clone().sub(from).divideScalar(distance));
     const bounds = new Box3().setFromPoints([from, to]).expandByScalar(.001);
     const candidates = [], point = new Vector3(), va = new Vector3(), vb = new Vector3(), vc = new Vector3();
+    let nearest = Infinity;
     for (const grid of [this.grid, ...this.dynamic.map(item => item.grid)]) {
       if (!grid) continue;
       candidates.length = 0; grid.candidates(bounds, candidates);
       for (const id of candidates) {
         va.fromArray(grid.data, id * 9); vb.fromArray(grid.data, id * 9 + 3); vc.fromArray(grid.data, id * 9 + 6);
-        if (ray.intersectTriangle(va, vb, vc, false, point)
-          && point.distanceTo(from) < distance - .025) return false;
+        if (!ray.intersectTriangle(va, vb, vc, false, point)) continue;
+        const hit = point.distanceTo(from);
+        if (hit >= distance - endTolerance) continue;
+        if (stopAtFirst) return hit;
+        nearest = Math.min(nearest, hit);
       }
     }
-    return true;
+    return nearest;
   }
 
   // Maximum travel per step is less than the radius: even an infinitely thin

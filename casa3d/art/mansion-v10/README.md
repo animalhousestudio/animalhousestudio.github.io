@@ -1,8 +1,9 @@
 # Casa v10 — ascensore circolare monoposto
 
-**Nota di stato — censimento del 20 ottobre 2026.** La v10 è il modello
-predefinito selezionato da [garden.js](../../src/rooms/garden.js), che applica
-anche correzioni e preparazione runtime. Il testo sotto descrive la consegna
+**Nota di stato del 20 novembre 2026.** La v10 è la casa percorribile di
+archivio, selezionabile in locale con `?review&mansion=v10`.
+[La variante esterna](../mansion-exterior-v01/README.md) usa lo stesso sorgente
+Blender. Il testo sotto descrive la consegna
 iniziale del sorgente, le dimensioni di allora e la pausa concordata prima
 delle verifiche; non riepiloga gli interventi successivi. In particolare,
 [elevator.mjs](../../src/rooms/elevator.mjs) definisce oggi l'altezza libera

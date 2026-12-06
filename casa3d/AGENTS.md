@@ -11,7 +11,7 @@ Lo storico e i vecchi README di produzione non sostituiscono il codice attuale.
 
 - Aggiornare i cataloghi in `src/world/`: zone, collocazioni con ID stabili e
   asset riutilizzabili sono responsabilità distinte.
-- Riutilizzare costanti e layout. `WORLD_SCALE = 5`, `EYE_HEIGHT = 2 m`;
+- Riutilizzare costanti e layout. `WORLD_SCALE = 5`, `CHARACTER_HEIGHT = 1,80 m, occhi a circa 1,63 m`;
   un asset in metri sotto il giardino normalmente usa `1 / WORLD_SCALE`.
 - Separare geometria visiva e fisica. Catturare collisioni e riferimenti alle
   interazioni prima di instancing/batching; proteggere rami mobili e controllati.

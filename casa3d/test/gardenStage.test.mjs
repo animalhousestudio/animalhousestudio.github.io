@@ -84,7 +84,7 @@ test('garden stage GLB is the approved, self-contained export with real wood tex
 
 test('stage structure is three times larger in real metres and points its front toward the house', () => {
   const { root, toWorld } = stageWorld();
-  assert.equal(WORLD_SCALE, 5); assert.equal(EYE_HEIGHT, 2);
+  assert.equal(WORLD_SCALE, 5); assert.ok(Math.abs(EYE_HEIGHT - 1.627) < .001);
   assert.equal(STAGE_STRUCTURE_SCALE, 3);
   near(toWorld(STAGE_DECK.width, 0, 0).distanceTo(toWorld(0, 0, 0)), 8 * 3);
   near(toWorld(0, 0, STAGE_DECK.depth).distanceTo(toWorld(0, 0, 0)), 4 * 3);
