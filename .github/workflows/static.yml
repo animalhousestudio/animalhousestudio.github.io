@@ -38,8 +38,10 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
+          # Upload entire repository. Dotfiles must be included so .nojekyll
+          # reaches Pages and Jekyll does not swallow artist.md.
           path: '.'
+          include-hidden-files: true
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
