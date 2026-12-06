@@ -6,12 +6,16 @@ export const ENTRY_STEPS = entryProfile;
 
 // Human-height treads replace four giant risers created by the 5× house scale.
 export function prepareEntrySteps(exterior, model) {
+  if (!model) {
+    const authored = exterior.getObjectByName('AuthoredEntrySteps');
+    if (!authored) throw new Error('Authored entrance model missing');
+    return authored;
+  }
   let material;
   exterior.traverse(node => {
     if (/^M01_Reuse_EXT_EntryStep_\d/.test(node.name)) { material ??= node.material; node.visible = false; }
   });
   if (!material) throw new Error('Entrance steps missing from mansion asset');
-  if (!model) throw new Error('Authored entrance model missing');
   model.name = 'AuthoredEntrySteps';
   model.traverse(node => {
     if (node.isMesh) { node.receiveShadow = true; node.castShadow = true; }
@@ -34,16 +38,16 @@ export function entryHeightAt(x, z, feet) {
   return feet >= worldY - .55 && feet <= worldY + 1.5 ? worldY : null;
 }
 
-export function prepareEntryDoor(exterior, { requireIntercom = true } = {}) {
+function mountEntryPivots(exterior) {
+  const pivots = [-1.95, -.01].map((x, i) => {
+    const pivot = new THREE.Group(); pivot.name = `EntryDoorPivot_${i ? 'Right' : 'Left'}`;
+    pivot.position.set(x, 0, 6.38); exterior.add(pivot); return pivot;
+  });
   exterior.updateMatrixWorld(true);
   const inverse = exterior.matrixWorld.clone().invert();
   const leaves = [];
   const moving = /^M03_Portal_(WalnutLeaf|RecessedPanel|PanelField|IronStrap|Rivet|KnockerBoss|RingKnocker|Hinge)/;
   exterior.traverse(node => { if (node.isMesh && moving.test(node.name)) leaves.push(node); });
-  const pivots = [-1.95, -.01].map((x, i) => {
-    const pivot = new THREE.Group(); pivot.name = `EntryDoorPivot_${i ? 'Right' : 'Left'}`;
-    pivot.position.set(x, 0, 6.38); exterior.add(pivot); return pivot;
-  });
   for (const node of leaves) {
     const local = inverse.clone().multiply(node.matrixWorld);
     node.geometry.computeBoundingBox();
@@ -55,14 +59,23 @@ export function prepareEntryDoor(exterior, { requireIntercom = true } = {}) {
     node.removeFromParent(); pivot.add(node);
     relative.decompose(node.position, node.quaternion, node.scale); node.updateMatrix();
   }
+  return pivots;
+}
+
+export function prepareEntryDoor(exterior, { requireIntercom = true, locked = false, authoredPivots = false } = {}) {
+  const pivots = authoredPivots
+    ? ['Left', 'Right'].map(side => exterior.getObjectByName(`EntryDoorPivot_${side}`))
+    : mountEntryPivots(exterior);
+  if (pivots.some(pivot => !pivot)) throw new Error('Authored entrance pivots missing from mansion asset');
   let open = false;
   let authorized = false;
   const center = new THREE.Vector3(-.98, BASE_FLOOR_Y[1], 6.38), worldCenter = new THREE.Vector3();
   return {
     pivots,
     get isOpen() { return open; },
-    requestOpen() { authorized = true; },
+    requestOpen() { if (!locked) authorized = true; },
     update(position, dt) {
+      if (locked) return;
       worldCenter.copy(center); exterior.localToWorld(worldCenter);
       const distance = Math.hypot(position.x - worldCenter.x, position.z - worldCenter.z);
       const onEntryLevel = Math.abs(position.y - EYE_HEIGHT - worldCenter.y) < 5;

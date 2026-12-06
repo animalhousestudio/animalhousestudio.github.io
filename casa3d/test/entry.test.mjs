@@ -9,23 +9,47 @@ import { batchStaticArchitecture, instanceStaticMeshes } from '../src/rooms/opti
 import { Player } from '../src/player/movement.js';
 import { BASE_HOUSE_X, BASE_HOUSE_Z, HOUSE_X, HOUSE_Z, FLOOR_Y, WORLD_SCALE as S, EYE_HEIGHT as E } from '../src/rooms/layout.mjs';
 
-async function entrance() {
-  const bytes = await readFile(new URL('../src/assets/models/mansion-v09.glb', import.meta.url));
+async function entrance({ locked = false } = {}) {
+  const model = locked ? 'mansion-exterior-v01' : 'mansion-v09';
+  const bytes = await readFile(new URL(`../src/assets/models/${model}.glb`, import.meta.url));
   const loader = new GLTFLoader();
   loader.register(() => ({ name: 'GeometryOnlyImages', loadTexture: async () => new Texture() }));
   const { scene } = await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '');
   scene.position.set(BASE_HOUSE_X, 0, BASE_HOUSE_Z);
-  const stairBytes = await readFile(new URL('../src/assets/models/entry-stairs.glb', import.meta.url));
-  const stairModel = await new GLTFLoader().parseAsync(stairBytes.buffer.slice(stairBytes.byteOffset, stairBytes.byteOffset + stairBytes.byteLength), '');
-  prepareEntrySteps(scene, stairModel.scene);
-  const door = prepareEntryDoor(scene);
+  let stairModel;
+  if (!locked) {
+    const stairBytes = await readFile(new URL('../src/assets/models/entry-stairs.glb', import.meta.url));
+    stairModel = await new GLTFLoader().parseAsync(stairBytes.buffer.slice(stairBytes.byteOffset, stairBytes.byteOffset + stairBytes.byteLength), '');
+  }
+  prepareEntrySteps(scene, stairModel?.scene);
+  const door = prepareEntryDoor(scene, { locked, authoredPivots: locked });
   const source = captureCollisionSource(scene);
   instanceStaticMeshes(scene); batchStaticArchitecture(scene);
   const world = new Group(); world.scale.setScalar(S); world.add(scene); world.updateMatrixWorld(true);
-  const collisions = new CollisionWorld().addSource(source, scene.matrixWorld).build();
-  for (const pivot of door.pivots) collisions.addDynamicRoot(pivot, { filter: node => /WalnutLeaf/.test(node.name) });
-  return { door, world, scene, collisions };
+  const collisions = new CollisionWorld().addSource(source, scene.matrixWorld);
+  const filter = node => /WalnutLeaf/.test(node.name);
+  for (const pivot of door.pivots) {
+    if (locked) collisions.addRoot(pivot, { dynamic: true, filter });
+    else collisions.addDynamicRoot(pivot, { filter });
+  }
+  return { door, world, scene, collisions: collisions.build() };
 }
+
+test('closed-house leaves stay solid on the landing even after an open request', async () => {
+  const { door, collisions } = await entrance({ locked: true });
+  const x = HOUSE_X - .98 * S, z = HOUSE_Z + 6.38 * S;
+  const eye = new Vector3(x, ENTRY_STEPS.top * S + E, z + 2);
+  door.requestOpen();
+  door.update(eye, 1);
+  door.update(new Vector3(x, eye.y, z - 2), 1);
+  assert.equal(door.isOpen, false);
+  assert.deepEqual(door.pivots.map(pivot => pivot.rotation.y), [0, 0]);
+  assert.equal(collisions.dynamic.length, 0);
+  const player = new Player(new PerspectiveCamera());
+  const result = collisions.move(eye, new Vector3(0, 0, -4),
+    { radius: player.colliderRadius, eyeHeight: E, headClearance: player.headClearance });
+  assert.ok(result.position.z > z);
+});
 
 test('authored doors stay closed outside until the intercom authorizes opening near the entrance', async () => {
   const { door, world } = await entrance();
@@ -86,8 +110,8 @@ test('entrance support never teleports a basement visitor upstairs', () => {
   assert.equal(entryHeightAt(HOUSE_X - .98*S, HOUSE_Z + 6*S, FLOOR_Y[0]), null);
 });
 
-test('walkable support follows the actual human-height treads', async () => {
-  const {scene} = await entrance();
+for (const locked of [false, true]) test(`walkable support follows the actual treads (${locked ? 'closed' : 'archive'})`, async () => {
+  const {scene} = await entrance({ locked });
   const steps = scene.getObjectByName('AuthoredEntrySteps');
   assert.ok(steps);
   const {front,back,count,top} = ENTRY_STEPS;

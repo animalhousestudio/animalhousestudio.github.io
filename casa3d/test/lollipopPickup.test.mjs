@@ -130,6 +130,25 @@ test('late bear loading applies current equipment state, including collection be
   }
 });
 
+test('stowing the lollipop scales the grip once and restores the authored size on return', () => {
+  const root = model(), equipment = createLollipopEquipment();
+  const grip = root.getObjectByName('ATTACH_L_Lollipop_Grip');
+  const original = grip.scale.clone();
+  const parts = grip.children.map(node => node.scale.clone());
+  equipment.collect();
+  equipment.attach(root);
+  equipment.setStowProgress(.5);
+  assert.ok(grip.scale.equals(original.clone().multiplyScalar(.5)));
+  assert.ok(grip.children.every((node, i) => node.scale.equals(parts[i]) && node.visible));
+  equipment.setStowProgress(1);
+  assert.equal(grip.visible, false);
+  assert.equal(equipment.equipped, true);
+  equipment.setStowProgress(.5);
+  assert.equal(grip.visible, true);
+  equipment.setStowProgress(0);
+  assert.ok(grip.scale.equals(original));
+});
+
 test('collection preserves the active authored idle pose and continues its animation', () => {
   const root = model(), equipment = createLollipopEquipment(), mixer = new AnimationMixer(root);
   const idle = bear.animations.find(clip => clip.name.includes('Idle_Hold'));

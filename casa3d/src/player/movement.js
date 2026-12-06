@@ -1,22 +1,25 @@
 import * as THREE from 'three';
-import { EYE_HEIGHT } from '../rooms/layout.mjs';
+import { CHARACTER_HEIGHT, EYE_HEIGHT } from '../rooms/layout.mjs';
 import { CollisionWorld } from './collisionWorld.mjs';
 
 // First-person player controller
 export class Player {
+  #sprintProgress = 0;
+
   constructor(camera, body, opts = {}){
     this.camera = camera;
     this.body = body; // Not used in first-person, kept for compatibility
     this.velocity = new THREE.Vector3();
     this.speed = opts.speed || 4;
     this.runMult = opts.runMultiplier || 1.8;
+    this.groundSprint = opts.groundSprint;
     this.gravity = opts.gravity || -9.8;
     this.groundHeightAt = opts.groundHeightAt || (() => null);
     this.horizontalBlocked = opts.horizontalBlocked || (() => false);
     this.respawnPosition = opts.respawnPosition || new THREE.Vector3(0,EYE_HEIGHT,14);
     this.controlsEnabled = false;
     this.colliderRadius = 0.35;
-    this.headClearance = 0.16;
+    this.headClearance = CHARACTER_HEIGHT - EYE_HEIGHT;
     this.grounded = false;
     this.colliderSphere = new THREE.Sphere(this.camera.position.clone(), this.colliderRadius);
     this.moveState = { forward:false, back:false, left:false, right:false, up:false, down:false, run:false };
@@ -36,13 +39,18 @@ export class Player {
 
   setPosition(v){
     this.pondSwimming?.reset(this);
+    this.#sprintProgress = 0;
     this.attachedPole = null; this.releasedPole = null; this.softLanding = false;
     this.camera.position.copy(v); this.colliderSphere.center.copy(v);
   }
   getPosition(){ return this.camera.position.clone(); }
+  get sprintBlend() { return THREE.MathUtils.smoothstep(this.#sprintProgress, 0, 1); }
 
   enableControls(en){ this.controlsEnabled = !!en; }
-  enableJetpack(){ this.attachedPole = null; this.softLanding = false; this.jetpackEnabled = true; }
+  enableJetpack(){
+    this.#sprintProgress = 0;
+    this.attachedPole = null; this.softLanding = false; this.jetpackEnabled = true;
+  }
   disableJetpack(){
     this.jetpackEnabled = false;
     this.jetpackThrusting = false;
@@ -106,8 +114,16 @@ export class Player {
   }
 
   // dt in seconds
-  update(dt, colliders = []){
-    if (this.pondSwimming?.update(this, dt)) return;
+  update(dt, colliders = [], { canWalk = true, canRun = true } = {}){
+    if (!canWalk) {
+      this.velocity.set(0, 0, 0);
+      this.#sprintProgress = 0;
+      return;
+    }
+    if (this.pondSwimming?.update(this, dt)) {
+      this.#sprintProgress = 0;
+      return;
+    }
     // Older callers can still supply floor boxes; they use the same full-body
     // solver and only rebuild their index when the supplied boxes change.
     if (Array.isArray(colliders)) {
@@ -127,7 +143,18 @@ export class Player {
       .addScaledVector(rightVec, Number(this.moveState.right) - Number(this.moveState.left));
     if (moveDirection.lengthSq() > 1) moveDirection.normalize();
 
-    const targetSpeed = this.speed * (this.moveState.run? this.runMult:1);
+    const running = canRun && this.moveState.run;
+    let targetSpeed = this.speed * (running ? this.runMult : 1);
+    if (this.groundSprint && !this.jetpackEnabled && !this.attachedPole) {
+      const { walkSpeed = this.speed, sprintSpeed = this.speed * this.groundSprint.multiplier,
+        enterSeconds, exitSeconds } = this.groundSprint;
+      const wantsSprint = running && moveDirection.lengthSq() > 0;
+      const step = wantsSprint && this.grounded ? dt / enterSeconds : -dt / exitSeconds;
+      this.#sprintProgress = THREE.MathUtils.clamp(this.#sprintProgress + step, 0, 1);
+      targetSpeed = THREE.MathUtils.lerp(walkSpeed, sprintSpeed, this.sprintBlend);
+    } else {
+      this.#sprintProgress = 0;
+    }
 
     this.velocity.x = moveDirection.x * targetSpeed;
     this.velocity.z = moveDirection.z * targetSpeed;
@@ -139,7 +166,7 @@ export class Player {
       this.jetpackThrusting = false;
     } else if (this.jetpackEnabled) {
       const verticalInput = (this.moveState.up ? 1 : 0) - (this.moveState.down ? 1 : 0);
-      const flightSpeed = 7.5 * (this.moveState.run ? 1.45 : 1);
+      const flightSpeed = 7.5 * (running ? 1.45 : 1);
       const response = verticalInput === 0 ? 6 : 13;
       this.velocity.y = THREE.MathUtils.damp(
         this.velocity.y,

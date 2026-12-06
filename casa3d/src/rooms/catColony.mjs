@@ -1,39 +1,15 @@
-import { Frustum, Group, InstancedMesh, Matrix4, Object3D, PlaneGeometry, ShaderMaterial, Sphere, Vector3 } from 'three';
+import { Frustum, Group, Matrix4, Object3D, Sphere, Vector3 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { STATIC_ASSETS } from '../world/assetCatalog.mjs';
 import { disposeVisualObject } from '../world/visualLod.mjs';
 import { createCatColonyLayout, sampleCat, CAT_VISUAL_RADIUS } from './catColonyLayout.mjs';
 import { createCatColonyModel } from './catColonyModel.mjs';
 import { WORLD_SCALE } from './layout.mjs';
+import { makeContactShadows } from './npcContactShadows.mjs';
 
 const LOAD_RANGE = 44;
 const VISIBLE_RANGE = 34;
 const RELEASE_AFTER = 30;
-
-function makeContactShadows(count) {
-  const material = new ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    vertexShader: `
-      varying vec2 footprint;
-      void main() {
-        footprint = uv * 2.0 - 1.0;
-        gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0);
-      }`,
-    fragmentShader: `
-      varying vec2 footprint;
-      void main() {
-        float shade = 1.0 - smoothstep(.02, 1.0, dot(footprint, footprint));
-        gl_FragColor = vec4(.018, .013, .013, shade * .34);
-        #include <colorspace_fragment>
-      }`,
-  });
-  const mesh = new InstancedMesh(new PlaneGeometry(1, 1).rotateX(-Math.PI / 2), material, count);
-  mesh.name = 'CatContactShadows';
-  mesh.frustumCulled = false;
-  mesh.count = 0;
-  return mesh;
-}
 
 export function addCatColony(garden, heightAt, layoutOptions) {
   const { routes, bounds } = createCatColonyLayout(heightAt, layoutOptions);
@@ -73,7 +49,7 @@ export function addCatColony(garden, heightAt, layoutOptions) {
       }
       source = gltf.scene;
       model = createCatColonyModel(gltf);
-      shadows = makeContactShadows(cats.length);
+      shadows = makeContactShadows(cats.length, 'CatContactShadows');
       root.add(shadows);
     }).catch(error => {
       release();
@@ -141,7 +117,7 @@ export function addCatColony(garden, heightAt, layoutOptions) {
   }
 
   return {
-    update,
+    update, routes,
     review(options = {}) {
       preview = options;
       for (const cat of cats) {

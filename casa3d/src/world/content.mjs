@@ -8,7 +8,9 @@ export const WORLD_CONTENT = Object.freeze([
   { id: 'asteroid-ground', root: 'asteroid', zone: Z.ASTEROID, kind: 'structure' },
   { id: 'asteroid-atmosphere', root: 'AsteroidAtmosphere', zone: Z.ASTEROID, kind: 'structure' },
   { id: 'asteroid-cat-colony', root: 'AsteroidCatColony', zone: Z.ASTEROID, kind: 'structure', asset: 'toon-cat' },
+  { id: 'asteroid-penguin-colony', root: 'AsteroidPenguinColony', zone: Z.ASTEROID, kind: 'structure', asset: 'penguin' },
   { id: 'mansion-shell', root: 'ExteriorHome', zone: Z.HOUSE_SHELL, kind: 'structure' },
+  { id: 'arrival-curtain', root: 'ArrivalCurtain', zone: Z.ARRIVAL, kind: 'structure' },
   { id: 'entry-intercom', root: 'EntryVideoIntercom', zone: Z.HOUSE_SHELL, kind: 'structure' },
   { id: 'basement', root: 'Interior_0', zone: Z.BASEMENT, kind: 'structure' },
   { id: 'living-room', root: 'Interior_1', zone: Z.LIVING, kind: 'structure' },
@@ -44,6 +46,7 @@ export const WORLD_CONTENT = Object.freeze([
 /** Register after content is assembled, before the final parent batching pass. */
 export function registerWorldContent(zones, world, { asteroid, elevator }) {
   for (const content of WORLD_CONTENT) {
+    if (!elevator && (content.root === 'elevator' || content.root.startsWith('Interior_'))) continue;
     const root = content.root === 'asteroid' ? asteroid
       : content.root === 'elevator' ? elevator : world.getObjectByName(content.root);
     if (!root) throw new Error(`Missing world content: ${content.id} (${content.root})`);

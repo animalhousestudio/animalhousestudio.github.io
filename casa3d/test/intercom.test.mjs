@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { Group, PerspectiveCamera, Texture, Vector3 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { createIntercomCall, placeIntercom, createIntercomAssembly, aimIntercomCamera, INTERCOM_LENS_HEIGHT, INTERCOM_PLACEMENT, INTERCOM_PANEL_SCALE, INTERCOM_SCREEN_HEIGHT } from '../src/rooms/intercomLayout.mjs';
+import { CLOSED_HOUSE_CALL_SECONDS, createIntercomCall, placeIntercom, createIntercomAssembly, aimIntercomCamera, INTERCOM_LENS_HEIGHT, INTERCOM_PLACEMENT, INTERCOM_PANEL_SCALE, INTERCOM_SCREEN_HEIGHT } from '../src/rooms/intercomLayout.mjs';
 import { EYE_HEIGHT, WORLD_SCALE } from '../src/rooms/layout.mjs';
 import { ENTRY_STEPS } from '../src/rooms/entry.mjs';
 import { createIntercomPortrait } from '../src/player/intercomPortrait.mjs';
@@ -55,17 +55,30 @@ test('enlarged raised intercom keeps the actual player eye centered without lift
   assert.ok((INTERCOM_PLACEMENT.x - (-.01)) * WORLD_SCALE > .52 * INTERCOM_PANEL_SCALE / 2, 'Whole housing is outside the moving leaf, on the fixed right jamb');
 });
 
-test('a call cannot open before two seconds, cannot restart, and opens exactly once afterwards', () => {
-  let starts = 0, opens = 0, finishes = 0;
+test('an archived house call cannot restart or complete before two seconds', () => {
+  let starts = 0, finishes = 0;
   const call = createIntercomCall({ getTarget: () => new Vector3(0, 1.68, 0), isBlocked: () => false,
-    onStart: () => starts++, onOpen: () => opens++, onFinish: () => finishes++ });
+    onStart: () => starts++, onFinish: () => finishes++ });
   const eye = new Vector3(0, 2, 1.6);
   assert.equal(call.ring(eye, 10), true);
   assert.equal(call.phase, 'calling'); assert.equal(call.ring(eye, 11), false);
-  for (const now of [10, 10.5, 11.999]) { assert.equal(call.update(now), false); assert.equal(opens, 0); }
+  for (const now of [10, 10.5, 11.999]) { assert.equal(call.update(now), false); assert.equal(finishes, 0); }
   assert.equal(call.update(12), true);
   assert.equal(call.phase, 'idle'); assert.equal(call.update(13), false);
-  assert.deepEqual([starts, opens, finishes], [1, 1, 1]);
+  assert.deepEqual([starts, finishes], [1, 1]);
+});
+
+test('the closed house sends a short reply and accepts a subsequent call', () => {
+  let replies = 0;
+  const eye = new Vector3(0, 2, 1.6);
+  const call = createIntercomCall({ getTarget: () => new Vector3(0, 1.68, 0), isBlocked: () => false,
+    seconds: CLOSED_HOUSE_CALL_SECONDS, onFinish: () => replies++ });
+  for (const now of [3, 7]) {
+    assert.equal(call.ring(eye, now), true);
+    assert.equal(call.update(now + CLOSED_HOUSE_CALL_SECONDS - .001), false);
+    assert.equal(call.update(now + CLOSED_HOUSE_CALL_SECONDS), true);
+  }
+  assert.equal(replies, 2);
 });
 
 test('intercom requires nearby, front-side, unobstructed and enabled gameplay', () => {
@@ -86,9 +99,17 @@ test('actual bear portrait restores its head and tracks pose, equipment and worl
   const loader = new GLTFLoader(); loader.register(() => ({ name: 'GeometryOnlyImages', loadTexture: async () => new Texture() }));
   const { scene } = await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '');
   scene.traverse(node => { if (node.name.startsWith('Head_Bear_Separate')) node.visible = false; });
+  const headMesh = scene.getObjectByName('Head_Bear_Separate').getObjectByProperty('isSkinnedMesh', true);
+  headMesh.material = headMesh.material.clone();
+  headMesh.material.alphaHash = true;
+  headMesh.material.opacity = .35;
   const source = new Group(); source.add(scene); source.position.set(8, 7.95, 32); source.rotation.y = Math.PI;
   const equipment = createLollipopEquipment(); equipment.attach(scene);
   const portrait = createIntercomPortrait(source); portrait.sync();
+  const reflectedHead = portrait.root.getObjectByName(headMesh.name);
+  assert.equal(reflectedHead.material.alphaHash, false);
+  assert.equal(reflectedHead.material.opacity, 1);
+  assert.equal(headMesh.material.opacity, .35);
   let heads = 0;
   portrait.root.traverse(node => {
     if (node.name.startsWith('Head_Bear_Separate')) { heads++; assert.equal(node.visible, true); }

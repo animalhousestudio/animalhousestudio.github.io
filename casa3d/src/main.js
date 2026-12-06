@@ -12,6 +12,7 @@ import { setupInput } from './player/input.mjs';
 import { createGarden } from './rooms/garden.js';
 import { createInterior } from './rooms/interior.mjs';
 import { FLOOR_Y, FLOOR_NAMES, HOUSE_X, HOUSE_Z, BASE_HOUSE_X, BASE_HOUSE_Z, WORLD_SCALE, EYE_HEIGHT, ENTRY, nearestFloor } from './rooms/layout.mjs';
+import { createExplorationHud } from './ui/explorationHud.mjs';
 import { createWorkInProgressNotice } from './ui/gameMenu.js';
 import { RoomLabel } from './ui/roomLabel.js';
 import { gameSoundtrack } from './music/soundtrack.mjs';
@@ -31,26 +32,30 @@ import { registerWorldContent } from './world/content.mjs';
 import { LYNX_TEMPLE_REVIEW_POINTS } from './rooms/lynxTempleLayout.mjs';
 import { createLollipopPickup } from './player/lollipopPickup.mjs';
 import { createTapGesture } from './player/tapGesture.mjs';
-import { createIntercomCall } from './rooms/intercomLayout.mjs';
+import { CLOSED_HOUSE_CALL_SECONDS, createIntercomCall } from './rooms/intercomLayout.mjs';
 import { renderIntercomSurroundings } from './rooms/intercomBackground.mjs';
+import intercomCatUrl from './assets/textures/intercom-cat.jpg?url';
 import { addAsteroidCoaster } from './rooms/asteroidCoaster.mjs';
 import { addAsteroidAtmosphere } from './rooms/asteroidAtmosphere.mjs';
+import { createArrivalCurtain } from './rooms/arrivalCurtain.mjs';
 import { COASTER_DURATION, COASTER_TUNNEL } from './rooms/coasterLayout.mjs';
 import { addScimmiaNpc } from './rooms/scimmiaNpc.mjs';
 import { addSharkNpc } from './rooms/sharkNpc.mjs';
 import { addFishSchool } from './rooms/fishSchoolNpc.mjs';
 import { addCatColony } from './rooms/catColony.mjs';
+import { addPenguinColony } from './rooms/penguinColony.mjs';
 import { CAT_CLEARINGS, CAT_SIZE_MULTIPLIER } from './rooms/catColonyLayout.mjs';
 import { createConnectedPondSwimming } from './player/connectedPonds.mjs';
 import { coasterVisualQuality } from './rooms/coasterQuality.mjs';
 import { createCoasterLook } from './player/coasterLook.mjs';
 import { addLandingMug } from './rooms/landingMug.mjs';
-import { MUSIC_MONOLITH_PLACEMENT } from './rooms/arrivalLayout.mjs';
 import { updateGoatHeadMan } from './rooms/goatHeadMan.mjs';
+import { GOAT_HEAD_MAN_PLACEMENT, MUSIC_MONOLITH_PLACEMENT } from './rooms/arrivalLayout.mjs';
 import { boothReachable, boothContainsVisitor, contactBoothApproach, CONTACT_BOOTH } from './rooms/contactBoothLayout.mjs';
 import { experienceUrl, saveReturnState, takeReturnState } from './contact/navigation.mjs';
 import './contact/contact.css';
-import {WALKING_DEFAULTS} from './player/walkingDefaults.mjs';
+import { WALKING_DEFAULTS, WORLD_SPRINT } from './player/walkingDefaults.mjs';
+import { createBearSprintCamera } from './player/bearSprintCamera.mjs';
 
 
 
@@ -73,7 +78,9 @@ splash.className = 'arrival-splash';
 splash.innerHTML = `
   <video class="arrival-splash__video" autoplay muted loop playsinline preload="auto" aria-hidden="true" src="${arrivalVideoUrl}"></video>
   <div class="arrival-splash__content">
-    <img class="arrival-splash__logo" src="${arrivalLogoUrl}" alt="Animal House" width="517" height="483">
+    <button class="arrival-splash__logo-button" type="button" aria-label="Atterra con Animal House" disabled>
+      <img class="arrival-splash__logo" src="${arrivalLogoUrl}" alt="Animal House" width="517" height="483">
+    </button>
     <div class="arrival-splash__action">
       <progress class="arrival-splash__progress" max="100" value="0" aria-label="Caricamento del mondo"></progress>
       <button class="arrival-splash__start" type="button" disabled hidden>ATTERRA</button>
@@ -102,6 +109,7 @@ creditsTrigger.addEventListener('click', () => {
 let flight, fireworks, fireworksBounds, fireworksMode;
 let shellLight = 0;
 let atmosphere, atmospherePreview = null, atmosphereLandedAt = null;
+let arrivalCurtain;
 const reducedEffects = matchMedia('(prefers-reduced-motion: reduce)');
 function stopFlightEffects() {
   flight?.dispose();
@@ -158,7 +166,9 @@ function renderIntercomBackground(viewCamera) {
   renderIntercomSurroundings({ renderer, camera: viewCamera, scene, sky: spaceSky,
     entries: worldZones.entries, hidden: [playerBody.root, garden.userData.intercom?.root] });
 }
-function renderWorld(now = performance.now()) {
+const sprintCamera = createBearSprintCamera(camera);
+let gameplayCamera = camera;
+function renderWorld(now = performance.now(), camera = gameplayCamera) {
   renderer.info.reset();
   garden.userData.intercom?.render(renderer, camera, now * .001,
     { enabled: arrivalReady && !bootingScene && !landingIntro && !document.hidden && !player.swimming,
@@ -178,15 +188,18 @@ function renderWorld(now = performance.now()) {
   renderer.render(scene, camera);
 }
 // Rooms (each returns a Group)
+const reviewParams = new URLSearchParams(location.search);
+const localReview = ['127.0.0.1', 'localhost'].includes(location.hostname) && reviewParams.has('review');
+const requestedMansion = reviewParams.get('mansion');
+const mansionArchive = localReview && /^v(?:0[4-9]|10)$/.test(requestedMansion) ? requestedMansion : null;
 const worldZones = createWorldZones();
-const garden = createGarden({ prepareVisual: model => renderer.compileAsync(model, camera, scene) }); world.add(garden);
+const garden = createGarden({ mansionArchive, prepareVisual: model => renderer.compileAsync(model, camera, scene) });
+world.add(garden);
 const goatMan = garden.getObjectByName('ArrivalGoatMan');
-const basement = createInterior(0); world.add(basement);
-const kitchen = createInterior(2); world.add(kitchen);
-const upperGallery = createInterior(3); world.add(upperGallery);
-const living = createInterior(1); world.add(living);
-const observatory = createInterior(4); world.add(observatory);
-const elevator = createElevator(); world.add(elevator);
+const interiors = mansionArchive ? FLOOR_NAMES.map((_, i) => createInterior(i)) : [];
+for (const interior of interiors) world.add(interior);
+const elevator = mansionArchive ? createElevator() : null;
+if (elevator) world.add(elevator);
 
 
 
@@ -195,7 +208,7 @@ let asteroidTerrain = null;
 let asteroidSurfaceDetail;
 let scimmia;
 let shark, fishSchool;
-let catColony;
+let catColony, penguinColony;
 let catReviewActive = false;
 let fishReviewFollow = null;
 let sharkReviewFollow = null;
@@ -226,13 +239,13 @@ const roomLightSpots = [
   { y: FLOOR_Y[3] + 2.8, color: 0xffdfbe, intensity: 1.2 }, // new upper gallery
   { y: FLOOR_Y[4] + 2.7, color: 0x9fc6ff, intensity: 1.0 }, // observatory - cool starlight blue
 ];
-roomLightSpots.forEach(spot => {
+if (mansionArchive) roomLightSpots.forEach(spot => {
   const light = new THREE.PointLight(spot.color, spot.intensity, 9, 2);
   light.position.set(0, spot.y, -2);
   scene.add(light);
 });
 
-const rooms = [garden, basement, kitchen, living, upperGallery, observatory];
+const rooms = [garden, ...interiors];
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 
@@ -252,17 +265,20 @@ function buildCollisionWorld() {
     colliders.addSource(garden.userData.collisionSource, exterior.matrixWorld);
     delete garden.userData.collisionSource;
   } else colliders.addRoot(exterior);
-  for (const room of [basement, kitchen, living, upperGallery, observatory]) colliders.addRoot(room);
+  for (const room of interiors) colliders.addRoot(room);
+  colliders.addSource(arrivalCurtain.collisionSource, arrivalCurtain.root.matrixWorld);
   for (const name of ['ContactBooth', 'AsteroidSurfaceDetails', 'NaturalRocks', 'NaturalTrees', 'RoundStoneLandscape', 'BlenderSoccerPitch', 'LandingBeehive', 'LollipopBasket', 'MusicMonolith', 'ArrivalGoatMan', 'ChocolateTritonFountain', 'DeepGardenPond', 'DeepGardenPondExit', 'AsteroidCoaster', 'GardenStage', 'LynxTemple']) {
     const root = garden.getObjectByName(name);
     if (root) colliders.addRoot(root);
   }
-  colliders.addRoot(elevator);
+  if (elevator) colliders.addRoot(elevator);
+  const walnutLeaf = node => /WalnutLeaf/.test(node.name);
   for (const pivot of garden.userData.entryDoor?.pivots ?? []) {
-    colliders.addDynamicRoot(pivot, { filter: node => /WalnutLeaf/.test(node.name) });
+    if (mansionArchive) colliders.addDynamicRoot(pivot, { filter: walnutLeaf });
+    else colliders.addRoot(pivot, { dynamic: true, filter: walnutLeaf });
   }
-  if (elevator.userData.cabin) colliders.addDynamicRoot(elevator.userData.cabin);
-  if (elevator.userData.landingGates) colliders.addDynamicRoot(elevator.userData.landingGates);
+  if (elevator?.userData.cabin) colliders.addDynamicRoot(elevator.userData.cabin);
+  if (elevator?.userData.landingGates) colliders.addDynamicRoot(elevator.userData.landingGates);
   if(garden.userData.contactBooth?.userData.door)colliders.addDynamicRoot(garden.userData.contactBooth.userData.door.pivot,
     {filter:node=>node.userData.boothDoorPhysics===true});
   colliders.build();
@@ -271,7 +287,7 @@ function buildCollisionWorld() {
 
 // Player controller (first-person)
 // Camera remains the authoritative player position; the visual body follows it.
-const player = new Player(camera, null, { ...WALKING_DEFAULTS,
+const player = new Player(camera, null, { ...WALKING_DEFAULTS, groundSprint: WORLD_SPRINT,
   respawnPosition: new THREE.Vector3(0,EYE_HEIGHT,14*WORLD_SCALE),
   groundHeightAt: (x, z, feet) => {
     const entryHeight = entryHeightAt(x, z, feet);
@@ -300,7 +316,9 @@ let landingStarted = false;
 let arrivalReady = false;
 
 // hook controls
+let inputMode = matchMedia('(pointer: coarse)').matches ? 'touch' : 'keyboard';
 const updateGamepad = setupInput(renderer.domElement, null, player, {
+  onInputMode: mode => {inputMode=mode;},
   canLook:()=>!document.hidden&&(!window.__APP.inputBlocked||(garden.userData.coaster?.ride.active&&!coasterBoarding)),
   rotateView:(dx,dy)=>garden.userData.coaster?.ride.active?coasterLook.rotate(dx,dy):player.rotateView(dx,dy),
   onGamepadAction: handleGamepadAction,
@@ -312,10 +330,12 @@ const updateGamepad = setupInput(renderer.domElement, null, player, {
 
 // UI label
 const roomLabel = new RoomLabel(document.getElementById('ui-root'));
+roomLabel.el.setAttribute('role', 'status');
 
 // Stairs interaction UI
 const uiRoot = document.getElementById('ui-root');
 
+const explorationHud = createExplorationHud(uiRoot);
 const noticeButton = createWorkInProgressNotice(uiRoot, player);
 const elevatorHint = document.createElement('button');
 elevatorHint.type = 'button';
@@ -332,7 +352,7 @@ const activePointers = new Set();
 const sceneTap = createTapGesture();
 let intercomCalling = false;
 function interactionBlocked() {
-  return !arrivalReady || bootingScene || Boolean(landingIntro) || Boolean(elevatorTravel)
+  return !arrivalReady || bootingScene || !explorationHud.movement.canWalk || Boolean(landingIntro) || Boolean(elevatorTravel)
     || garden.userData.coaster?.ride.active || intercomCalling || Boolean(window.__APP?.inputBlocked) || document.hidden || player.swimming;
 }
 let enteringBooth = false;
@@ -533,21 +553,44 @@ intercomButton.dataset.testid = 'intercom-ring'; intercomButton.innerHTML = 'Suo
 intercomButton.setAttribute('aria-label', 'Suona il videocitofono'); uiRoot.append(intercomButton);
 const intercomOverlay = document.createElement('section'); intercomOverlay.className = 'intercom-call'; intercomOverlay.hidden = true;
 intercomOverlay.setAttribute('role', 'status'); intercomOverlay.setAttribute('aria-live', 'polite');
-intercomOverlay.innerHTML = '<div><span class="intercom-call__signal" aria-hidden="true">◉</span><p>Chiamata in corso…</p><small>Il video sarà disponibile qui.</small><div class="intercom-call__progress"></div></div>';
+intercomOverlay.innerHTML = '<div><span class="intercom-call__signal" aria-hidden="true">◉</span><p>Chiamata in corso…</p><div class="intercom-call__progress" aria-hidden="true"></div></div>';
+if (!mansionArchive) intercomOverlay.style.setProperty('--intercom-duration', `${CLOSED_HOUSE_CALL_SECONDS}s`);
 uiRoot.append(intercomOverlay);
+const intercomReply = document.createElement('div');
+intercomReply.className = 'intercom-reply';
+intercomReply.setAttribute('role', 'status');
+uiRoot.append(intercomReply);
+const intercomReplyCard = document.createElement('div');
+intercomReplyCard.className = 'intercom-reply__card';
+const intercomCat = document.createElement('img');
+intercomCat.src = intercomCatUrl;
+intercomCat.alt = 'Gatto arancione';
+intercomCat.width = intercomCat.height = 44;
+const intercomReplyText = document.createElement('p');
+intercomReplyText.textContent = 'La casa è chiusa per ora. Ripassa più avanti.';
+intercomReplyCard.append(intercomCat, intercomReplyText);
+let intercomReplyTimeout;
 const intercomCall = createIntercomCall({
   getTarget: () => garden.userData.entryDoor?.isOpen ? null : garden.userData.intercom?.target,
   isBlocked: interactionBlocked,
   hasLineOfSight: (from, to) => colliders.hasLineOfSight(from, to),
+  seconds: mansionArchive ? undefined : CLOSED_HOUSE_CALL_SECONDS,
   onStart: () => {
+    clearTimeout(intercomReplyTimeout);
+    intercomReplyCard.remove();
     intercomCalling = true; window.__APP.inputBlocked = true;
     window.dispatchEvent(new Event('clearinput')); player.velocity.set(0, 0, 0);
     intercomOverlay.hidden = false; intercomButton.hidden = true;
   },
-  onOpen: () => garden.userData.entryDoor?.requestOpen(),
   onFinish: () => {
+    if (mansionArchive) garden.userData.entryDoor.requestOpen();
     intercomCalling = false; window.__APP.inputBlocked = false; intercomOverlay.hidden = true;
-    window.dispatchEvent(new Event('clearinput')); roomLabel.show('Porta aperta', 2500);
+    window.dispatchEvent(new Event('clearinput'));
+    if (mansionArchive) roomLabel.show('Porta aperta', 3000);
+    else {
+      intercomReply.append(intercomReplyCard);
+      intercomReplyTimeout = setTimeout(() => intercomReplyCard.remove(), 3000);
+    }
   },
 });
 function ringIntercom() {
@@ -676,9 +719,14 @@ function beginLanding(replay = false) {
   window.__APP.inputBlocked = true;
   setGameplayControlsVisible(false);
   bootingScene = false;
+  // Settle onto the path stones during the approach, before the first input.
+  const support = colliders.move(arrival.end, new THREE.Vector3(0, -.025, 0), {
+    radius: player.colliderRadius, eyeHeight: EYE_HEIGHT, headClearance: player.headClearance,
+  });
   landingIntro = {
     startedAt: performance.now(),
     duration: ARRIVAL_DURATION,
+    correction: support.position.sub(arrival.end),
   };
 }
 
@@ -688,7 +736,9 @@ function setGameplayControlsVisible(visible) {
 }
 
 const startButton = splash.querySelector('.arrival-splash__start');
+const logoButton = splash.querySelector('.arrival-splash__logo-button');
 startButton.addEventListener('click', () => beginLanding());
+logoButton.addEventListener('click', () => beginLanding());
 // Required terrain/architecture/collisions and the small visual baseline only.
 // Higher visual tiers are independent of this gate and can fail without blocking play.
 Promise.all([playerBody.ready, asteroidReady, garden.userData.exteriorReady, garden.userData.surfaceDetailsReady, garden.userData.landscapeReady, garden.userData.beehiveReady, garden.userData.chocolateFountainReady, garden.userData.stageReady, garden.userData.lynxTempleReady, garden.userData.lollipopBasketReady, garden.userData.contactBoothReady, garden.userData.musicMonolithReady]).then(async () => {
@@ -697,6 +747,10 @@ Promise.all([playerBody.ready, asteroidReady, garden.userData.exteriorReady, gar
   rocks?.updateWorldMatrix(true,false);
   const rockBounds = rocks?.userData.placementBounds?.map(box => box.clone().applyMatrix4(rocks.matrixWorld)) ?? [];
   scimmia = addScimmiaNpc(garden, garden.userData.coaster.supports, asteroidTerrain.heightAt, rockBounds);
+  const curtainLogo = splash.querySelector('.arrival-splash__logo');
+  await curtainLogo.decode().catch(() => {});
+  arrivalCurtain = createArrivalCurtain(curtainLogo);
+  world.add(arrivalCurtain.root);
   atmosphere = addAsteroidAtmosphere(world,(x,z) => {
     const localX=x/WORLD_SCALE, localZ=z/WORLD_SCALE;
     if (garden.userData.ponds.some(pond => pond.layout.contains(localX,localZ))) return null;
@@ -709,16 +763,23 @@ Promise.all([playerBody.ready, asteroidReady, garden.userData.exteriorReady, gar
   const catProbeDimensions = {
     radius: .3 * CAT_SIZE_MULTIPLIER, eyeHeight: .33 * CAT_SIZE_MULTIPLIER, headClearance: .3 * CAT_SIZE_MULTIPLIER,
   };
-  catColony = addCatColony(garden, asteroidTerrain.heightAt, {
+  const penguinProbeDimensions = { radius: .40, eyeHeight: .84, headClearance: .32 };
+  const npcLayout = {
     trees: garden.getObjectByName('NaturalTrees')?.userData.placements,
     supports: garden.userData.coaster.supports,
-    blocked(point) {
-      catProbe.copy(point);
-      catProbe.y += catProbeDimensions.eyeHeight + .06;
-      const { position } = colliders.move(catProbe, still, catProbeDimensions);
-      return Math.hypot(position.x - catProbe.x, position.z - catProbe.z) > .025
-        || Math.abs(position.y - catProbe.y) > .04;
-    },
+  };
+  function npcBlocked(point, dimensions) {
+    catProbe.copy(point);
+    catProbe.y += dimensions.eyeHeight + .06;
+    const { position } = colliders.move(catProbe, still, dimensions);
+    return Math.hypot(position.x - catProbe.x, position.z - catProbe.z) > .025
+      || Math.abs(position.y - catProbe.y) > .04;
+  }
+  catColony = addCatColony(garden, asteroidTerrain.heightAt, {
+    ...npcLayout, blocked: point => npcBlocked(point, catProbeDimensions),
+  });
+  penguinColony = addPenguinColony(garden, asteroidTerrain.heightAt, {
+    ...npcLayout, catRoutes: catColony.routes, blocked: point => npcBlocked(point, penguinProbeDimensions),
   });
   registerWorldContent(worldZones, world, { asteroid: asteroidTerrain.model, elevator });
   fireworksBounds = new THREE.Box3().setFromObject(asteroidTerrain.model)
@@ -727,19 +788,14 @@ Promise.all([playerBody.ready, asteroidReady, garden.userData.exteriorReady, gar
   worldZones.refreshBounds();
   loadProgress.value = 94;
   // Compile materials behind the opaque video before allowing the first flight.
-  // The bear stays hidden until this finishes, so it has to be forced into the compile.
-  playerBody.retainForCompile(true);
-  try {
-    await Promise.all([renderer.compileAsync(scene, camera), renderer.compileAsync(spaceSky.scene, spaceSky.camera),
-      renderer.compileAsync(garden.userData.pond.submergedScene, camera),
-      renderer.compileAsync(garden.userData.coaster.submergedScene, camera)]);
-  } finally {
-    playerBody.retainForCompile(false);
-  }
-  renderWorld();
+  await Promise.all([renderer.compileAsync(scene, camera), renderer.compileAsync(spaceSky.scene, spaceSky.camera),
+    renderer.compileAsync(garden.userData.pond.submergedScene, camera),
+    renderer.compileAsync(garden.userData.coaster.submergedScene, camera)]);
+  playerBody.prepareFirstDraw(renderWorld);
   loadProgress.value = 100;
   await new Promise(resolve => window.setTimeout(resolve, 250));
   arrivalReady = true;
+  logoButton.disabled = false;
   startButton.disabled = false;
   startButton.hidden = false;
   loadProgress.hidden = true;
@@ -802,7 +858,7 @@ document.addEventListener('pointerdown', (ev)=>{
 });
 
 function highlightSteps(on){
-  const cabin = elevator.userData.cabin;
+  const cabin = elevator?.userData.cabin;
   if (!cabin) return;
   cabin.traverse(m => {
     if (m.isMesh && m.material){
@@ -813,7 +869,7 @@ function highlightSteps(on){
 }
 
 function canUseElevator() {
-  return !interactionBlocked() && elevatorLandingAt(player.getPosition()) !== null;
+  return Boolean(elevator) && !interactionBlocked() && elevatorLandingAt(player.getPosition()) !== null;
 }
 function updateElevatorHint() {
   const active = !menuOpen && canUseElevator();
@@ -843,6 +899,7 @@ function closeStairsMenu(){
 }
 
 function movePlayerFloor(dir){
+  if (!menuOpen) return;
   const pos = player.getPosition();
   // find nearest floor
   let idx = 0; let best = Infinity;
@@ -880,7 +937,7 @@ function handleSceneInteraction(clientX, clientY) {
   pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
   pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
   camera.updateMatrixWorld();
-  raycaster.setFromCamera(pointer, camera);
+  raycaster.setFromCamera(pointer, gameplayCamera);
   const musicControls = garden.userData.musicMonolithControls;
   if (musicControls && raycaster.intersectObject(musicControls.change, false).length
       && useMusicControl('switchAlbum')) return;
@@ -907,7 +964,7 @@ function handleSceneInteraction(clientX, clientY) {
     activateJetpack();
     return;
   }
-  const elevatorHit = raycaster.intersectObject(elevator, true).some(hit => hit.object.userData.isElevatorSelector && hit.distance < 3.0);
+  const elevatorHit = elevator && raycaster.intersectObject(elevator, true).some(hit => hit.object.userData.isElevatorSelector && hit.distance < 3.0);
 
   if (elevatorHit && canUseElevator()) {
     showStairsMenu();
@@ -1009,6 +1066,7 @@ addEventListener('pagehide',()=>{
   shark?.dispose();
   fishSchool?.dispose();
   catColony?.dispose();
+  penguinColony?.dispose();
   atmosphere?.dispose();
   asteroidSurfaceDetail?.dispose();
   // Also release GPU resources if the browser retains this page in its history cache.
@@ -1047,6 +1105,7 @@ function animate(){
       } else if (landingIntro) {
         const progress = Math.min(1, (now - landingIntro.startedAt) / landingIntro.duration);
         const frame = arrival.sample(progress);
+        frame.position.addScaledVector(landingIntro.correction, THREE.MathUtils.smoothstep(progress, .85, 1));
         player.setPosition(frame.position);
         player.velocity.set(0, 0, 0);
         facePlayerAt(frame.focus);
@@ -1055,6 +1114,9 @@ function animate(){
           landingIntro = null;
           atmosphereLandedAt = now;
           scimmia?.start();
+          explorationHud.movement.start();
+          playerBody.prepareWalk();
+          mobileControls?.classList.add('look-only');
           window.__APP.inputBlocked = false;
           setGameplayControlsVisible(true);
         } else {
@@ -1077,7 +1139,7 @@ function animate(){
           lastStairsToggle = performance.now();
         }
       } else {
-        if (!window.__APP.inputBlocked) player.update(dt, colliders);
+        if (!window.__APP.inputBlocked) player.update(dt, colliders, explorationHud.movement);
       }
       if (sharkReviewFollow) followSharkForReview();
       if (fishReviewFollow) followFishForReview();
@@ -1088,10 +1150,12 @@ function animate(){
       const ground=asteroidTerrain?.heightAt(camera.position.x/WORLD_SCALE,camera.position.z/WORLD_SCALE)??null;
       coasterVisualQuality(rideQuality.active,camera.position,ground===null?null:ground*WORLD_SCALE,rideQuality);
       updateLollipopHint();
+      playerBody.update(dt, !bootingScene && !landingIntro && !underwater && !coasterBoarding && !scimmiaReviewFollow && !catReviewActive,Boolean(garden.userData.coaster?.ride.active));
+      gameplayCamera = sprintCamera.update(playerBody.sprintBlend);
       // No culling before collision capture; the zones own rendering visibility only.
-      if (arrivalReady) worldZones.update(camera, { enabled: !underwater && !document.hidden });
+      if (arrivalReady) worldZones.update(gameplayCamera, { enabled: !underwater && !document.hidden });
       for (const visual of garden.userData.visualLods) {
-        visual.update(now * .001, camera, renderer.domElement.height,
+        visual.update(now * .001, gameplayCamera, renderer.domElement.height,
           { enabled: arrivalReady && !bootingScene && !underwater && !document.hidden,maxDetail:rideQuality.maxDetail });
       }
       if (!underwater) {
@@ -1100,7 +1164,6 @@ function animate(){
         garden.userData.animateJetpack?.(now * .001);
         garden.userData.animateBees?.(now * .001);
       }
-      playerBody.update(dt, !bootingScene && !landingIntro && !underwater && !coasterBoarding && !scimmiaReviewFollow && !catReviewActive,Boolean(garden.userData.coaster?.ride.active));
       if(garden.userData.coaster?.ride.active&&currentCoasterFrame&&!coasterBoarding&&!underwater){
         playerBody.root.position.copy(currentCoasterFrame.feet).addScaledVector(currentCoasterFrame.forward,-.291);
         playerBody.root.quaternion.copy(currentCoasterFrame.quaternion);
@@ -1118,6 +1181,16 @@ function animate(){
         ground,
       });
       const landedSeconds = atmosphereLandedAt === null ? null : (now-atmosphereLandedAt)*.001;
+      arrivalCurtain?.update(bootingScene || Boolean(landingIntro), landedSeconds, reducedEffects.matches);
+      const controlsVisible = !noticeButton.hidden && !bootingScene && !landingIntro;
+      const couldWalk = explorationHud.movement.canWalk;
+      explorationHud.update(Math.min(elapsed,.25),controlsVisible && !window.__APP.inputBlocked && !document.hidden,
+        controlsVisible, inputMode);
+      if (!couldWalk && explorationHud.movement.canWalk) {
+        playerBody.prepareSprint();
+        sprintCamera.update(.5);
+        mobileControls?.classList.remove('look-only');
+      }
       const daylight = landingIntro ? 0 : (landedSeconds === null || atmospherePreview)
         ? 1 : THREE.MathUtils.smoothstep(landedSeconds,0,3.5);
       ambient.intensity = THREE.MathUtils.lerp(.17,.62,daylight) + shellLight*.30;
@@ -1138,6 +1211,11 @@ function animate(){
       fishSchool?.update(dt, camera, { enabled: pondActorsEnabled, underwater });
       catColony?.update(dt, camera, {
         enabled: pondActorsEnabled && !underwater && !rideQuality.active,
+        reducedMotion: reducedEffects.matches,
+      });
+      penguinColony?.update(dt, camera, {
+        enabled: pondActorsEnabled && !underwater && !rideQuality.active
+          && !insideHouse(camera.position.x / WORLD_SCALE, camera.position.z / WORLD_SCALE),
         reducedMotion: reducedEffects.matches,
       });
       if (goatMan) updateGoatHeadMan(goatMan, dt, camera, {
@@ -1198,7 +1276,6 @@ function followScimmiaForReview(position) {
   facePlayerAt(scimmiaReviewTarget.set(position.x,position.y+.81,position.z));
 }
 // Local architectural review, excluded from the normal game experience.
-const reviewParams = new URLSearchParams(location.search);
 const sharkReviewEye = new THREE.Vector3(), sharkReviewTarget = new THREE.Vector3();
 function followSharkForReview() {
   const { position, surface } = shark.state;
@@ -1244,13 +1321,14 @@ function followFishForReview() {
   facePlayerAt(fishReviewTarget);
 }
 const fishReviewOutboundEye = new THREE.Vector3(), fishReviewReturnEye = new THREE.Vector3();
-if (['127.0.0.1','localhost'].includes(location.hostname) && reviewParams.has('review')) {
+if (localReview) {
   const review=document.createElement('details');
   review.addEventListener('click', event => {
     if (event.target.tagName === 'BUTTON') {
       sharkReviewFollow = null;
       shark?.review();
       catColony?.review();
+      penguinColony?.review();
       catReviewActive = false;
       if (fishReviewFollow) {
         fishReviewFollow = null;
@@ -1275,23 +1353,31 @@ if (['127.0.0.1','localhost'].includes(location.hostname) && reviewParams.has('r
   };
   review.append(replayArrival);
   const monolith = MUSIC_MONOLITH_PLACEMENT;
+  const goat = GOAT_HEAD_MAN_PLACEMENT;
+  const goatReviewX = goat.x + Math.sin(goat.yaw) * 1.15 / WORLD_SCALE;
+  const goatReviewZ = goat.z + Math.cos(goat.yaw) * 1.15 / WORLD_SCALE;
   const approachDistance = 2.1 / WORLD_SCALE;
-  const reviewPoints=[...FLOOR_NAMES.map((name,i)=>({name,y:FLOOR_Y[i],x:.5,z:2.4})),
+  const reviewPoints=[
     {name:'Monolite musicale', y:terrainHeight(monolith.x, monolith.z) * WORLD_SCALE,
       x:monolith.x - BASE_HOUSE_X + Math.sin(monolith.yaw) * approachDistance,
       z:monolith.z - BASE_HOUSE_Z + Math.cos(monolith.yaw) * approachDistance,
       yaw:monolith.yaw + Math.PI},
+    {name:'Capra sul vialetto', y:terrainHeight(goatReviewX, goatReviewZ) * WORLD_SCALE,
+      x:goatReviewX - BASE_HOUSE_X, z:goatReviewZ - BASE_HOUSE_Z, yaw:goat.yaw + Math.PI},
     {name:'Veranda',y:.441*WORLD_SCALE,x:-10.5,z:1.2},
     {name:'Voliera',y:9.962*WORLD_SCALE,x:-10,z:.3},
     {name:'Veranda · raccordo',y:.15*WORLD_SCALE,x:-8,z:6.5,yaw:2.8,pitch:.22,hold:true},
     {name:'Angolo casa · terreno',y:0,x:7.5,z:6.5,yaw:-2.4,pitch:.12,hold:true},
     {name:'Vialetto · pietre',y:0,x:-1.65,z:28.5,pitch:-.48,hold:true},
     {name:'Voliera · chioma',y:11*WORLD_SCALE,x:-10,z:.3,yaw:-Math.PI/2,pitch:.4,hold:true},
-    {name:'Ascensore · cabina',y:FLOOR_Y[0],x:.3,z:.85,yaw:3.48,pitch:.08,hold:false},
-    {name:'Torre destra',y:9.845*WORLD_SCALE,x:14.3,z:.95,yaw:2.567,pitch:-.3},
-    {name:'Torre sinistra',y:17.233*WORLD_SCALE,x:-13.05,z:5.35,yaw:2.567,pitch:-.3},
-    {name:'Torre destra · foro',y:14.135561*WORLD_SCALE,x:14.3,z:.95,yaw:2.567,pitch:-.4},
-    {name:'Torre sinistra · foro',y:19.59305*WORLD_SCALE,x:-13.05,z:5.35,yaw:2.567,pitch:-.4},
+    ...(mansionArchive ? [
+      ...FLOOR_NAMES.map((name,i)=>({name,y:FLOOR_Y[i],x:.5,z:2.4})),
+      {name:'Ascensore · cabina',y:FLOOR_Y[0],x:.3,z:.85,yaw:3.48,pitch:.08},
+      {name:'Torre destra',y:9.845*WORLD_SCALE,x:14.3,z:.95,yaw:2.567,pitch:-.3},
+      {name:'Torre sinistra',y:17.233*WORLD_SCALE,x:-13.05,z:5.35,yaw:2.567,pitch:-.3},
+      {name:'Torre destra · foro',y:14.135561*WORLD_SCALE,x:14.3,z:.95,yaw:2.567,pitch:-.4},
+      {name:'Torre sinistra · foro',y:19.59305*WORLD_SCALE,x:-13.05,z:5.35,yaw:2.567,pitch:-.4},
+    ] : []),
     {name:'Suolo e crateri',y:32*WORLD_SCALE,x:-30,z:48,pitch:-.55,hold:true},
     {name:'UFO',y:6*WORLD_SCALE,x:-30.65,z:-3.43,pitch:-.42,hold:true},
     {name:'Tastiera',y:0,x:-4.85,z:15.2,pitch:-.3,hold:true},
@@ -1305,9 +1391,14 @@ if (['127.0.0.1','localhost'].includes(location.hostname) && reviewParams.has('r
     button.onclick=()=>{review.open=false;splashVideo.pause();splash.remove();bootingScene=false;landingIntro=null;elevatorTravel=null;window.__APP.inputBlocked=hold;setGameplayControlsVisible(true);player.setPosition(new THREE.Vector3(HOUSE_X+x * WORLD_SCALE,y+EYE_HEIGHT,HOUSE_Z+z * WORLD_SCALE));player.velocity.set(0,0,0);player.yaw=yaw;player.pitch=pitch;player.updateCamera();};review.append(button);
     if(name==='Ascensore · cabina'&&new URLSearchParams(location.search).get('view')==='elevator')openInitialReview=button.onclick;
     if(name==='Monolite musicale'&&new URLSearchParams(location.search).get('view')==='monolith')openInitialReview=button.onclick;
+    if(name==='Capra sul vialetto' && reviewParams.get('view')==='goat')openInitialReview=button.onclick;
   });
   const stats=document.createElement('span');review.append(stats);document.body.append(review);
   for (const [label,view,eye,target] of [
+    ['Casa · facciata','house',[12,64,137],[8,70,2]],
+    ['Casa · ingresso','house-entry',[6,8,48],[4,12,31]],
+    ['Casa · retro','house-back',[70,51,-111],[7,65,0]],
+    ['Casa · cupola','house-roof',[66,183,39],[9,153,-7]],
     ['Terreno · panoramica','terrain',[355,245,350],[0,-48,0]],
     ['Terreno · cratere UFO','terrain-ufo',[-179,13,-107],[-145,-4,-75]],
     ['Terreno · regolite','terrain-regolith',[-36,2.65,179],[-40,0,173]],
@@ -1391,6 +1482,34 @@ if (['127.0.0.1','localhost'].includes(location.hostname) && reviewParams.has('r
       player.velocity.set(0, 0, 0);
       facePlayerAt(target);
       window.__APP.reviewCats = options => catColony.review(options);
+    };
+    review.insertBefore(button, stats);
+    if (reviewParams.get('view') === view) openInitialReview = button.onclick;
+  }
+  for (const [view, label, mode] of [
+    ['penguins', 'Pinguini in fila', 'file'],
+    ['penguins-roam', 'Pinguino solitario', 'roam'],
+    ['penguins-hop', 'Pinguino che prova a volare', 'idle'],
+  ]) {
+    const button = document.createElement('button');
+    button.textContent = label;
+    button.onclick = () => {
+      if (!arrivalReady || intercomCalling) return;
+      const pose = penguinColony?.review(mode);
+      if (!pose) return;
+      review.open = false;
+      splashVideo.pause(); splash.remove(); bootingScene = false; landingIntro = null; elevatorTravel = null;
+      window.__APP.inputBlocked = true;
+      setGameplayControlsVisible(true);
+      const wide = mode === 'file';
+      const walking = mode === 'roam';
+      const distance = wide ? 11.5 : walking ? 6.8 : 3.35;
+      const angle = wide ? .22 : pose.yaw + .77;
+      const target = pose.position.clone().add(new THREE.Vector3(0, .66, 0));
+      const eye = target.clone().add(new THREE.Vector3(Math.sin(angle) * distance, distance * .38, Math.cos(angle) * distance));
+      player.setPosition(eye);
+      player.velocity.set(0, 0, 0);
+      facePlayerAt(target);
     };
     review.insertBefore(button, stats);
     if (reviewParams.get('view') === view) openInitialReview = button.onclick;
@@ -1638,9 +1757,10 @@ if (['127.0.0.1','localhost'].includes(location.hostname) && reviewParams.has('r
       shark: shark?.state,
       fishSchool: fishSchool?.state,
       cats: catColony?.state,
-      elevator: { available: canUseElevator(), landing: elevatorLandingAt(player.getPosition()),
+      penguins: penguinColony?.state,
+      elevator: elevator ? { available: canUseElevator(), landing: elevatorLandingAt(player.getPosition()),
         travelling: Boolean(elevatorTravel), cabinY: elevator.userData.cabin.position.y * WORLD_SCALE,
-        cabinHeight: elevator.userData.cabinHeight * WORLD_SCALE },
+        cabinHeight: elevator.userData.cabinHeight * WORLD_SCALE } : null,
       coaster: garden.userData.coaster ? { active: garden.userData.coaster.ride.active,
         progress: garden.userData.coaster.ride.progress, length: garden.userData.coaster.route.length,
         available: coasterAvailable(), underwater: garden.userData.coaster.containsWater(camera.position),

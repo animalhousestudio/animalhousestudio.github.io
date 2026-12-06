@@ -54,8 +54,10 @@ export function selectTreePlacements(templates, pitch) {
   for (let i = 0; i < 700 && placements.length < 12; i++) {
     const template = templates[(placements.length - 6) % templates.length];
     const angle = noise(i, 81) * Math.PI * 2, radius = .52 + noise(i, 82) * .40;
-    const x = GARDEN.x + Math.cos(angle) * GARDEN.rx * radius;
-    const z = GARDEN.z + Math.sin(angle) * GARDEN.rz * radius;
+    // The golden tree behind the booth moves west of the curtain. Keep its
+    // rotation, height, and the deterministic candidates for the other trees.
+    const x = i === 75 ? -30 : GARDEN.x + Math.cos(angle) * GARDEN.rx * radius;
+    const z = i === 75 ? 7.5 : GARDEN.z + Math.sin(angle) * GARDEN.rz * radius;
     const height = (template.variant === 'Green' ? 4.7 : 6) + noise(i, 83) * 1.8;
     const yaw = noise(i, 84) * Math.PI * 2;
     const matrix = new Matrix4().makeRotationY(yaw).scale(new Vector3(height, height, height));

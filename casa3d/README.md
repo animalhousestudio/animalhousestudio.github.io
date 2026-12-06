@@ -35,7 +35,9 @@ Una vecchia nota non attesta lo stato attuale o una verifica mai completata.
 | `test/` | Test automatici |
 | `dist/`, `assets/`, `index.html` | Output della build; modificare i sorgenti e `index.template.html` |
 
-La scena attiva usa `mansion-v10`. Il prototipo greybox è stato rimosso:
+La scena attiva usa `mansion-exterior-v01` e la casa è chiusa. In locale
+`?review&mansion=v10` apre la versione percorribile per lavorare agli interni.
+Il prototipo greybox è stato rimosso:
 i vecchi URL con `?scene=greybox` aprono il mondo principale.
 
 Prima di ampliare il mondo registrare il costo iniziale e la strategia di

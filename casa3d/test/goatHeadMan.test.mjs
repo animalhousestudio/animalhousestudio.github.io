@@ -50,7 +50,7 @@ test('the goat-headed man stands beside the monolith, feet on the terrain', () =
   assert.ok(dx * Math.cos(yaw) - dz * Math.sin(yaw) > 0);
   assert.equal(root.position.y, terrainHeight(root.position.x, root.position.z));
   assert.equal(root.rotation.y, yaw);
-  assert.equal(root.scale.x, 1 / WORLD_SCALE);
+  assert.ok(Math.abs(root.scale.x * WORLD_SCALE * envelope.max[1] - 1.915) < .002);
   assert.equal(root.userData.streamingBoundary, true);
   assert.deepEqual(
     [GOAT_HEAD_MAN_PLACEMENT.x, GOAT_HEAD_MAN_PLACEMENT.z],

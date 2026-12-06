@@ -20,6 +20,336 @@ e [WORLD_CONTENT.md](../WORLD_CONTENT.md); l'inventario in
 - Aggiornare registro/stato/guide se cambiano. Non riscrivere risultati storici
   come nuove misure: aggiungere una voce che li supera e rimandare ad essa.
 
+## 2026-12-06 · Primo movimento e comandi progressivi
+
+**Implementato.** Logo e ATTERRA avviano la discesa. ATTERRA e CREDITS sono bianchi su sfondo trasparente. Il menu ! usa tre righe senza caselle, con atterra in grigio chiaro e barrato. Gli obiettivi e le indicazioni usano il carattere di sistema.
+
+All'arrivo si può ruotare la visuale. Il passo si sblocca dopo 3,5 secondi e la corsa dopo altri 3,5. Il suggerimento si adatta a mouse, touch o gamepad. Sul terreno si cammina a 6 m/s invece di 7,6 e si corre a 13,68 m/s. La discesa raccorda la quota di arrivo con l'appoggio fisico sul vialetto.
+
+**Costo.** Nel primo rendering già previsto dietro il video si preparano la presa e le zampe aperte. Le rotazioni di riposo sono allocate alla creazione. Una posa di prova viene applicata e ripristinata prima dello sblocco di ciascuna andatura. Una verifica di collisione per atterraggio. Nessuna nuova risorsa esterna.
+
+**Verificato.** Build locale con deploy.ps1 e 295 test superati. Controllato in ?review il clic sul logo da desktop e il tocco su ATTERRA in emulazione mobile, con apertura dei crediti, obiettivi, suggerimenti e comparsa della leva alla seconda fase. Verificato il blocco degli spostamenti con rotazione libera e lo sblocco con i tasti già premuti. Al termine del caricamento WebGL aveva ricevuto tutti e sei i buffer delle posizioni delle zampe aperte.
+
+**Da verificare.** Tempi GPU e fluidità percepita sul computer di gioco, telefono fisico e gamepad.
+
+## 2026-12-06 · Zampa sinistra nella falcata in piedi
+
+**Implementato.** La spalla sinistra libera si solleva meno e il gomito segue con un leggero ritardo. Il ciclo delle braccia dura ancora due cicli delle gambe. La modifica interessa le rotazioni di due ossa del modello esistente.
+
+**Verificato.** Build locale e 294 test superati. Il test di proiezione controlla la zampa aperta a sguardo orizzontale in 16:9 e a 360 × 800. Nella build giocabile, su 60 fotogrammi di falcata presso la capra, la punta più alta campionata raggiunge il 58% dell'altezza partendo dall'alto.
+
+**Da verificare.** Resa su telefono fisico.
+
+## 2026-12-06 · Corsa a quattro zampe in prima persona
+
+**Implementato.** Nella copia locale basata su `0f17598` gli occhi passano da 1,63 m a 0,72 m, sulla verticale della capsula. Le spalle si abbassano prima che lo sguardo raggiunga la quota finale. Le zampe anteriori avanzano a turno nel bordo basso dell'inquadratura. La testa è esclusa dalla visuale del giocatore lungo tutta la transizione. Il videocitofono usa ancora il ritratto con la testa completa.
+
+**Costo.** Riusati il modello e le 16 pose precalcolate. Eliminati il raggio di collisione per la camera esterna e la copia dei materiali per la dissolvenza della testa.
+
+**Verificato.** Build con `deploy.ps1` e 293 test superati. Sul rig sono state controllate la proiezione delle zampe a 16:9 e 360 × 800 e la distanza del busto dal piano di taglio durante la transizione. Nella build locale, partendo da `?review&view=goat`, provati l'ingresso in corsa da tastiera, lo sguardo orizzontale, lo sguardo a 85° verso il terreno e il ritorno alla posa con il leccalecca.
+
+**Da verificare.** Sensazione dei comandi su gamepad e telefono fisico. Tempi GPU non misurati.
+
+## 2026-12-05 · Visuale in terza persona durante la corsa
+
+L'orso passa alla corsa a quattro zampe in 1,7 s e torna alla posa ferma in
+1,5 s dopo uno sprint completo. Camera, posa e velocità seguono la stessa
+progressione. La corsa raggiunge 13,68 m/s, il 20% in più. Il leccalecca e
+l'eventuale tazza si ritirano insieme alle zampe. I suggerimenti di movimento
+sono in tondo.
+
+La camera arretra di 2,45 m, si alza e si sposta un po' di lato. Una ricerca
+nel mondo delle collisioni accorcia l'inquadratura davanti ai muri. La testa
+compare gradualmente quando la camera si è allontanata. Il rendering usa lo
+stesso modello e un solo passaggio principale. I tempi GPU restano da misurare.
+
+Build locale completata e 293 test superati, inclusi velocità, inquadratura
+delle zampe in orizzontale e verticale, distanza della camera dagli ostacoli
+e ripristino degli oggetti impugnati. In `?review&view=goat` sono stati
+verificati la corsa da dietro e il ritorno alla prima persona con il
+leccalecca. Da provare su dispositivo touch fisico.
+
+## 2026-12-05 · Corpo completo in corsa
+
+Ripristinata la geometria integrale del busto. La testa torna visibile quando il collo si abbassa e la camera arretra di 15 cm durante la transizione. In posa di sprint verificata la proiezione di vertici di testa e busto nella metà inferiore dello schermo a 16:9. Build locale e 289 test superati. Resta la prova visiva in movimento.
+
+## 2026-12-05 · Ritmo delle braccia e vista in corsa
+
+Le braccia completano un ciclo ogni due cicli delle gambe. Durante la corsa la geometria del busto viene esclusa dalla vista mantenendo gli arti animati. Le due icone compaiono insieme all’atterraggio. Checklist e suggerimenti hanno sfondo trasparente, il puntino sfuma quando il movimento è disponibile.
+
+Build locale completata e 289 test superati. Resta la prova visiva della transizione in corsa.
+
+## 2026-12-05 · Corsa a quattro zampe e obiettivi
+
+La corsa abbassa busto e visuale. Le zampe anteriori completano un ciclo ogni quattro delle posteriori. Le pose sono precalcolate sullo scheletro. Il lecca lecca torna in mano dopo la corsa.
+
+Il puntino centrale e due brevi suggerimenti accompagnano il movimento. A sipario aperto il menu mostra tre obiettivi con il primo completato.
+
+Verificati build locale, 289 test e apertura del menu nel browser. Restano da valutare la fluidità percepita e i comandi su dispositivi fisici touch e gamepad.
+
+## 2026-12-05 · Artigli e cadenza della corsa
+
+Riprese le ampiezze di spalla e gomito del progetto sulla scrivania. Il braccio libero si piega in movimento, la destra accompagna il leccalecca con ampiezza ridotta. Un ciclo delle braccia ogni due delle gambe. Artigli aperti ricurvi con punta avorio e base scura, artigli della presa allungati e sfumati. Geometria preparata al caricamento. Build locale e 288 test superati, inclusa la cadenza sul rig. Provato il movimento nella vista della capra. Tempi GPU non misurati.
+
+## 2026-12-05 · Leccalecca nella destra e braccio sinistro al fianco
+
+La destra impugna il leccalecca dall’atterraggio. La tazza raccolta passa nella sinistra. Le zampe aperte riusano il materiale del pelo delle braccia. La posa al fianco viene calcolata una volta su tre ossa, senza aggiornare tutta la gerarchia per ogni passo. Verificati presa e logo nella vista frontale, materiale condiviso e movimento del polso sul modello. Build locale e 289 test superati. Tempi dei fotogrammi durante il percorso da misurare.
+
+## 2026-12-05 · Confronto frontale con la capra e gomiti dell’orso
+
+L’orso misura 1,80 m. La capra misura circa 1,92 m fino alle corna, con gli occhi a 1,71 m dal terreno. La posa delle braccia conserva la rotazione longitudinale del rig. Eliminati i 64 ciuffi conici per zampa e ridotta l’oscillazione delle mani libere. Build locale riuscita, 288 test superati e confronto frontale verificato nel browser in `?review&view=goat`. La vista verso i piedi resta da verificare visivamente.
+
+## 2026-12-05 · Altezza dei personaggi e zampe in verticale
+
+Orso e capra a 1,80 m, con camera dell’orso a circa 1,63 m e collisione fino alla sommità. Scala applicata nel gioco. La posa usa il rig esistente e avvicina le zampe al centro sugli schermi stretti. Oscillazione delle braccia ridotta, ciclo del passo più lento, palmi più affusolati e artigli più corti. Velocità di spostamento invariata. Il test di proiezione controlla entrambe le zampe su 60 fotogrammi a 360 × 800. Build locale riuscita e suite completa con 287 test superati. Verificata la vista verticale nel browser. Da provare su telefono fisico.
+
+## 2026-12-05 · Camminata e goat del monolite
+
+Integrati dalla copia alternativa sul Desktop il ciclo di camminata dell’orso e il [personaggio goat](../art/goat-man-v01/README.md). Il passo segue la velocità orizzontale a terra e muove le braccia libere. Il goat poggia sul terreno accanto al monolite, con modello opzionale e collider residente. Posizione e costi sono nel registro asset.
+
+Verificati 286 test con `node --test casa3d/test/*.test.mjs`, build locale con `deploy.ps1` e presenza del goat a destra del pannello in `?review&view=monolith`. Camminata e gestione delle mani verificate dai test. Restano da provare la resa in movimento su dispositivo reale e il costo GPU.
+
+## 2026-12-02 · Casa Lince nel gioco
+
+**Implementato.** Esportato l'ultimo salvataggio di
+`casa-esterno-veranda-blu.blend` nel modello residente `mansion-exterior-v01`.
+La revisione include finestre con persiane, orecchie intarsiate, aggetto,
+tettoie in laterizio blu e cupola più alta. Lo script seleziona la geometria
+visibile e omette il citofono montato dal runtime.
+
+**Verificato.** Blender 5.2 ha completato l'export. Il GLB passa da
+14.314.588 a 17.395.732 byte e da 337.967 a 331.626 triangoli prima del
+batching. `node --test --test-reporter dot casa3d/test/*.test.mjs` supera
+tutti i 276 test. [Manifest](../art/mansion-exterior-v01/manifest.json).
+
+**Da verificare.** Resa nell'anteprima locale e tempi GPU.
+
+## 2026-12-02 · Tettoie in mattoni blu e cupola più alta
+
+Undici coperture usano un materiale condiviso e una texture 512 × 384.
+Ventitré mesh di tegole escono dalla geometria visibile. La calotta passa
+da 2,366 a 3,431 m di altezza con imposta e pianta originali.
+Confronto del master riaperto con il backup su calotta, 23 costole e due
+bordi della feritoia. Verificati anche i materiali delle falde, le UV e
+l'immagine incorporata. I triangoli visibili renderizzabili passano da
+341.693 a 332.906. La revisione riguarda Blender.
+[Procedura e render](../art/mansion-exterior-v01/README.md#prova-lince-in-blender).
+
+## 2026-12-02 · Aggetto tra piano terra e primo piano
+
+La muratura si restringe in sommità al piano terra e avanza per corsi
+successivi. Due mesh riusano il laterizio di fornace e la finitura in cotto.
+La fascia sostituisce le quattro cornici lineari. Nel master riaperto si
+contano 341.693 triangoli visibili contro i precedenti 343.959. Confrontati
+i vertici di portale, ponte, torrette, veranda provenzale, orecchie e persiane.
+La revisione riguarda Blender. [Procedura e render](../art/mansion-exterior-v01/README.md#prova-lince-in-blender).
+
+## 2026-12-02 · Finestre e persiane della Casa Lince
+
+Il master Blender ha due finestre frontali e due orecchie intarsiate.
+Quattro ante rigide fissate agli stipiti sostituiscono i due pannelli esterni.
+Ogni anta copre circa metà della luce della sua finestra. Verificati quattro
+oggetti visibili dopo la riapertura, con render frontale e dal basso.
+343.959 triangoli visibili renderizzabili, contro 343.127 con i pannelli larghi.
+La revisione usa i materiali esistenti e resta in Blender.
+[Sorgente, hash e viste](../art/mansion-exterior-v01/README.md#prova-lince-in-blender).
+
+## 2026-12-01 · Casa Lince in Blender
+
+**Implementato.** Il master dell'esterno ha una pancia progressiva al piano
+inferiore, un cornicione in aggetto, la facciata alta in laterizio e due
+abbaini con ciuffi metallici. La revisione riguarda il modello di lavoro.
+
+**Verificato.** Riapertura del file in Blender 5.2 e due render Cycles.
+350.587 triangoli visibili renderizzabili, contro 339.045 prima della prova.
+Confronto con il backup su 516 mesh delle torrette tramite nomi, posizioni
+dei vertici in coordinate mondo e materiali. Stessi otto datablock immagine
+e stessi 93 materiali in uso. [Sorgente, hash e immagini](../art/mansion-exterior-v01/README.md#prova-lince-in-blender).
+
+**Da verificare.** Resa nell'illuminazione dell'asteroide e costo in gioco
+dopo un eventuale export. Il GLB e la build sono quelli precedenti.
+
+## 2026-12-01 · Colonia di pinguini, taglia dei gatti ed esterno di Blender
+
+**Implementato** a partire da `0f17598` con le revisioni locali.
+`asteroid-penguin-colony` dispone quattro file da cinque, sei solitari in
+movimento e dieci pinguini fermi in sei radure. Dopo circa 29 secondi in fila
+il gruppo si allarga, poi si ricompone. Da fermi battono le pinne o si
+sollevano, ricadono e rimangono a terra. I 24 gatti sono del 20% più grandi
+rispetto alla taglia precedente. L'esterno residente viene da
+`casa-esterno-veranda-blu.blend`, con veranda provenzale, mattoni, quattro
+aperture coordinate e feritoia aperta. Si usano scala, corrimano e ante
+già in Blender. Il citofono interattivo è inserito dal gioco.
+
+**Verificato.** `node --test casa3d/test/*.test.mjs`: 276 superati,
+zero fallimenti. Verificati appoggio e formazione sul terreno, salto e
+battito, geometria e costo dei pinguini, gradini e ante della casa chiusa.
+Asset dei pinguini 148.804 byte, 2.748 triangoli per individuo, massimo
+32.976 triangoli animati più 24 per le ombre, due draw con il gruppo in vista.
+L'esterno passa da 11.171.480 a 14.314.588 byte e da 328.290 a 337.967
+triangoli pre-batching. [Pinguini](../art/penguin-colony-v01/README.md) e
+[manifest della casa](../art/mansion-exterior-v01/manifest.json).
+Build locale completata con `casa3d/deploy.ps1`.
+
+**Da verificare.** Resa nell'anteprima locale e tempi GPU, lasciati all'utente.
+
+## 2026-12-01 · Prototipo Blender dei pinguini psichedelici
+
+**Implementato** a partire da `0f17598`. Quattro livree a sfumatura, mesh e
+scheletro condivisi, camminata di 18 secondi con passaggi in fila e apertura
+del gruppo. Due scene Blender per confronto statico e animazione.
+
+**Verificato.** Render Cycles delle livree e della fila. La prova sul sorgente
+riaperto verifica appoggi, distanza tra gli individui e continuità del ciclo.
+[Sorgente, render e conteggi](../art/penguin-colony-v01/README.md).
+
+**Da fare.** Export, resa dei colori sul terreno reale e percorsi nelle
+radure. Costo aggiunto al gioco pari a zero in questa fase di Blender.
+
+## 2026-11-27 · Mattoni di fornace e quattro aperture sul balcone
+
+**Implementato.** Muratura a corsi sfalsati sui due piani curvi e tre archi
+in rilievo. Al piano alto, salvia caldo, due portefinestre centrali e due
+finestre laterali con arco comune. Fioriere riallineate alla ringhiera
+e seduta del gatto raccordata al davanzale.
+
+**Verificato.** Quattro inquadrature Cycles prima e dopo. File salvato
+riaperto con geometria e UV corrispondenti ai render, immagine incorporata
+e continuità delle campate verificata con 7.752 raggi. Una mesh visibile
+e 492 triangoli aggiunti, un materiale e un PNG da 225.615 byte.
+[Vista, confronto e script](../art/mansion-exterior-v01/README.md#mattoni-di-fornace-e-balcone).
+La prova riguarda Blender. Export e verifica nel gioco restano da fare.
+
+## 2026-11-27 · Veranda provenzale e rimozione della tettoia anteriore
+
+**Implementato.** Nel modello Blender degli esterni, veranda con sette archi
+a ventaglio, muretto e spalle in mattoni, coppi in terracotta, tende e
+arredi. Rimossi gli otto pezzi della tettoia sopra la finestra indicata.
+
+**Verificato.** Quattro viste Cycles prima e dopo, riapertura del file e
+confronto di geometria e colori ai vertici con il modello usato per i render.
+Verificate la scala di sette gradini e la tettoia posteriore. L'intervento
+porta la scena da 2.025 a 1.953 mesh visibili e da 335.633 a 338.553
+triangoli. La collezione della veranda passa da 71 a 7 mesh. Un materiale
+aggiunto, zero texture aggiunte. [Sorgente e immagini](../art/mansion-exterior-v01/README.md#veranda-provenzale).
+Il modello di gioco è ancora quello precedente. Prestazioni in gioco da misurare dopo l'export.
+
+## 2026-11-25 · Davanzali, bovindo, sostegni delle torri e feritoia aperta
+
+**Implementato.** Nel sorgente di revisione, corretti i sei davanzali, il
+bovindo, gli attacchi est e ovest, la soglia e tre duplicati della balaustra.
+Rimossa la lamiera e rifilati vetri e costole lungo due guide curve. Il giro
+delle facciate ha rivelato due aperture residue, sopra la voliera e sotto
+la finestra est superiore. Richiuse seguendo le doghe, con le UV del legno.
+
+**Verificato.** Otto inquadrature attorno al modello e dettagli in Cycles.
+Riapertura del file salvato, stessa geometria visibile usata per i render,
+35 raggi liberi nella feritoia e 24 punti coperti dai due raccordi delle
+facciate. Da 2.033 a 2.025 oggetti mesh visibili, da 334.315 a 335.633
+triangoli di base, da 91 a 89 materiali in uso sulle mesh visibili.
+[Render, sorgente e script](../art/mansion-exterior-v01/README.md#raccordi-esterni-e-cupola-aperta).
+La revisione è in Blender. Export e verifica in gioco restano da fare.
+
+## 2026-11-25 · Controllo dell'intero esterno in Blender
+
+Esaminata la scena aperta `casa-esterno-veranda-blu.blend` con otto viste
+attorno alla casa, una dall'alto e [sei dettagli in Cycles](../art/mansion-exterior-v01/review/controllo-esterni-blender.jpg).
+I centri delle estremità basse delle due saette del ponte ovest distano
+0,42 e 0,99 m dalla geometria circostante più vicina. Sul ponte est i
+due tiranti terminano 0,58 m sotto le rispettive travi longitudinali.
+La soglia e il pianerottolo condividono la superficie superiore a quota
+1,59 m con materiali diversi. Due balaustri e un palo del balcone
+anteriore sono duplicati esatti. Sulle sei pensiline delle finestre il
+bordo e il supporto presentano porzioni esposte a meno di 1 mm fra loro.
+Nel render della cupola il profilo della lamiera appare seghettato
+vicino alla sommità. Ispezione del sorgente, senza interventi sul
+modello. Lo sfarfallio in movimento nel gioco resta da verificare.
+
+## 2026-11-25 - TETTOIE-BLU - Ardesia su ingresso e ponte est
+
+**Implementato.** Nello stesso file `casa-esterno-veranda-blu.blend`,
+tegole sfalsate su entrambe le falde della tettoia d'ingresso e del ponte
+est. Le tegole seguono i ritagli contro le pareti e riusano i cinque
+materiali esistenti. Le coperture originali fanno da supporto.
+
+**Verificato.** Salvataggio nella scena aperta, riapertura e due render
+Cycles. Due mesh aggiunte e zero nuovi materiali o texture. Modifica
+limitata a Blender. [Scena e script](../art/mansion-exterior-v01/README.md#revisione-veranda-e-tegole).
+
+## 2026-11-25 - VERANDA-BLU - Revisione in Blender
+
+**Implementato.** Codex, da `casa-esterno-revisione.blend`. Cinque toni
+di ardesia blu sostituiscono i materiali delle tegole delle pensiline e del
+bovindo. La veranda ha sei archi con traverse alla stessa altezza, due
+falde vetrate con puntoni regolari, un colmo continuo e un timpano vetrato.
+La veranda precedente è conservata in una collezione nascosta.
+
+**Verificato.** Riapertura con Blender 5.2, controllo di materiali e
+geometria e render Cycles della veranda. [Scena e script](../art/mansion-exterior-v01/README.md#revisione-veranda-e-tegole).
+
+**Da verificare.** Revisione visiva dell'autore in Blender. L'intervento
+è limitato alla copia di revisione, senza export del modello di gioco.
+
+## 2026-11-25 - CITOFONO-RIFLESSO - Riflesso ripristinato e targa rimossa
+
+**Implementato.** Codex, base `0f17598` con l'esterno già modificato in
+locale. Lo schermo riflette di nuovo il personaggio e lo scenario. La
+risposta del gatto resta visibile come testo con ritratto per tre secondi.
+Rimossi targa, cornice e texture della scritta sulla facciata.
+
+**Costo.** Il riflesso riprende il limite di 12 Hz entro 4,5 m in campo,
+con target 256². Nelle viste esterne campionate si riscontrano fino a un
+draw e 14 triangoli disegnati in meno a frame con il citofono fuori campo.
+L'indice fisico scende da 688.492 a 688.480 triangoli.
+
+**Verificato.** Build locale e 273 test superati. Lo script
+`art/mansion-exterior-v01/verify-browser.cjs` sulla build in Edge con
+SwiftShader conferma riflesso e risposta nella stessa inquadratura, due
+chiamate, porta chiusa, targa assente e apertura nella v10. Restano da
+misurare i tempi GPU su hardware reale.
+
+## 2026-11-20 - CITOFONO-RISPOSTA - Messaggio scritto e ritratto
+
+**Implementato.** Codex, base `0f17598` con l'esterno già modificato in
+locale. Il citofono della casa chiusa mostra la risposta scritta per tre
+secondi accanto al gatto arancione, senza audio. Il pannello 3D mostra la
+scritta fissa «ANIMAL HOUSE». La v10 locale conserva la videocamera e
+l'apertura della porta.
+
+**Costo.** Il ritratto DOM misura 44 px. Vite incorpora il JPEG da 3.996
+byte nel bundle. Nella casa chiusa vengono eliminati il clone del personaggio,
+il target 256² e i passaggi di rendering del videocitofono.
+[Provenienza e riproduzione](../art/mansion-exterior-v01/README.md#ritratto-del-citofono).
+
+**Verificato.** Build locale e `node --test casa3d/test/*.test.mjs`, 273
+test superati. Nella build locale con `?review&view=intercom&panel` provati
+clic, tasto E, ritratto caricato, scomparsa della risposta, zero render del
+videocitofono e porta chiusa. Con `&mansion=v10` verificati il video e
+l'apertura delle due ante.
+
+## 2026-11-20 - CASA-ESTERNO - Finiture e chiusura temporanea
+
+**Implementato.** Codex, base `0f17598`. Facciata di legno avorio satinato,
+vetri con riflessi ambrati e azzurri, ardesia più scura, lanterne più tenui,
+corrimano e targa ANIMAL HOUSE. L'ingresso, i passaggi di veranda e voliera,
+i ponti e le torri hanno ante fisse. La cupola mantiene vetri e telescopio
+e chiude la feritoia in rame. Al citofono compare la risposta dopo 0,7 s.
+La casa v10 rimane percorribile solo nella verifica locale d'archivio.
+
+**Costo.** Il GLB residente passa da 11.632.948 a 11.171.480 byte e da
+347.992 a 328.290 triangoli. L'export omette le parti interne selezionate e
+ripulisce i costoloni. Il runtime della casa chiusa evita cantina, ascensore
+e luci interne e genera tre piccole texture per le finiture. Il conteggio
+dei collider del mondo passa da 712.086 a 688.492 triangoli.
+
+**Verificato.** Build locale e 273 test superati. Su Edge verificati
+atterraggio, citofono, collisioni dei sette passaggi e copertura della
+feritoia. Nella v10 locale il citofono apre ancora le ante. Nelle quattro
+inquadrature campionate la variante chiusa riduce da 89 a 216 draw per
+frame. [Sorgente, schermate e confronto](../art/mansion-exterior-v01/README.md).
+
+**Da verificare.** Frame time GPU su hardware reale e uso su telefono.
+
 ## 2026-12-05 - CAPRA-ARRIVO-V02 - Uomo capra modellato in Blender
 
 **Implementato.** Subagente Opus 5.5 per il modello, integrazione nel runtime

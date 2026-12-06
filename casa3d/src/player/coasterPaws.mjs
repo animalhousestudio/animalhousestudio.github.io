@@ -5,14 +5,24 @@ export function createCoasterPaws(model,{relaxed=false}={}) {
   const chains=[['L',1],['R',-1]].map(([side,sign])=>({sign,
     upper:model.getObjectByName('upper_arm'+side),fore:model.getObjectByName('forearm'+side),hand:model.getObjectByName('hand'+side),side}));
   const bones=[];model.traverse(node=>{if(node.isBone&&/upper_arm|forearm|hand|index_|middle_|ring_|little_|thumb_/.test(node.name))bones.push([node,node.quaternion.clone()]);});
-  let applied=false,posed=null;
+  let applied=false,posed=null,previousWidth=null;
   const yAxis=new Vector3(0,1,0);
   function worldRotation(bone,quaternion){
     bone.quaternion.copy(bone.parent.getWorldQuaternion(new Quaternion()).invert().multiply(quaternion));bone.updateWorldMatrix(false,true);
   }
+  // Swing the authored frame toward the joint target. Rebuilding it from +Y
+  // alone loses its roll and twists the weighted elbow almost half a turn.
+  function aimBone(bone, direction) {
+    const frame = bone.getWorldQuaternion(new Quaternion());
+    const axis = yAxis.clone().applyQuaternion(frame);
+    worldRotation(bone, frame.premultiply(new Quaternion().setFromUnitVectors(axis, direction)));
+  }
   return {
     reset(){if(!applied)return;for(const [bone,q]of bones)bone.quaternion.copy(q);applied=false;},
-    apply(body,mask={L:true,R:true}){
+    apply(body,mask={L:true,R:true},aspect=1.8){
+      // Keep the palms in the lower corners as the horizontal field of view narrows.
+      const width = relaxed ? MathUtils.clamp(aspect * .29, .075, .43) : .34;
+      if (width !== previousWidth) { posed=null; previousWidth=width; }
       const selected=bone=>Boolean(mask[bone.name.endsWith('L')?'L':'R']);
       if(posed){for(const [bone,q]of posed)if(selected(bone))bone.quaternion.copy(q);applied=true;model.updateWorldMatrix(true,true);return;}
       const untouched=bones.filter(([bone])=>!selected(bone)).map(([bone])=>[bone,bone.quaternion.clone()]);
@@ -20,14 +30,14 @@ export function createCoasterPaws(model,{relaxed=false}={}) {
       for(const {upper,fore,hand,side,sign}of chains){
         if(!upper||!fore||!hand)continue;
         const shoulder=upper.getWorldPosition(new Vector3());
-        const target=body.localToWorld(new Vector3(sign*(relaxed?.43:.34),relaxed?1.61:1.67,.64));
+        const target=body.localToWorld(new Vector3(sign*width,relaxed?1.65:1.67,relaxed?.77:.64));
         const direction=target.clone().sub(shoulder),distance=direction.length();direction.normalize();
-        const a=fore.position.length(),b=hand.position.length(),reach=Math.min(distance,a+b-.001);
+        const a=shoulder.distanceTo(fore.getWorldPosition(new Vector3())),b=fore.getWorldPosition(new Vector3()).distanceTo(hand.getWorldPosition(new Vector3())),reach=Math.min(distance,a+b-.001);
         const along=MathUtils.clamp((a*a-b*b+reach*reach)/(2*reach),-a,a);
         const bend=new Vector3(sign*.8,-.35,-.1).applyQuaternion(bodyQ);bend.addScaledVector(direction,-bend.dot(direction)).normalize();
         const elbow=shoulder.clone().addScaledVector(direction,along).addScaledVector(bend,Math.sqrt(Math.max(0,a*a-along*along)));
-        worldRotation(upper,new Quaternion().setFromUnitVectors(yAxis,elbow.clone().sub(shoulder).normalize()));
-        worldRotation(fore,new Quaternion().setFromUnitVectors(yAxis,target.clone().sub(elbow).normalize()));
+        aimBone(upper,elbow.clone().sub(shoulder).normalize());
+        aimBone(fore,target.clone().sub(elbow).normalize());
         const flat=bodyQ.clone().multiply(new Quaternion().setFromAxisAngle(new Vector3(1,0,0),Math.PI/2-(relaxed?.2:0)));
         worldRotation(hand,flat);
         // Uncurl the original fingers, retaining their authored attachment positions.

@@ -6,6 +6,13 @@ import { clone } from 'three/addons/utils/SkeletonUtils.js';
 export function createIntercomPortrait(source) {
   const root = new Group(); root.name = 'IntercomPortrait';
   const model = clone(source); root.add(model);
+  // The head fades only in the gameplay view. Keep the portrait fully opaque.
+  model.getObjectByName('Head_Bear_Separate')?.traverse(node => {
+    if (!node.material?.alphaHash) return;
+    node.material = node.material.clone();
+    node.material.alphaHash = false;
+    node.material.opacity = 1;
+  });
   const originals = [], copies = [];
   source.traverse(node => originals.push(node)); model.traverse(node => copies.push(node));
   return {

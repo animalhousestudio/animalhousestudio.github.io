@@ -22,6 +22,7 @@ import goatMan from '../assets/models/props/goat-man.glb?url';
 import squalo from '../assets/models/props/squalo.glb?url';
 import bancoAcquario from '../assets/models/props/banco-acquario.glb?url';
 import toonCat from '../../art/threejs-cat-master/assets/models/toon_cat_free.glb?url';
+import penguin from '../assets/models/props/penguin.glb?url';
 
 // Small authored assets do not need a deferred high-detail tier.
 export const STATIC_ASSETS = Object.freeze({
@@ -35,6 +36,7 @@ export const STATIC_ASSETS = Object.freeze({
   squalo: Object.freeze({ url: squalo, units: 'metres', triangles: 9128 }),
   'banco-acquario': Object.freeze({ url: bancoAcquario, units: 'metres', triangles: 22641 }),
   'toon-cat': Object.freeze({ url: toonCat, units: 'source', triangles: 2636 }),
+  penguin: Object.freeze({ url: penguin, units: 'metres', triangles: 2748 }),
 });
 
 // Thresholds are projected sphere diameters in CSS/render pixels, not model units.

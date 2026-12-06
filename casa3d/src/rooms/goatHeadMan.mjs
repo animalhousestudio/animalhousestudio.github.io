@@ -2,12 +2,15 @@ import {
   AnimationMixer, Box3, BoxGeometry, Frustum, Group, LoopRepeat, Matrix4, Mesh, MeshBasicMaterial, Sphere, Vector3,
 } from 'three';
 import { GOAT_HEAD_MAN_PLACEMENT } from './arrivalLayout.mjs';
-import { WORLD_SCALE } from './layout.mjs';
+import { EYE_HEIGHT, WORLD_SCALE } from './layout.mjs';
 import { terrainHeight } from './terrainDetail.mjs';
 
 export const GOAT_IDLE_CLIP = 'Idle';
 export const GOAT_IDLE_PERIOD = 3.2;
-const HEIGHT = 1.85;
+const MODEL_HEIGHT = 1.8312; // Soles to horn tips over the Idle cycle.
+// Eye centre over Idle is 1.633–1.641 m in the GLB. The approach stones
+// stand about 9 cm above the soil where the goat is planted.
+const MODEL_SCALE = (EYE_HEIGHT + .085) / 1.637;
 // Metres in the model frame, from art/goat-man-v01/ingombri.json over every Idle frame.
 export const GOAT_MAN_CULL_CENTRE = Object.freeze([0, .95, 0]);
 export const GOAT_MAN_CULL_RADIUS = 1.05;
@@ -28,11 +31,11 @@ export function addGoatHeadMan(garden, { loadModel, prepareVisual } = {}) {
   const { x, z, yaw } = GOAT_HEAD_MAN_PLACEMENT;
   root.position.set(x, terrainHeight(x, z), z);
   root.rotation.y = yaw;
-  root.scale.setScalar(1 / WORLD_SCALE);
+  root.scale.setScalar(MODEL_SCALE / WORLD_SCALE);
 
-  const hull = new Mesh(new BoxGeometry(.5, HEIGHT, .36), new MeshBasicMaterial({ visible: false }));
+  const hull = new Mesh(new BoxGeometry(.5, MODEL_HEIGHT, .36), new MeshBasicMaterial({ visible: false }));
   hull.name = 'ArrivalGoatManPhysics';
-  hull.position.y = HEIGHT / 2;
+  hull.position.y = MODEL_HEIGHT / 2;
   hull.userData.collidable = true;
   root.add(hull);
   garden.add(root);
@@ -82,6 +85,7 @@ export function updateGoatHeadMan(root, dt, camera, { enabled = true, reducedMot
   if (!state) return;
   root.updateWorldMatrix(true, false);
   sphere.center.fromArray(GOAT_MAN_CULL_CENTRE).applyMatrix4(root.matrixWorld);
+  sphere.radius = GOAT_MAN_CULL_RADIUS * root.matrixWorld.getMaxScaleOnAxis();
   let distanceSq = Infinity;
   if (camera) {
     camera.updateWorldMatrix(true, false);

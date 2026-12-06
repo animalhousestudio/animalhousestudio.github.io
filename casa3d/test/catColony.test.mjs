@@ -52,8 +52,8 @@ test('the supplied model shares its geometry but animates independent, grounded 
   const model = createCatColonyModel(asset);
   const cat = model.createActor(routes[0]);
   const other = model.createActor(routes.find(route => route.id === 'cat-2'));
-  assert.equal(cat.node.scale.y, 1.02 * 1.2);
-  assert.equal(other.node.scale.y, 1.14 * 1.2);
+  assert.equal(cat.node.scale.y, 1.02 * 1.44);
+  assert.equal(other.node.scale.y, 1.14 * 1.44);
   const skin = cat.node.getObjectByProperty('isSkinnedMesh', true);
   const otherSkin = other.node.getObjectByProperty('isSkinnedMesh', true);
   assert.equal(skin.geometry, otherSkin.geometry);

@@ -48,7 +48,7 @@ const coats = [
 
 const TAU = Math.PI * 2;
 const ROUTE_SAMPLES = 48;
-export const CAT_SIZE_MULTIPLIER = 1.2;
+export const CAT_SIZE_MULTIPLIER = 1.44;
 const BODY_CLEARANCE = .8 * CAT_SIZE_MULTIPLIER;
 export const CAT_VISUAL_RADIUS = 1.2 * CAT_SIZE_MULTIPLIER;
 const slots = [[-4.2, -3.8], [3.1, 3.8], [4.2, -4.1], [-3.9, 4.4]];

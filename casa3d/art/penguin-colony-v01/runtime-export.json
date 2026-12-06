@@ -1,0 +1,17 @@
+{
+  "source": "Pinguini_psichedelici.blend",
+  "sourceSha256": "8acfa6f4b784b236ddb1241b8988aaafd626cd09576ccb6e6f9fc02530c8e179",
+  "asset": "penguin.glb",
+  "sha256": "1f7913a453b0004fa6da80e2ef955ac41b1c9a38e00fcac777bc0afd4d00af4b",
+  "bytes": 148804,
+  "triangles": 2748,
+  "vertices": 1398,
+  "bones": 6,
+  "vertexPalettes": [
+    "Ultravioletto",
+    "Mandarino",
+    "Acido",
+    "Iridescente"
+  ],
+  "imageTextures": 0
+}

@@ -128,7 +128,7 @@ test('lynx temple tiers reduce transferred geometry while keeping materials and 
 
 test('lynx temple placement faces the house and leaves the house, pond and paths clear', () => {
   const { root, toWorld, visual } = templeWorld();
-  assert.equal(EYE_HEIGHT, 2);
+  assert.ok(Math.abs(EYE_HEIGHT - 1.627) < .001);
   near(toWorld(1, 0, 0).distanceTo(toWorld(0, 0, 0)), 5, 1e-8, 'The temple is five times larger');
   assert.deepEqual(root.position.toArray(), [LYNX_TEMPLE_PLACEMENT.x, LYNX_TEMPLE_PLACEMENT.y, LYNX_TEMPLE_PLACEMENT.z]);
   near(root.rotation.y, LYNX_TEMPLE_YAW);

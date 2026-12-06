@@ -37,7 +37,7 @@ export function setupInput(canvas, unused, player, options = {}) {
     if(blocked()&&canLook()&&options.rotateView&&['ArrowLeft','ArrowRight'].includes(e.code)){
       e.preventDefault();options.rotateView(e.code==='ArrowLeft'?-24:24,0);return;
     }
-    if(movement.has(e.code)){e.preventDefault();keys.add(e.code);apply();}
+    if(movement.has(e.code)){options.onInputMode?.('keyboard');e.preventDefault();keys.add(e.code);apply();}
   });
   window.addEventListener('keyup',e=>{keys.delete(e.code);apply();});
   canvas.addEventListener('contextmenu',e=>e.preventDefault());
@@ -45,7 +45,10 @@ export function setupInput(canvas, unused, player, options = {}) {
     if(!canLook())return;
     if(e.pointerType==='mouse'&&e.button===2){looking=true;canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing';}
     if(e.pointerType!=='mouse'&&e.clientX>innerWidth*.4){lookId=e.pointerId;canvas.setPointerCapture(e.pointerId);}
-    if(looking||e.pointerId===lookId){lookX=e.clientX;lookY=e.clientY;}
+    if(looking||e.pointerId===lookId){
+      options.onInputMode?.(e.pointerType === 'mouse' ? 'keyboard' : 'touch');
+      lookX=e.clientX;lookY=e.clientY;
+    }
   });
   canvas.addEventListener('pointermove',e=>{
     if(canLook()&&(looking||e.pointerId===lookId)) {
@@ -65,9 +68,10 @@ export function setupInput(canvas, unused, player, options = {}) {
     const length=Math.hypot(dx,dy),scale=Math.min(1,32/Math.max(1,length));
     thumb.style.transform=`translate(${dx*scale}px,${dy*scale}px)`;
     for(const key of ['KeyW','KeyS','KeyA','KeyD'])keys.delete(key);
+    if(length>=48)keys.add('ShiftRight');else keys.delete('ShiftRight');
     if(dy<-10)keys.add('KeyW');if(dy>10)keys.add('KeyS');if(dx<-10)keys.add('KeyA');if(dx>10)keys.add('KeyD');apply();
   }
-  pad.addEventListener('pointerdown',e=>{if(blocked())return;moveId=e.pointerId;pad.setPointerCapture(e.pointerId);move(e);});
+  pad.addEventListener('pointerdown',e=>{if(blocked())return;options.onInputMode?.('touch');moveId=e.pointerId;pad.setPointerCapture(e.pointerId);move(e);});
   pad.addEventListener('pointermove',move);
   function releasePad(){clear();thumb.style.transform='translate(0,0)';}
   pad.addEventListener('pointerup',releasePad);pad.addEventListener('pointercancel',releasePad);pad.addEventListener('lostpointercapture',releasePad);
@@ -115,6 +119,7 @@ export function setupInput(canvas, unused, player, options = {}) {
       if (gamepadMove) { gamepadMove = null; apply(); }
       return;
     }
+    if (gamepad.action || Object.values(gamepad.move).some(Boolean) || gamepad.lookX || gamepad.lookY) options.onInputMode?.('gamepad');
     if (gamepad.select) options.onGamepadSelect?.(gamepad.select);
     if (gamepad.action) options.onGamepadAction?.();
     if (gamepad.toggleJetpack && !blocked()) options.onGamepadJetpack?.();
