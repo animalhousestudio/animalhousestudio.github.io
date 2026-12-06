@@ -1,0 +1,37 @@
+{
+  "gallery": [
+    {
+      "src": "images/a.webp",
+      "download": "files/a.png",
+      "label": "a"
+    },
+    {
+      "src": "images/b.webp",
+      "download": "files/b.png",
+      "label": "b"
+    },
+    {
+      "src": "images/c.webp",
+      "download": "files/c.png",
+      "label": "c"
+    },
+    {
+      "src": "images/d.webp",
+      "download": "files/d.png",
+      "label": "d"
+    }
+  ],
+  "videos": [],
+  "tracks": [
+    {
+      "title": "Dur coma u bech RIPRESE",
+      "play": "audio/Dur coma u bech RIPRESE.mp3",
+      "download": "audio/Dur coma u bech RIPRESE.wav"
+    },
+    {
+      "title": "Fa la nana picini dela to mama RIPRESE",
+      "play": "audio/Fa la nana picini dela to mama RIPRESE.mp3",
+      "download": "audio/Fa la nana picini dela to mama RIPRESE.wav"
+    }
+  ]
+}
