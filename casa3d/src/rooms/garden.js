@@ -13,6 +13,7 @@ import { addLynxTemple } from './lynxTemple.mjs';
 import { lynxTempleFootprintContains } from './lynxTempleLayout.mjs';
 import { addLollipopBasket } from './lollipopBasket.mjs';
 import { addGoatHeadMan } from './goatHeadMan.mjs';
+import { addBearHeadMan } from './bearHeadMan.mjs';
 import { STATIC_ASSETS } from '../world/assetCatalog.mjs';
 import { addMusicMonolith } from './musicMonolith.mjs';
 import { addContactBooth } from './contactBooth.mjs';
@@ -120,6 +121,10 @@ export function createGarden({ prepareVisual = async () => {}, mansionArchive = 
   g.userData.musicMonolithReady = addMusicMonolith(g);
   addGoatHeadMan(g, {
     loadModel: () => new GLTFLoader(new THREE.LoadingManager()).loadAsync(STATIC_ASSETS['goat-man'].url),
+    prepareVisual,
+  });
+  addBearHeadMan(g, {
+    loadModel: () => new GLTFLoader(new THREE.LoadingManager()).loadAsync(STATIC_ASSETS['bear-man'].url),
     prepareVisual,
   });
   g.userData.contactBoothReady = addContactBooth(g);

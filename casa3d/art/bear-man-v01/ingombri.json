@@ -1,0 +1,28 @@
+{
+  "glb": "casa3d/src/assets/models/props/bear-man.glb",
+  "clip": {
+    "name": "Idle",
+    "duration": 3.2
+  },
+  "sampleRateHz": 60,
+  "samples": 193,
+  "triangles": 11060,
+  "vertices": 6561,
+  "bones": 22,
+  "min": [
+    -0.333,
+    0,
+    -0.1783
+  ],
+  "max": [
+    0.3253,
+    1.6004,
+    0.1862
+  ],
+  "center": [
+    0,
+    0.82,
+    0
+  ],
+  "maxDistanceFromCenter": 0.8418
+}

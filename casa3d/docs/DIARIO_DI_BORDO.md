@@ -20,6 +20,16 @@ e [WORLD_CONTENT.md](../WORLD_CONTENT.md); l'inventario in
 - Aggiornare registro/stato/guide se cambiano. Non riscrivere risultati storici
   come nuove misure: aggiungere una voce che li supera e rimandare ad essa.
 
+## 2026-12-07 · Uomo orso accanto alla capra (`arrival-bear-man`)
+
+**Implementato.** Nuovo ospite [bear-man v01](../art/bear-man-v01/README.md), fork del generatore della capra. È più basso e grasso, con maglietta nera, pantaloncini da basket rossi a banda bianca, calzettoni e scarpe bianche e una testa d'orso minacciosa con ringhio e canini. Il contenuto ha ID `arrival-bear-man` e radice `ArrivalBearMan`, nella zona `outdoor:arrival`, con asset `bear-man`. La collocazione fissa è `BEAR_MAN_PLACEMENT` in `src/rooms/arrivalLayout.mjs`, espressa in metri rispetto alla capra (`bearSideMetres = .75`, `bearForwardMetres = -1`). Non serve alcun parametro nell'URL. La prima prova a 1,1 m di lato finiva sul vialetto di pietre ed è stata arretrata. Caricamento, culling, animazione e collider della capra sono passati in `src/rooms/idleGuest.mjs`, condiviso dai due ospiti. Le esportazioni di `goatHeadMan.mjs` restano invariate.
+
+**Costo.** Un GLB opzionale da 625.868 byte, con 11.060 triangoli, una mesh, un materiale, una texture JPEG 1024 e 22 ossa. Si carica entro 90 m dopo l'atterraggio e si anima in vista entro 40 m, al massimo a 30 Hz. Si aggiungono un collider a scatola residente e una voce nel catalogo. Draw call e tempi GPU in gioco non sono misurati.
+
+**Verificato.** `node --test casa3d/test/*.test.mjs` supera 302 test, prima erano 295, tutti superati. Build Vite con `--base=/casa3d/`: i passaggi di `deploy.ps1` sono stati eseguiti a mano perché PowerShell non è installato. In `casa3d/assets/` sono stati copiati solo i file nuovi, poi `index.html`. Nella build locale servita in preview, aprendo `/casa3d/` senza parametri e premendo ATTERRA, entrambi i modelli si caricano e l'orso appare accanto alla capra, fuori dalle pietre ([fotogramma](../art/bear-man-v01/dopo/arrivo.jpg)). Provata anche `?review&view=bear`.
+
+**Da verificare.** Resa e costo su dispositivo reale, prova touch, pubblicazione su main.
+
 ## 2026-12-06 · Primo movimento e comandi progressivi
 
 **Implementato.** Logo e ATTERRA avviano la discesa. ATTERRA e CREDITS sono bianchi su sfondo trasparente. Il menu ! usa tre righe senza caselle, con atterra in grigio chiaro e barrato. Gli obiettivi e le indicazioni usano il carattere di sistema.

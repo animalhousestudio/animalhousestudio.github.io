@@ -48,3 +48,17 @@ export const GOAT_HEAD_MAN_PLACEMENT = Object.freeze({
   z: MUSIC_MONOLITH_PLACEMENT.z - Math.sin(MUSIC_MONOLITH_PLACEMENT.yaw) * goatSideMetres / WORLD_SCALE,
   yaw: MUSIC_MONOLITH_PLACEMENT.yaw,
 });
+
+// Content ID `arrival-bear-man`. Metres from the goat-man: `side` continues
+// away from the monolith, `forward` steps towards the landing (negative: behind).
+// The stone path is about 1.5 m past the goat; test/bearMan.test.mjs keeps the hull off it.
+const bearSideMetres = .75;
+const bearForwardMetres = -1;
+const bearYaw = GOAT_HEAD_MAN_PLACEMENT.yaw;
+export const BEAR_MAN_PLACEMENT = Object.freeze({
+  x: GOAT_HEAD_MAN_PLACEMENT.x + (Math.cos(GOAT_HEAD_MAN_PLACEMENT.yaw) * bearSideMetres
+    + Math.sin(GOAT_HEAD_MAN_PLACEMENT.yaw) * bearForwardMetres) / WORLD_SCALE,
+  z: GOAT_HEAD_MAN_PLACEMENT.z + (-Math.sin(GOAT_HEAD_MAN_PLACEMENT.yaw) * bearSideMetres
+    + Math.cos(GOAT_HEAD_MAN_PLACEMENT.yaw) * bearForwardMetres) / WORLD_SCALE,
+  yaw: bearYaw,
+});

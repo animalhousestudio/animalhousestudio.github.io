@@ -1,6 +1,6 @@
 # Stato del progetto e passaggio di consegne
 
-Aggiornato il **6 dicembre 2026**, dopo l'introduzione dei comandi in tre fasi.
+Aggiornato il **7 dicembre 2026**, dopo l'arrivo dell'uomo orso accanto alla capra.
 
 Per lavorare: [indice](../README.md), [prestazioni](../PERFORMANCE.md),
 [inserimento contenuti](../WORLD_CONTENT.md), [registro asset](ASSET_REGISTER.md),
@@ -19,13 +19,13 @@ le versioni eliminate restano recuperabili nella cronologia Git.
 
 | Area | Stato corrente e riferimento |
 | --- | --- |
-| Organizzazione | 10 zone e 36 collocazioni a catalogo, di cui sei riservate alla casa percorribile d'archivio. `src/world/catalog.mjs` e `content.mjs`. |
+| Organizzazione | 10 zone e 37 collocazioni a catalogo, di cui sei riservate alla casa percorribile d'archivio. `src/world/catalog.mjs` e `content.mjs`. |
 | Arrivo | Monolite e jetpack presso il vialetto, stazione della giostra a destra. Cesto, alveare, tazza e cabina occupano radure separate. Il logo e ATTERRA avviano il [volo nel fumo colorato](../art/arrivo-basi-rosse-v07/README.md) con cinque getti dritti a ventaglio, basi rosse e braci fino alla dissolvenza del fumo e 32 scoppi di particelle con scia. La musica parte da 03.112. Le raffiche della giostra accompagnano il giro fuori dai tunnel subacquei. |
 | Colore | I materiali del mondo, del percorso subacqueo e delle esperienze autonome condividono una curva tonale illustrata. Il cielo ha pennellate malva e turchesi, la casa riceve luce calda e conserva i vetri trasparenti. |
 | Atmosfera esterna | Dopo l'atterraggio si attivano il fumo, i fari in quota con cadenza casuale e la sequenza dei quattro fari a terra. Tutti i fasci puntano sulla casa. L'area di atterraggio resta libera dal fumo. In volo la casa è in penombra. `?review&view=atmosphere`, `?review&view=atmosphere-house` e `?review&view=atmosphere-back`. |
 | Casa | Casa Lince con persiane, orecchie intarsiate, aggetto in laterizio, veranda provenzale, tettoie in mattoni blu e cupola più alta con feritoia aperta. I passaggi laterali sono chiusi. Il videocitofono riflette il personaggio e, dopo 0,7 s dalla chiamata, mostra la risposta scritta con il ritratto del gatto. Cantina, ascensore e luci interne disponibili in locale con `?review&mansion=v10`. [Sorgente e prove](../art/mansion-exterior-v01/README.md). |
 | Terreno | [Base v05](../art/asteroid-v05/README.md) con bordo e aperture preservati. Nelle radure, [conche e dossi raccordati](../art/asteroid-sculpt-v01/README.md) condividono la griglia di quote con la camminata. La [regolite ocra](../art/asteroid-regolith-v01/README.md) e i [settori di pietrisco v06](../art/asteroid-v06/README.md) si caricano vicino al suolo. `?review&view=terrain`, `terrain-ufo` e `terrain-regolith`. |
-| Protagonista e goat | L'orso misura 1,80 m. Nella falcata in piedi, a sguardo orizzontale, la zampa sinistra libera oscilla nella metà inferiore dello schermo. Gli occhi della capra sono a circa 1,71 m dal suolo. Il goat animato si trova 1,35 m a destra del monolite. Durante la corsa a quattro zampe gli occhi scendono a circa 72 cm e le zampe anteriori entrano a turno nel campo visivo. Sul terreno la camminata è a 6 m/s e la corsa raggiunge 13,68 m/s. Il leccalecca nella destra si ritira mentre la zampa si abbassa e ricompare quando l'orso si rialza. Vista locale `?review&view=goat`. |
+| Protagonista e goat | L'orso misura 1,80 m. Nella falcata in piedi, a sguardo orizzontale, la zampa sinistra libera oscilla nella metà inferiore dello schermo. Gli occhi della capra sono a circa 1,71 m dal suolo. Il goat animato si trova 1,35 m a destra del monolite. Durante la corsa a quattro zampe gli occhi scendono a circa 72 cm e le zampe anteriori entrano a turno nel campo visivo. Sul terreno la camminata è a 6 m/s e la corsa raggiunge 13,68 m/s. Il leccalecca nella destra si ritira mentre la zampa si abbassa e ricompare quando l'orso si rialza. Vista locale `?review&view=goat`. Accanto alla capra, 0,75 m più in là rispetto al monolite e 1 m indietro, fuori dal vialetto di pietre, c'è l'[uomo orso](../art/bear-man-v01/README.md) (`arrival-bear-man`, circa 1,67 m), collocato da `BEAR_MAN_PLACEMENT` in `src/rooms/arrivalLayout.mjs`. Vista locale `?review&view=bear`. |
 | NPC all'arrivo | La [scimmia v03](../art/scimmia-npc-v03/README.md) porta la maschera illustrata, gli occhi ambra e il ghigno dorato del riferimento. Cammina sulle nocche, raccoglie le gambe in volo e si guarda intorno durante le soste. Parte alle spalle a sinistra e percorre 25 montanti della giostra in entrambe le direzioni. Vista locale `?review&view=monkey`. |
 | Gatti sull'asteroide | 24 gatti in nove radure, di cui uno presso l'atterraggio. Taglia aumentata di un ulteriore 20%, corporature e livree individuali, camminata, lavaggio di una zampa e riposo. Il modello condiviso si carica in prossimità. Viste locali `?review&view=cats`, `cats-groom` e `cats-rest`. [Sorgente e prove](../art/cat-colony-v01/README.md). |
 | Pinguini sull'asteroide | 36 posti in sei radure, con file che si allargano e si ricompongono, solitari in giro e pose da fermi con battito delle pinne e tentativo di volo. Viste locali `?review&view=penguins`, `penguins-roam` e `penguins-hop`. [Sorgente e budget](../art/penguin-colony-v01/README.md). |
@@ -75,6 +75,8 @@ le versioni eliminate restano recuperabili nella cronologia Git.
   errore di compilazione e non prova da solo un problema di FPS.
 
 ## Test e debito tecnico
+
+Il 7 dicembre la suite completa supera 302 test, inclusi i sette nuovi di `test/bearMan.test.mjs` sulla collocazione, sulla distanza da capra, monolite e vialetto, sul manifest, sugli ingombri, sul collider e sul caricamento di riserva dell'uomo orso.
 
 Il 6 dicembre la suite completa supera 295 test, inclusi lo sblocco progressivo dei comandi con movimento e corsa tenuti premuti, il limite in altezza della zampa sinistra nella falcata in piedi, la proiezione delle zampe su schermi orizzontali e verticali e il controllo del busto durante la transizione con lo sguardo fino a 85° verso il basso.
 

@@ -50,7 +50,8 @@ import { coasterVisualQuality } from './rooms/coasterQuality.mjs';
 import { createCoasterLook } from './player/coasterLook.mjs';
 import { addLandingMug } from './rooms/landingMug.mjs';
 import { updateGoatHeadMan } from './rooms/goatHeadMan.mjs';
-import { GOAT_HEAD_MAN_PLACEMENT, MUSIC_MONOLITH_PLACEMENT } from './rooms/arrivalLayout.mjs';
+import { updateBearHeadMan } from './rooms/bearHeadMan.mjs';
+import { BEAR_MAN_PLACEMENT, GOAT_HEAD_MAN_PLACEMENT, MUSIC_MONOLITH_PLACEMENT } from './rooms/arrivalLayout.mjs';
 import { boothReachable, boothContainsVisitor, contactBoothApproach, CONTACT_BOOTH } from './rooms/contactBoothLayout.mjs';
 import { experienceUrl, saveReturnState, takeReturnState } from './contact/navigation.mjs';
 import './contact/contact.css';
@@ -196,6 +197,7 @@ const worldZones = createWorldZones();
 const garden = createGarden({ mansionArchive, prepareVisual: model => renderer.compileAsync(model, camera, scene) });
 world.add(garden);
 const goatMan = garden.getObjectByName('ArrivalGoatMan');
+const bearMan = garden.getObjectByName('ArrivalBearMan');
 const interiors = mansionArchive ? FLOOR_NAMES.map((_, i) => createInterior(i)) : [];
 for (const interior of interiors) world.add(interior);
 const elevator = mansionArchive ? createElevator() : null;
@@ -267,7 +269,7 @@ function buildCollisionWorld() {
   } else colliders.addRoot(exterior);
   for (const room of interiors) colliders.addRoot(room);
   colliders.addSource(arrivalCurtain.collisionSource, arrivalCurtain.root.matrixWorld);
-  for (const name of ['ContactBooth', 'AsteroidSurfaceDetails', 'NaturalRocks', 'NaturalTrees', 'RoundStoneLandscape', 'BlenderSoccerPitch', 'LandingBeehive', 'LollipopBasket', 'MusicMonolith', 'ArrivalGoatMan', 'ChocolateTritonFountain', 'DeepGardenPond', 'DeepGardenPondExit', 'AsteroidCoaster', 'GardenStage', 'LynxTemple']) {
+  for (const name of ['ContactBooth', 'AsteroidSurfaceDetails', 'NaturalRocks', 'NaturalTrees', 'RoundStoneLandscape', 'BlenderSoccerPitch', 'LandingBeehive', 'LollipopBasket', 'MusicMonolith', 'ArrivalGoatMan', 'ArrivalBearMan', 'ChocolateTritonFountain', 'DeepGardenPond', 'DeepGardenPondExit', 'AsteroidCoaster', 'GardenStage', 'LynxTemple']) {
     const root = garden.getObjectByName(name);
     if (root) colliders.addRoot(root);
   }
@@ -1223,6 +1225,11 @@ function animate(){
         reducedMotion: reducedEffects.matches,
         preload: arrivalReady,
       });
+      if (bearMan) updateBearHeadMan(bearMan, dt, camera, {
+        enabled: !bootingScene && !landingIntro && !underwater && !document.hidden,
+        reducedMotion: reducedEffects.matches,
+        preload: arrivalReady,
+      });
       // Decide fountain detail using this frame's camera, after movement/arrival.
       garden.userData.animateChocolate?.(now * .001, camera, renderer.domElement.height, !bootingScene && !underwater);
       // Grass installs its detail callback after its asynchronous assets load.
@@ -1356,6 +1363,9 @@ if (localReview) {
   const goat = GOAT_HEAD_MAN_PLACEMENT;
   const goatReviewX = goat.x + Math.sin(goat.yaw) * 1.15 / WORLD_SCALE;
   const goatReviewZ = goat.z + Math.cos(goat.yaw) * 1.15 / WORLD_SCALE;
+  const bear = BEAR_MAN_PLACEMENT;
+  const bearReviewX = bear.x + Math.sin(bear.yaw) * 1.15 / WORLD_SCALE;
+  const bearReviewZ = bear.z + Math.cos(bear.yaw) * 1.15 / WORLD_SCALE;
   const approachDistance = 2.1 / WORLD_SCALE;
   const reviewPoints=[
     {name:'Monolite musicale', y:terrainHeight(monolith.x, monolith.z) * WORLD_SCALE,
@@ -1364,6 +1374,8 @@ if (localReview) {
       yaw:monolith.yaw + Math.PI},
     {name:'Capra sul vialetto', y:terrainHeight(goatReviewX, goatReviewZ) * WORLD_SCALE,
       x:goatReviewX - BASE_HOUSE_X, z:goatReviewZ - BASE_HOUSE_Z, yaw:goat.yaw + Math.PI},
+    {name:'Orso sul vialetto', y:terrainHeight(bearReviewX, bearReviewZ) * WORLD_SCALE,
+      x:bearReviewX - BASE_HOUSE_X, z:bearReviewZ - BASE_HOUSE_Z, yaw:bear.yaw + Math.PI},
     {name:'Veranda',y:.441*WORLD_SCALE,x:-10.5,z:1.2},
     {name:'Voliera',y:9.962*WORLD_SCALE,x:-10,z:.3},
     {name:'Veranda · raccordo',y:.15*WORLD_SCALE,x:-8,z:6.5,yaw:2.8,pitch:.22,hold:true},
@@ -1392,6 +1404,7 @@ if (localReview) {
     if(name==='Ascensore · cabina'&&new URLSearchParams(location.search).get('view')==='elevator')openInitialReview=button.onclick;
     if(name==='Monolite musicale'&&new URLSearchParams(location.search).get('view')==='monolith')openInitialReview=button.onclick;
     if(name==='Capra sul vialetto' && reviewParams.get('view')==='goat')openInitialReview=button.onclick;
+    if(name==='Orso sul vialetto' && reviewParams.get('view')==='bear')openInitialReview=button.onclick;
   });
   const stats=document.createElement('span');review.append(stats);document.body.append(review);
   for (const [label,view,eye,target] of [

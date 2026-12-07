@@ -1,0 +1,98 @@
+{
+  "asset": "bear-man-v01",
+  "blender": "5.2.5 LTS",
+  "source": {
+    "path": "casa3d/art/bear-man-v01/BearMan_v01.blend",
+    "sha256": "6584b4290ee10b6785e25d82bd5d0752d2cba12585075f0568672dac56cac518"
+  },
+  "atlas": {
+    "path": "casa3d/art/bear-man-v01/atlante.jpg",
+    "sha256": "277d8487272d848047dbb000f2e3b26988c8aca643060149e7e6819890b9ef92"
+  },
+  "glb": {
+    "path": "casa3d/src/assets/models/props/bear-man.glb",
+    "sha256": "eb63fcdb3fd6f9eb39a76412d38998ee92aaf9df75af18728f292335e5a877c5",
+    "bytes": 625868
+  },
+  "sceneRoots": [
+    "BearMan"
+  ],
+  "meshNodes": [
+    "BearMan_Body"
+  ],
+  "primitives": 1,
+  "triangles": 11060,
+  "vertices": 6561,
+  "materials": 1,
+  "textures": [
+    {
+      "name": "BearMan_Atlas",
+      "mimeType": "image/jpeg",
+      "size": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "vertexColors": "COLOR_0 = occlusione ambientale per vertice (moltiplica l'atlante)",
+  "bones": [
+    "root",
+    "hips",
+    "spine",
+    "chest",
+    "neck",
+    "head",
+    "ear.L",
+    "ear.R",
+    "shoulder.L",
+    "upper_arm.L",
+    "forearm.L",
+    "hand.L",
+    "shoulder.R",
+    "upper_arm.R",
+    "forearm.R",
+    "hand.R",
+    "thigh.L",
+    "shin.L",
+    "foot.L",
+    "thigh.R",
+    "shin.R",
+    "foot.R"
+  ],
+  "boneCount": 22,
+  "clips": [
+    {
+      "name": "Idle",
+      "duration": 3.2
+    }
+  ],
+  "units": "metres",
+  "height_m": 1.6054,
+  "restBounds_m": {
+    "min": [
+      -0.3191,
+      0,
+      -0.1752
+    ],
+    "max": [
+      0.3191,
+      1.6054,
+      0.1843
+    ]
+  },
+  "forward": "+Z",
+  "up": "+Y",
+  "trianglesPerPart": {
+    "head": 3360,
+    "eyes": 560,
+    "ears": 448,
+    "fangs": 240,
+    "neck": 224,
+    "torso": 1500,
+    "sleeves": 640,
+    "arms": 720,
+    "hands": 1160,
+    "legs": 1536,
+    "shoes": 672
+  }
+}
