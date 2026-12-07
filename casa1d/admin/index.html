@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visibilità — Casa1d</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --night: #0b0b1a;
+            --cream: #eaddcf;
+            --tan: #bda88e;
+            --orange: #d65d0e;
+            --ink: #3e3228;
+        }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; background: var(--night); color: var(--cream); }
+        body {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            line-height: 1.5;
+        }
+        main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 6rem; }
+        h1 { margin: 0; font-size: 1.6rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+        h2 { margin: 2rem 0 0; font-size: 1.05rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+        p { color: var(--tan); }
+        a { color: var(--orange); }
+        button, input { font: inherit; color: inherit; }
+        button {
+            border: 1px solid var(--orange);
+            background: var(--orange);
+            color: var(--night);
+            border-radius: 999px;
+            padding: 0.55rem 1.1rem;
+            cursor: pointer;
+        }
+        button.ghost { background: transparent; color: var(--cream); border-color: var(--tan); }
+        button:disabled { opacity: 0.55; cursor: not-allowed; }
+        label { display: grid; gap: 0.35rem; margin: 0.9rem 0; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            border: 1px solid var(--tan);
+            background: transparent;
+            border-radius: 0.6rem;
+            padding: 0.7rem 0.8rem;
+            letter-spacing: normal;
+            text-transform: none;
+        }
+        .error { color: var(--orange); min-height: 1.4em; }
+        .note { max-width: 38rem; }
+        .top { display: flex; justify-content: space-between; gap: 1rem; align-items: end; }
+        .row {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            align-items: center;
+            padding: 0.85rem 0;
+            border-bottom: 1px solid rgb(189 168 142 / 0.35);
+        }
+        .name { font-size: 1rem; }
+        .toggles { display: flex; flex-wrap: wrap; gap: 0.9rem 1.2rem; }
+        .toggle {
+            display: flex;
+            gap: 0.4rem;
+            align-items: center;
+            margin: 0;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-size: 0.68rem;
+            color: var(--tan);
+        }
+        .bar {
+            position: sticky;
+            bottom: 0;
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            align-items: center;
+            margin-top: 1.5rem;
+            padding: 0.9rem 0;
+            background: rgb(11 11 26 / 0.94);
+        }
+        .previews { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+        :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+    </style>
+</head>
+<body>
+    <main id="app"></main>
+    <script>
+        const app = document.getElementById("app");
+
+        function el(tag, attrs, children) {
+            const node = document.createElement(tag);
+            Object.entries(attrs || {}).forEach(([key, value]) => {
+                if (key === "class") node.className = value;
+                else if (value != null) node.setAttribute(key, value);
+            });
+            (children || []).forEach((child) => {
+                node.append(child instanceof Node ? child : document.createTextNode(child));
+            });
+            return node;
+        }
+
+        async function api(path, options) {
+            const opts = options || {};
+            const headers = { ...(opts.headers || {}) };
+            if (opts.body) headers["Content-Type"] = "application/json";
+            let res;
+            try {
+                res = await fetch(path, { credentials: "same-origin", ...opts, headers });
+            } catch {
+                return { ok: false, status: 0, data: { error: "offline" } };
+            }
+            const data = await res.json().catch(() => ({}));
+            return { ok: res.ok, status: res.status, data };
+        }
+
+        function loginMessage(status) {
+            if (status === 429) return "Troppi tentativi. Riprova tra un minuto.";
+            if (status === 0) return "Il server non risponde.";
+            return "Accesso rifiutato.";
+        }
+
+        function renderLogin(message) {
+            app.replaceChildren();
+            const form = el("form", {}, [
+                el("h1", {}, ["Visibilità"]),
+                el("p", {}, ["Scegli quali artisti e quali player restano fuori dalle pagine di Casa1d."]),
+                el("label", {}, ["Utente", el("input", { type: "text", name: "username", autocomplete: "username", required: "required" })]),
+                el("label", {}, ["Password", el("input", { type: "password", name: "password", autocomplete: "current-password", required: "required" })]),
+                el("p", { class: "error", role: "alert" }, [message || ""]),
+                el("button", { type: "submit" }, ["Entra"])
+            ]);
+            form.addEventListener("submit", async (event) => {
+                event.preventDefault();
+                const button = form.querySelector("button");
+                const alert = form.querySelector(".error");
+                button.disabled = true;
+                alert.textContent = "";
+                const result = await api("/api/login", {
+                    method: "POST",
+                    body: JSON.stringify({
+                        username: form.username.value,
+                        password: form.password.value
+                    })
+                });
+                if (!result.ok) {
+                    alert.textContent = loginMessage(result.status);
+                    button.disabled = false;
+                    return;
+                }
+                renderEditor();
+            });
+            app.append(form);
+            form.username.focus();
+        }
+
+        function syncPlayer(row) {
+            const artist = row.querySelector(".hide-artist");
+            const player = row.querySelector(".hide-player");
+            if (artist.checked) {
+                player.checked = true;
+                player.disabled = true;
+            } else {
+                player.disabled = false;
+                player.checked = player.dataset.was === "1";
+            }
+        }
+
+        async function renderEditor() {
+            app.replaceChildren(el("p", {}, ["Carico il roster…"]));
+            const [roster, visibility, session] = await Promise.all([
+                api("/api/roster"),
+                api("/api/visibility"),
+                api("/api/session")
+            ]);
+            if (session.status === 401 || roster.status === 401 || visibility.status === 401) {
+                renderLogin();
+                return;
+            }
+            if (!roster.ok || !visibility.ok) {
+                app.replaceChildren(el("p", { class: "error" }, ["Non riesco a leggere il roster."]));
+                return;
+            }
+            const hiddenArtists = new Set(visibility.data.hiddenArtists || []);
+            const hiddenPlayers = new Set(visibility.data.hiddenPlayers || []);
+            const form = el("form", {});
+            form.append(
+                el("div", { class: "top" }, [
+                    el("div", {}, [
+                        el("h1", {}, ["Visibilità"]),
+                        el("p", { class: "note" }, ["Il sito pubblico cambia solo dopo il commit di visibility.json e il deploy."])
+                    ]),
+                    el("button", { type: "button", class: "ghost", id: "logout" }, ["Esci"])
+                ]),
+                el("p", { class: "previews" }, [
+                    el("a", { href: "/preview/index.html", target: "_blank", rel: "noopener" }, ["Anteprima IT"]),
+                    el("a", { href: "/preview/en.html", target: "_blank", rel: "noopener" }, ["Anteprima EN"]),
+                    el("a", { href: "/preview/fr.html", target: "_blank", rel: "noopener" }, ["Anteprima FR"])
+                ])
+            );
+
+            roster.data.rooms.forEach((room) => {
+                form.append(el("h2", {}, [room.name]));
+                room.artists.forEach((artist) => {
+                    const artistHidden = hiddenArtists.has(artist.id);
+                    const playerHidden = hiddenPlayers.has(artist.id);
+                    const artistBox = el("input", { type: "checkbox", class: "hide-artist" });
+                    const playerBox = el("input", { type: "checkbox", class: "hide-player" });
+                    artistBox.checked = artistHidden;
+                    playerBox.dataset.was = playerHidden ? "1" : "0";
+                    playerBox.checked = artistHidden || playerHidden;
+                    playerBox.disabled = artistHidden;
+                    const row = el("div", { class: "row", "data-artist": artist.id }, [
+                        el("span", { class: "name" }, [artist.name]),
+                        el("div", { class: "toggles" }, [
+                            el("label", { class: "toggle" }, [artistBox, "Nascondi artista"]),
+                            el("label", { class: "toggle" }, [playerBox, "Nascondi player"])
+                        ])
+                    ]);
+                    artistBox.addEventListener("change", () => syncPlayer(row));
+                    playerBox.addEventListener("change", () => {
+                        if (!playerBox.disabled) playerBox.dataset.was = playerBox.checked ? "1" : "0";
+                    });
+                    form.append(row);
+                });
+            });
+
+            const status = el("p", { class: "error", role: "status" }, [""]);
+            const save = el("button", { type: "submit" }, ["Salva"]);
+            form.append(el("div", { class: "bar" }, [status, save]));
+            form.addEventListener("submit", async (event) => {
+                event.preventDefault();
+                save.disabled = true;
+                status.textContent = "";
+                const hiddenArtists = [];
+                const hiddenPlayers = [];
+                form.querySelectorAll("[data-artist]").forEach((row) => {
+                    const hideArtist = row.querySelector(".hide-artist").checked;
+                    const hidePlayer = row.querySelector(".hide-player").checked;
+                    if (hideArtist) hiddenArtists.push(row.dataset.artist);
+                    if (hideArtist || hidePlayer) hiddenPlayers.push(row.dataset.artist);
+                });
+                const result = await api("/api/visibility", {
+                    method: "POST",
+                    body: JSON.stringify({ hiddenArtists, hiddenPlayers })
+                });
+                save.disabled = false;
+                if (result.status === 401) {
+                    renderLogin();
+                    return;
+                }
+                if (!result.ok) {
+                    status.textContent = "Salvataggio non riuscito.";
+                    return;
+                }
+                status.textContent = "Salvato. Commit e deploy per aggiornare il sito pubblico.";
+            });
+            form.querySelector("#logout").addEventListener("click", async () => {
+                await api("/api/logout", { method: "POST" });
+                renderLogin();
+            });
+            app.replaceChildren(form);
+        }
+
+        api("/api/session").then((result) => {
+            if (result.ok) renderEditor();
+            else renderLogin();
+        });
+    </script>
+</body>
+</html>

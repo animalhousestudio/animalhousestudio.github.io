@@ -34,30 +34,35 @@ const ROOMS = [
         image: "osservatorio.jpg",
         artists: [
             {
+                id: "corasan",
                 name: "Corasan",
                 img: "corasan.png",
                 link: "https://www.instagram.com/corasanmusic/",
                 bio: "Corasan è un producer, dj e polistrumentista. Ama dipingere musica, i videogiochi, le chitarre elettriche e i synth."
             },
             {
+                id: "carlo-martinelli",
                 name: "Carlo Martinelli",
                 img: "marlo.jpeg",
                 link: "https://www.instagram.com/carlomartinellis/",
                 bio: "All’origine di questa deriva esistenziale, oltre che verbale, c’è ovviamente la perdita giovanile di quella che avrebbe potuto essere la lingua madre."
             },
             {
+                id: "anthonio",
                 name: "Anthonio",
                 img: "anthonio.png",
                 link: "https://www.instagram.com/_anthoni.o_/",
                 bio: "La sua identità sonora è come quella di un pendolare che non scende a nessuna fermata... l’elettronica pura e la composizione elettro-acustica ne ossessionano la ricerca. Diffusione del suono e composizione in tempo reale sono le proprie îles flottantes."
             },
             {
+                id: "vera-di-lecce",
                 name: "Vera Di Lecce",
                 img: "vera.jpg",
                 link: "https://www.instagram.com/veradilecce/",
                 bio: "Vera Di Lecce è musicista, cantante e performer originaria del Salento. Nella sua ricerca intreccia la tradizione salentina ai linguaggi contemporanei, esplorando la voce come strumento di liberazione e radicamento. La sua pratica attraversa il canto arcaico, la sperimentazione elettronica e la performance intesa come rito collettivo."
             },
             {
+                id: "falco",
                 name: "Falco",
                 img: "falco.png",
                 link: "https://www.instagram.com/giusfalco/",
@@ -72,30 +77,35 @@ const ROOMS = [
         image: "salotto.jpg",
         artists: [
             {
+                id: "cristof",
                 name: "Cristõf",
                 img: "cristof.png",
                 link: "https://www.instagram.com/cristof_with_tilde_on_the_o/",
                 bio: "Cristõf è il progetto di musica elettroacustica di Marina Cristofalo, musicista nota per il progetto dream pop / shoegaze Lilies on Mars. Cristõf spinge la propria ricerca verso un’esplorazione radicale del suono, trattandolo come materia viva e forza espressiva."
             },
             {
+                id: "no-lucifer",
                 name: "No Lucifer",
                 img: "nolucifer.png",
                 link: "https://www.instagram.com/noluciferband/",
                 bio: "No Lucifer è una band alt-rock di Roma. Chitarre stratificate, voce diretta ma distante e ritmica essenziale. Il sound fonde l'alt-rock anni '90 con tinte post-punk cupe. Tra le influenze: Slint, Interpol, Catherine Wheel, Protomartyr."
             },
             {
+                id: "le-capre-a-sonagli",
                 name: "Le Capre a Sonagli",
                 img: "capre.jpg",
                 link: "https://www.instagram.com/lecapreasonagli/",
                 bio: "Originaria di Bergamo, la band ha da sempre esplorato i territori stoner folk, senza rinunciare ad affondare le mani nella psichedelia, adottando ritmi tribali e tutto ciò che significa punk, tra groove ossessionati e derive rock schizofreniche. Attiva dal 2011, ha alle spalle una lunga carriera fatta di tour, dischi e riconoscimenti. Nel 2023 pubblica l'EP \"Funeral Rave Party\" che sancisce un nuovo percorso, coerente con il precedente, fatto di groove afrobeat di ispirazione techno e punk straniante. Il 31 gennaio 2025 esce \"Cream the Green Butter\", seguito il 28 marzo da \"Cadillac and Unicorn\" e il 29 agosto da \"Uroboro Express\": tre singoli inediti nati sotto il segno di Carosello 2084 MHz, la loro nuova narrazione in brani, schegge impazzite di un futuro distopico."
             },
             {
+                id: "fisheye",
                 name: "Fisheye",
                 img: "fisheye.png",
                 link: "https://www.instagram.com/andrea_fish_pesce/",
                 bio: "Andrea Pesce, in arte Fisheye, è un artista eclettico che attraversa diversi universi sonori come pianista, compositore, arrangiatore e produttore artistico. Diplomato in pianoforte, da subito viaggia tra mondi musicali diversi. Si appassiona a strumenti a tasto di ogni genere, attraverso una ricerca sonora che caratterizza ogni sua collaborazione discografica e dal vivo. In qualità di produttore, arrangiatore e musicista – insieme a Federico Zampaglione e Luigi Pulcinelli – fa parte della band Tiromancino dal 2002 al 2005. Insieme a Zampaglione è autore del pluripremiato singolo Per me è importante, rimasto a lungo primo in classifica."
             },
             {
+                id: "dodi-conti",
                 name: "Dodi Conti",
                 img: "dodi.png",
                 link: "https://www.instagram.com/dodi1960/",
@@ -110,12 +120,14 @@ const ROOMS = [
         image: "cucina.jpg",
         artists: [
             {
+                id: "milko-maltosio",
                 name: "Milko Maltosio",
                 img: "milko.png",
                 link: "https://nasa.gov",
                 bio: "Cuoeta, chef a domicilio, disturbatore e affabulatore, presto sui vostri piatti."
             },
             {
+                id: "chocolate-and-records",
                 name: "Chocolate and Records",
                 img: "chocolate.png",
                 link: "https://www.instagram.com/chocoandrec/",
@@ -130,30 +142,35 @@ const ROOMS = [
         image: "cantina.jpg",
         artists: [
             {
+                id: "borstal",
                 name: "Borstal",
                 img: "borstal.jpeg",
                 link: "",
                 bio: "BORSTAL non compone musica: tortura la triade 'gesto-spazio-suono' finché non confessa dove nasconde l'estasi sensoriale. Più che un artista, è un architetto abusivo dell'udito che progetta odissee sonore in cui l'ascoltatore non è un ospite, ma un elemento strutturale e risonante."
             },
             {
+                id: "lemon-lights",
                 name: "Lemon Lights",
                 img: "lemon.png",
                 link: "https://www.instagram.com/lemonlightsofficial/",
                 bio: "Lemon Lights è un produttore di Roma la cui musica naviga territori techno, IDM, deep e ambient."
             },
             {
+                id: "lorenzo-benzoni",
                 name: "Lorenzo Benzoni",
                 img: "enzbenz.png",
                 link: "https://www.instagram.com/lorenzobenzoni___/",
                 bio: "WORK IN PROGRESS"
             },
             {
+                id: "rome-in-reverse",
                 name: "Rome in Reverse",
                 img: "romeinreverse.png",
                 link: "https://www.instagram.com/romeinreverse/",
                 bio: "Rome in Reverse, il progetto solista dell'artista italiana Antonella Pacifico (con base a Copenhagen), ha fatto il suo debutto nel 2014, trovando rapidamente la sua nicchia nella affollata scena della musica elettronica. L'ambiente creato da Rome in Reverse è una collezione fusa di musica dance da club, trance-techno, ambient dub e suoni trip-hop onirici guidati da beat elettronici up/downtempo e occasionalmente accompagnati dalla sua voce emotiva."
             },
             {
+                id: "la-banda",
                 name: "La Banda",
                 img: "labanda.jpg",
                 link: "https://www.nasa.gov/",
@@ -168,30 +185,35 @@ const ROOMS = [
         image: "giardino.jpg",
         artists: [
             {
+                id: "marla",
                 name: "Marla",
                 img: "marla.jpg",
                 link: "https://www.instagram.com/marlamusicofficial_/",
                 bio: "La musica esprime ciò che non può essere detto e su cui è impossibile restare in silenzio..."
             },
             {
+                id: "hamaka",
                 name: "Hamaka",
                 img: "hamaka.png",
                 link: "https://www.instagram.com/marina_on_mars/",
                 bio: "È tempo di un po' di musica degli Hamaka."
             },
             {
+                id: "miriam-fornari",
                 name: "Miriam Fornari",
                 img: "miriam.png",
                 link: "https://linktr.ee/miriamfornari",
                 bio: "Il progetto musicale di Miriam Fornari è basato su una ricerca senza sosta, una ricerca della propria identità che passa attraverso la ricerca del proprio suono. Un suono nuovo, riconoscibile e sincero, che nasce attraverso le infinite combinazioni fra strumenti acustici, elettronici e il silenzio che ne rimane attorno, un dialogo fra vuoti e pieni, detti e non detti, coscienza e subconscio. Miriam Fornari (Assisi, 1995) è pianista, cantante, tastierista e compositrice, formata presso la Siena Jazz University. La sua tesi 'La ricerca del Silenzio' è stata pubblicata nel 2020 da Morlacchi Editore. Collabora con diversi progetti tra cui /handlogic, ELLE trio, Maseeni, Marla Green e Marta Capponi."
             },
             {
+                id: "animal-house",
                 name: "Animal House",
                 img: "logo2.png",
                 link: "https://www.twitch.tv/animalhouse",
                 bio: "Ogni tanto gli animali diversi si vedono che fanno le cose insieme."
             },
             {
+                id: "nome-band-a-piacere",
                 name: "Nome band a piacere",
                 img: "nomeband.png",
                 link: "https://bit.ly/noegofilez",
@@ -206,24 +228,28 @@ const ROOMS = [
         image: "campetto.jpg",
         artists: [
             {
+                id: "fuorirotta-e-sentinella",
                 name: "Fuorirotta e Sentinella",
                 img: "fuorirotta.png",
                 link: "https://www.instagram.com/fuorirotta_e_sentinella/",
                 bio: "Fuorirotta e Sentinella è il nome d’arte di Gianpiero Palermo, autore e musicista calabrese che debutta con Pe (Animal House, 2025). “Fuorirotta” perché esplora strade alternative, “Sentinella” perché si assicura che conducano a destinazione."
             },
             {
+                id: "karenina",
                 name: "Karenina",
                 img: "karenina.png",
                 link: "https://soundcloud.com/kareninapage",
                 bio: "Partono nel 2010 come Triste Colore Rosa. Nel 2011 si ribattezzano Karenina e debuttano con l'album 'Il futuro che ricordavo' (2012), disco indie/pop molto apprezzato dalla critica. Dopo l'EP 'Verso' (2013), pubblicano 'Via Crucis' (2014), un concept album pop-rock d’autore che racconta un viaggio tra i fantasmi di un Paese tormentato."
             },
             {
+                id: "zeus-febo",
                 name: "Zeus Febo",
                 img: "zeusfebo.png",
                 link: "https://www.instagram.com/zeusfebo/",
                 bio: "Nati nel quartiere popolare romano della Garbatella, dove ogni vicolo ha una storia e ogni bar un ritornello, gli ZeusFebo sono quattro amici che nel 2023 hanno deciso di trasformare le chiacchiere e le notti romane in canzoni: Zeus Febo Massimi, Andrea Tabolacci, Silvano Lama e Alessio Tabolacci."
             },
             {
+                id: "qvinto",
                 name: "Qvinto",
                 img: "qvinto.png",
                 link: "https://www.instagram.com/qvintofficial/",
@@ -413,7 +439,26 @@ function player() {
     return box;
 }
 
-function artistCard(artist, delay) {
+function emptyVisibility() {
+    return { hiddenArtists: new Set(), hiddenPlayers: new Set() };
+}
+
+function loadVisibility() {
+    return fetch("visibility.json", { cache: "no-cache" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+            if (!data || typeof data !== "object") return emptyVisibility();
+            const artists = Array.isArray(data.hiddenArtists) ? data.hiddenArtists : [];
+            const players = Array.isArray(data.hiddenPlayers) ? data.hiddenPlayers : [];
+            return {
+                hiddenArtists: new Set(artists),
+                hiddenPlayers: new Set(players)
+            };
+        })
+        .catch(() => emptyVisibility());
+}
+
+function artistCard(artist, delay, showPlayer) {
     const card = h("article", "reveal flex flex-col gap-4 rounded-2xl border border-tan/40 bg-white/5 p-4 md:flex-row");
     card.style.transitionDelay = `${delay}ms`;
 
@@ -431,24 +476,29 @@ function artistCard(artist, delay) {
 
     if (artist.link.startsWith("http")) body.append(linkIcon(artist.link));
 
-    body.append(player());
+    if (showPlayer) body.append(player());
     card.append(body);
     return card;
 }
 
-function renderRooms() {
+function renderRooms(visibility) {
     const index = document.getElementById("room-index");
     const rooms = document.getElementById("rooms");
     const scroller = h("div", "room-index mx-auto flex max-w-6xl gap-6 overflow-x-auto px-5 py-3 text-xs uppercase tracking-[0.18em]");
+    let shown = 0;
 
-    ROOMS.forEach((room, roomIndex) => {
+    ROOMS.forEach((room) => {
+        const artists = room.artists.filter((artist) => !visibility.hiddenArtists.has(artist.id));
+        if (!artists.length) return;
+
         const text = roomText(room);
         const anchor = h("a", "room-link shrink-0", text.name);
         anchor.href = `#room-${room.id}`;
         anchor.dataset.roomLink = room.id;
         scroller.append(anchor);
 
-        const block = h("section", `room ${roomIndex ? "border-t border-tan/25" : ""} py-14 md:py-16`);
+        const block = h("section", `room ${shown ? "border-t border-tan/25" : ""} py-14 md:py-16`);
+        shown += 1;
         block.id = `room-${room.id}`;
 
         const head = h("div", "grid items-end gap-6 md:grid-cols-[16rem_1fr]");
@@ -464,7 +514,9 @@ function renderRooms() {
         head.append(image, copy);
 
         const grid = h("div", "mt-8 grid gap-5 md:grid-cols-2");
-        room.artists.forEach((artist, i) => grid.append(artistCard(artist, (i % 4) * 70)));
+        artists.forEach((artist, i) => {
+            grid.append(artistCard(artist, (i % 4) * 70, !visibility.hiddenPlayers.has(artist.id)));
+        });
         block.append(head, grid);
         rooms.append(block);
     });
@@ -556,11 +608,13 @@ function stickNav() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    const scroller = renderRooms();
-    const video = document.getElementById("party-video");
-    video.src = `https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}`;
-    watchRooms(scroller);
-    watchReveals();
-    cyclePartyWord();
-    stickNav();
+    loadVisibility().then((visibility) => {
+        const scroller = renderRooms(visibility);
+        const video = document.getElementById("party-video");
+        video.src = `https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}`;
+        watchRooms(scroller);
+        watchReveals();
+        cyclePartyWord();
+        stickNav();
+    });
 });
