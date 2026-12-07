@@ -42,6 +42,25 @@ function youtubeSrc(value) {
   }
 }
 
+function soundcloudSrc(value) {
+  try {
+    const url = new URL(value);
+    const host = url.hostname.replace(/^www\./, '');
+    if (url.protocol !== 'https:' || host !== 'soundcloud.com') return '';
+    const player = new URL('https://w.soundcloud.com/player/');
+    player.searchParams.set('url', url.href);
+    player.searchParams.set('auto_play', 'false');
+    player.searchParams.set('hide_related', 'true');
+    player.searchParams.set('show_comments', 'false');
+    player.searchParams.set('show_user', 'true');
+    player.searchParams.set('show_reposts', 'false');
+    player.searchParams.set('show_teaser', 'false');
+    return player.href;
+  } catch {
+    return '';
+  }
+}
+
 function unquote(value) {
   const trimmed = value.trim();
   if (
@@ -235,12 +254,16 @@ function renderPage(meta, sections, media) {
   const youtube = youtubeSrc(meta.youtube || '');
   const drive = httpsUrl(meta.drive || '');
   const spotify = httpsUrl(meta.spotify || '');
+  const soundcloud = soundcloudSrc(meta.soundcloud || '');
+  const hasMedia = media.gallery.length || releases.length || youtube;
   const links = [];
-  if (media.videos.length) links.push(['stories', 'Video']);
   if (bio) links.push(['bio', 'Bio']);
-  if (media.gallery.length || releases.length || youtube) links.push(['media', 'Media']);
+  if (media.videos.length) links.push(['stories', 'Video']);
+  if (soundcloud) links.push(['preview', 'Preview']);
+  if (hasMedia) links.push(['media', 'Media']);
   if (media.tracks.length) links.push(['audio', 'Audio']);
   if (tech || meta.stageplan || meta.rider) links.push(['tech', 'Tech']);
+  if (spotify && !hasMedia) links.push(['spotify', 'Spotify']);
   if (contact || contacts.length) links.push(['contact', 'Contact']);
 
   document.title = `${name} · Exclusive Press Kit`;
@@ -313,6 +336,25 @@ function renderPage(meta, sections, media) {
     spotify ? `<a class="btn btn-ghost" href="${esc(spotify)}" target="_blank" rel="noreferrer">Spotify</a>` : '',
   ].join('');
 
+  const previewSection = soundcloud ? `
+    <section class="block" id="preview">
+      <div class="wrap">
+        <p class="eyebrow">New album</p>
+        <h2>Preview</h2>
+        <div class="prose">
+          <p>Solo una parte dell'album.</p>
+          <p><em>Only part of the album.</em></p>
+        </div>
+        <div class="soundcloud">
+          <iframe
+            src="${esc(soundcloud)}"
+            title="${esc(name)} album preview"
+            allow="autoplay"
+            scrolling="no"></iframe>
+        </div>
+      </div>
+    </section>` : '';
+
   const mediaSection = (gallery || releaseGrid || session) ? `
     <section class="block" id="media">
       <div class="wrap">
@@ -375,6 +417,15 @@ function renderPage(meta, sections, media) {
       </div>
     </section>` : '';
 
+  const spotifySection = (spotify && !hasMedia) ? `
+    <section class="block" id="spotify">
+      <div class="wrap">
+        <p class="eyebrow">Listen</p>
+        <h2>Spotify</h2>
+        <a class="btn" href="${esc(spotify)}" target="_blank" rel="noreferrer">Open artist page</a>
+      </div>
+    </section>` : '';
+
   const contactCards = contacts.map((person) => {
     const email = mailHref(person.email || '');
     const instagram = instagramHref(person.instagram || '');
@@ -409,11 +460,13 @@ function renderPage(meta, sections, media) {
     </div>
     <nav class="topbar">${links.map(([id, label]) => `<a href="#${id}">${label}</a>`).join('')}</nav>
     <main>
-      ${stories}
       ${bio ? `<section class="block" id="bio"><div class="wrap"><p class="eyebrow">Biography</p><h2>${esc(name)}</h2>${columns(bio.html)}</div></section>` : ''}
+      ${stories}
+      ${previewSection}
       ${mediaSection}
       ${audioSection}
       ${techSection}
+      ${spotifySection}
       ${contactSection}
     </main>`;
 

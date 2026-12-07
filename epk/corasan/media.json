@@ -1,0 +1,26 @@
+{
+  "gallery": [],
+  "videos": [
+    {
+      "src": "video/1.mp4",
+      "label": "1"
+    },
+    {
+      "src": "video/2.mp4",
+      "label": "2"
+    },
+    {
+      "src": "video/3.mp4",
+      "label": "3"
+    },
+    {
+      "src": "video/4.mp4",
+      "label": "4"
+    },
+    {
+      "src": "video/5.mp4",
+      "label": "5"
+    }
+  ],
+  "tracks": []
+}
