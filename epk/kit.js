@@ -526,13 +526,62 @@ function bootStories(section) {
   const bars = [...section.querySelectorAll('.segments i')];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let index = 0;
-  let scrolling = false;
+  let locking = false;
 
   function paintBars() {
     bars.forEach((bar, barIndex) => {
       if (barIndex < index) bar.style.width = '100%';
       else if (barIndex > index) bar.style.width = '0';
     });
+  }
+
+  function fit() {
+    const side = Math.max(0, (scroller.clientWidth - cards[0].offsetWidth) / 2);
+    const next = `${side}px`;
+    if (scroller.style.paddingLeft === next && scroller.style.paddingRight === next) return false;
+    scroller.style.paddingLeft = next;
+    scroller.style.paddingRight = next;
+    return true;
+  }
+
+  function place(cardIndex, smooth) {
+    const card = cards[cardIndex];
+    const left = card.offsetLeft - (scroller.clientWidth - card.offsetWidth) / 2;
+    locking = true;
+    scroller.scrollTo({ left: Math.max(0, left), behavior: smooth ? 'smooth' : 'auto' });
+    window.setTimeout(() => {
+      locking = false;
+      syncToCenter();
+    }, smooth ? 520 : 80);
+  }
+
+  function nearest() {
+    const mid = scroller.getBoundingClientRect().left + scroller.clientWidth / 2;
+    let best = 0;
+    let bestDist = Infinity;
+    cards.forEach((card, cardIndex) => {
+      const rect = card.getBoundingClientRect();
+      const dist = Math.abs(rect.left + rect.width / 2 - mid);
+      if (dist < bestDist) {
+        best = cardIndex;
+        bestDist = dist;
+      }
+    });
+    return best;
+  }
+
+  function syncToCenter() {
+    if (locking) return;
+    const next = nearest();
+    if (next !== index) activate(next, false);
+  }
+
+  function playCentered() {
+    if (reduced) return;
+    const video = cards[index].querySelector('video');
+    const start = () => video.play().catch(() => {});
+    if (video.readyState >= 2) start();
+    else video.addEventListener('loadeddata', start, { once: true });
   }
 
   function activate(next, scroll) {
@@ -550,15 +599,9 @@ function bootStories(section) {
     paintBars();
     const card = cards[index];
     const video = card.querySelector('video');
-    if (scroll) {
-      scrolling = true;
-      scroller.scrollTo({
-        left: card.offsetLeft - (scroller.clientWidth - card.offsetWidth) / 2,
-        behavior: 'smooth',
-      });
-      window.setTimeout(() => { scrolling = false; }, 450);
-    }
-    if (!reduced) video.play().catch(() => {});
+    card.querySelector('.unmute').textContent = video.muted ? 'tap to unmute' : 'tap to mute';
+    if (scroll) place(index, true);
+    playCentered();
   }
 
   cards.forEach((card, cardIndex) => {
@@ -586,24 +629,31 @@ function bootStories(section) {
     });
   });
 
-  const seen = new IntersectionObserver((entries) => {
-    if (scrolling) return;
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting || entry.intersectionRatio < 0.65) return;
-      const cardIndex = cards.indexOf(entry.target);
-      if (cardIndex !== index) activate(cardIndex, false);
-    });
-  }, { root: scroller, threshold: [0.65] });
-  cards.forEach((card) => seen.observe(card));
+  let settle;
+  const followScroll = () => {
+    window.clearTimeout(settle);
+    settle = window.setTimeout(syncToCenter, 80);
+  };
+  scroller.addEventListener('scroll', followScroll, { passive: true });
+  scroller.addEventListener('scrollend', syncToCenter);
 
   const page = new IntersectionObserver((entries) => {
     const visible = entries.some((entry) => entry.isIntersecting);
     const video = cards[index].querySelector('video');
     if (!visible) video.pause();
-    else if (!reduced && video.paused) video.play().catch(() => {});
+    else if (!reduced && video.paused) playCentered();
   }, { threshold: 0.25 });
   page.observe(section);
+
+  fit();
+  place(0, false);
   activate(0, false);
+  const refit = () => {
+    if (!fit()) return;
+    place(index, false);
+  };
+  window.addEventListener('resize', refit);
+  if ('ResizeObserver' in window) new ResizeObserver(refit).observe(scroller);
 }
 
 function bootPlayer(section, tracks) {

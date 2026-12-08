@@ -412,7 +412,7 @@ th {
   gap: 0.9rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  padding: 0 max(1.25rem, calc(50vw - 160px)) 0.4rem;
+  padding: 0 calc(50% - min(36vw, 160px)) 0.4rem;
   scrollbar-width: none;
 }
 
@@ -442,6 +442,7 @@ th {
 
 .hit {
   position: absolute;
+  z-index: 1;
   top: 0;
   bottom: 4.4rem;
   width: 34%;
@@ -455,6 +456,7 @@ th {
 
 .unmute {
   position: absolute;
+  z-index: 2;
   left: 50%;
   bottom: 1rem;
   transform: translateX(-50%);
