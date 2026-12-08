@@ -224,7 +224,36 @@ function photoLabel(label) {
 }
 
 function displayTitle(title) {
-  return title.replace(/\s+riprese$/i, '');
+  return title
+    .replace(/\s+riprese$/i, '')
+    .replace(/([a-zàèéìòù])([A-Z])/g, '$1 $2');
+}
+
+function trackPlayerHtml(tracks, withDownload) {
+  const download = withDownload
+    ? `<a class="btn btn-ghost wav" href="${urlAttr(tracks[0].download || tracks[0].play)}" download>Download</a>`
+    : '';
+  return `
+    <div class="player">
+      <button class="play" type="button" aria-label="Play">${ICON_PLAY}</button>
+      <div>
+        <p class="player-title">${esc(displayTitle(tracks[0].title))}</p>
+        <input class="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Position">
+        <p class="player-time">0:00 / 0:00</p>
+      </div>
+      ${download}
+    </div>
+    <ol class="tracklist">
+      ${tracks.map((track, index) => `
+        <li>
+          <button class="track${index === 0 ? ' is-current' : ''}" type="button" data-index="${index}">
+            <span class="track-no">${String(index + 1).padStart(2, '0')}</span>
+            <span>${esc(displayTitle(track.title))}</span>
+          </button>
+        </li>
+      `).join('')}
+    </ol>
+    <audio preload="none"></audio>`;
 }
 
 function clock(seconds) {
@@ -255,13 +284,14 @@ function renderPage(meta, sections, media) {
   const drive = httpsUrl(meta.drive || '');
   const spotify = httpsUrl(meta.spotify || '');
   const soundcloud = soundcloudSrc(meta.soundcloud || '');
+  const albumPreview = /^(true|yes|1)$/i.test(String(meta.album_preview || '')) && media.tracks.length > 0;
   const hasMedia = media.gallery.length || releases.length || youtube;
   const links = [];
   if (bio) links.push(['bio', 'Bio']);
   if (media.videos.length) links.push(['stories', 'Video']);
-  if (soundcloud) links.push(['preview', 'Preview']);
+  if (soundcloud || albumPreview) links.push(['preview', 'Preview']);
   if (hasMedia) links.push(['media', 'Media']);
-  if (media.tracks.length) links.push(['audio', 'Audio']);
+  if (media.tracks.length && !albumPreview) links.push(['audio', 'Audio']);
   if (tech || meta.stageplan || meta.rider) links.push(['tech', 'Tech']);
   if (spotify && !hasMedia) links.push(['spotify', 'Spotify']);
   if (contact || contacts.length) links.push(['contact', 'Contact']);
@@ -336,22 +366,31 @@ function renderPage(meta, sections, media) {
     spotify ? `<a class="btn btn-ghost" href="${esc(spotify)}" target="_blank" rel="noreferrer">Spotify</a>` : '',
   ].join('');
 
-  const previewSection = soundcloud ? `
+  const previewSection = (soundcloud || albumPreview) ? `
     <section class="block" id="preview">
       <div class="wrap">
         <p class="eyebrow">New album</p>
         <h2>Preview</h2>
-        <div class="prose">
-          <p>Solo una parte dell'album.</p>
-          <p><em>Only part of the album.</em></p>
-        </div>
-        <div class="soundcloud">
-          <iframe
-            src="${esc(soundcloud)}"
-            title="${esc(name)} album preview"
-            allow="autoplay"
-            scrolling="no"></iframe>
-        </div>
+        ${albumPreview ? `
+          <div class="prose">
+            <p>Album preview, not a full preview.</p>
+            <p>Mixed by Tommaso Colliva.</p>
+            <p>Master by Eleven Mastering.</p>
+          </div>
+          ${trackPlayerHtml(media.tracks, false)}
+        ` : `
+          <div class="prose">
+            <p>Solo una parte dell'album.</p>
+            <p><em>Only part of the album.</em></p>
+          </div>
+          <div class="soundcloud">
+            <iframe
+              src="${esc(soundcloud)}"
+              title="${esc(name)} album preview"
+              allow="autoplay"
+              scrolling="no"></iframe>
+          </div>
+        `}
       </div>
     </section>` : '';
 
@@ -371,31 +410,12 @@ function renderPage(meta, sections, media) {
       </div>
     </section>` : '';
 
-  const audioSection = media.tracks.length ? `
+  const audioSection = media.tracks.length && !albumPreview ? `
     <section class="block" id="audio">
       <div class="wrap">
         <p class="eyebrow">Next records</p>
         <h2>Listen</h2>
-        <div class="player">
-          <button class="play" type="button" aria-label="Play">${ICON_PLAY}</button>
-          <div>
-            <p class="player-title">${esc(displayTitle(media.tracks[0].title))}</p>
-            <input class="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Position">
-            <p class="player-time">0:00 / 0:00</p>
-          </div>
-          <a class="btn btn-ghost wav" href="${urlAttr(media.tracks[0].download || media.tracks[0].play)}" download>Download</a>
-        </div>
-        <ol class="tracklist">
-          ${media.tracks.map((track, index) => `
-            <li>
-              <button class="track${index === 0 ? ' is-current' : ''}" type="button" data-index="${index}">
-                <span class="track-no">${String(index + 1).padStart(2, '0')}</span>
-                <span>${esc(displayTitle(track.title))}</span>
-              </button>
-            </li>
-          `).join('')}
-        </ol>
-        <audio preload="none"></audio>
+        ${trackPlayerHtml(media.tracks, true)}
       </div>
     </section>` : '';
 
@@ -496,7 +516,8 @@ function renderPage(meta, sections, media) {
   });
 
   if (media.videos.length) bootStories(root.querySelector('#stories'));
-  if (media.tracks.length) bootPlayer(root.querySelector('#audio'), media.tracks);
+  const playerSection = albumPreview ? root.querySelector('#preview') : root.querySelector('#audio');
+  if (playerSection && media.tracks.length) bootPlayer(playerSection, media.tracks);
 }
 
 function bootStories(section) {
@@ -607,9 +628,11 @@ function bootPlayer(section, tracks) {
     const track = tracks[index];
     title.textContent = displayTitle(track.title);
     rows.forEach((row, rowIndex) => row.classList.toggle('is-current', rowIndex === index));
-    const file = track.download || track.play;
-    download.href = new URL(file, document.baseURI).href;
-    download.hidden = !track.download;
+    if (download) {
+      const file = track.download || track.play;
+      download.href = new URL(file, document.baseURI).href;
+      download.hidden = !track.download;
+    }
     audio.src = new URL(track.play, document.baseURI).href;
     range.value = '0';
     range.style.setProperty('--pos', '0');
@@ -659,7 +682,7 @@ function bootPlayer(section, tracks) {
     else setIcon(false);
   });
 
-  download.hidden = !tracks[0].download;
+  if (download) download.hidden = !tracks[0].download;
 }
 
 async function main() {

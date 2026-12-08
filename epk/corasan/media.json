@@ -20,7 +20,32 @@
     {
       "src": "video/5.mp4",
       "label": "5"
+    },
+    {
+      "src": "video/6.mp4",
+      "label": "6"
     }
   ],
-  "tracks": []
+  "tracks": [
+    {
+      "title": "DomaniNonEqui",
+      "play": "audio/DomaniNonEqui.mp3",
+      "download": null
+    },
+    {
+      "title": "Fritto",
+      "play": "audio/Fritto.mp3",
+      "download": null
+    },
+    {
+      "title": "Ioioio",
+      "play": "audio/Ioioio.mp3",
+      "download": null
+    },
+    {
+      "title": "Persone",
+      "play": "audio/Persone.mp3",
+      "download": null
+    }
+  ]
 }
