@@ -9,16 +9,19 @@ const LANG = document.documentElement.lang === "en" || document.documentElement.
 const UI = {
     it: {
         player: "brano in arrivo",
+        listen: "Ascolta",
         site: "Sito",
         words: ["alterata", "metafisica", "acustica", "allucinata", "molesta", "atmosferica", "improvvisa", "elettroacustica", "viscerale", "rumorosa"]
     },
     en: {
         player: "track coming soon",
+        listen: "Listen",
         site: "Site",
         words: ["altered", "metaphysical", "acoustic", "hallucinated", "troublesome", "atmospheric", "sudden", "electroacoustic", "visceral", "noisy"]
     },
     fr: {
         player: "morceau à venir",
+        listen: "Écouter",
         site: "Site",
         words: ["altérée", "métaphysique", "acoustique", "hallucinée", "importune", "atmosphérique", "soudaine", "électroacoustique", "viscérale", "bruyante"]
     }
@@ -253,7 +256,8 @@ const ROOMS = [
                 name: "Qvinto",
                 img: "qvinto.png",
                 link: "https://www.instagram.com/qvintofficial/",
-                bio: "Il Qvinto a calcetto. Coming soon."
+                bio: "Il Qvinto a calcetto. «Restare Umani» è fuori per Animal House.",
+                release: { title: "Restare Umani", url: "https://distrokid.com/hyperfollow/qvinto/restare-umani" }
             }
         ]
     }
@@ -305,7 +309,7 @@ const BIO_I18N = {
         "Fuorirotta e Sentinella": "Fuorirotta e Sentinella is the stage name of Gianpiero Palermo, a Calabrian author and musician who debuts with Pe (Animal House, 2025). 'Fuorirotta' (Off-course) because he explores alternative paths, 'Sentinella' (Sentry) because he ensures they reach their destination.",
         "Karenina": "Starting in 2010 as Triste Colore Rosa. In 2011 they rebranded as Karenina and debuted with the album 'Il futuro che ricordavo' (2012), an indie/pop record highly acclaimed by critics. After the EP 'Verso' (2013), they released 'Via Crucis' (2014), a concept pop-rock album telling a journey through the ghosts of a troubled country.",
         "Zeus Febo": "Born in the popular Roman neighborhood of Garbatella, where every alley has a story and every bar has a chorus, ZeusFebo are four friends who in 2023 decided to turn Roman chats and nights into songs: Zeus Febo Massimi, Andrea Tabolacci, Silvano Lama, and Alessio Tabolacci.",
-        "Qvinto": "Qvinto at five-a-side soccer. Coming soon."
+        "Qvinto": "Qvinto at five-a-side soccer. “Restare Umani” is out on Animal House."
     },
     fr: {
         "Corasan": "Corasan est un producteur, DJ et multi-instrumentiste. Il aime peindre la musique, les jeux vidéo, les guitares électriques et les synthés.",
@@ -333,7 +337,7 @@ const BIO_I18N = {
         "Fuorirotta e Sentinella": "Fuorirotta e Sentinella est le nom de scène de Gianpiero Palermo, auteur et musicien calabrais qui fait ses débuts avec Pe (Animal House, 2025). 'Fuorirotta' (Hors-piste) car il explore des chemins alternatifs, 'Sentinella' (Sentinelle) car il s'assure qu'ils arrivent à destination.",
         "Karenina": "Débutant en 2010 sous le nom de Triste Colore Rosa. En 2011, ils sont rebaptisés Karenina et débutent avec l'album 'Il futuro che ricordavo' (2012), un disque indie/pop très apprécié par la critique. Après l'EP 'Verso' (2013), ils publient 'Via Crucis' (2014), un concept-album pop-rock d'auteur racontant un voyage parmi les fantômes d'un pays tourmenté.",
         "Zeus Febo": "Nés dans le quartier populaire romain de la Garbatella, où chaque ruelle a une histoire et chaque bar un refrain, ZeusFebo sont quatre amis qui, en 2023, ont décidé de transformer les bavardages et les nuits romaines en chansons : Zeus Febo Massimi, Andrea Tabolacci, Silvano Lama et Alessio Tabolacci.",
-        "Qvinto": "Qvinto au foot à cinq. À venir."
+        "Qvinto": "Qvinto au foot à cinq. « Restare Umani » est sorti chez Animal House."
     }
 };
 
@@ -476,7 +480,17 @@ function artistCard(artist, delay, showPlayer) {
 
     if (artist.link.startsWith("http")) body.append(linkIcon(artist.link));
 
-    if (showPlayer) body.append(player());
+    if (showPlayer) {
+        if (artist.release) {
+            const listen = h("a", "mt-auto self-start text-sm text-orange underline", `${ui.listen} · ${artist.release.title}`);
+            listen.href = artist.release.url;
+            listen.target = "_blank";
+            listen.rel = "noopener noreferrer";
+            body.append(listen);
+        } else {
+            body.append(player());
+        }
+    }
     card.append(body);
     return card;
 }
