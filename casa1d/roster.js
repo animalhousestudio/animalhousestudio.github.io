@@ -191,7 +191,7 @@ const ROOMS = [
             },
             {
                 id: "la-banda",
-                name: "La Banda",
+                name: "la polizia dei sentimenti",
                 img: "labanda.jpg",
                 link: "https://www.nasa.gov/",
                 bio: "La banda sta arrivando."
@@ -227,8 +227,8 @@ const ROOMS = [
             },
             {
                 id: "animal-house",
-                name: "Animal House",
-                img: "logo2.png",
+                name: "ANIMALE ARTIFICIALE",
+                img: "animale-artificiale.jpg",
                 link: "https://www.twitch.tv/animalhouse",
                 bio: "Ogni tanto gli animali diversi si vedono che fanno le cose insieme."
             },
@@ -317,11 +317,11 @@ const BIO_I18N = {
         "Lemon Lights": "Lemon Lights is a producer from Rome whose music navigates both techno, IDM territories, deep and ambient.",
         "Lorenzo Benzoni": "WORK IN PROGRESS",
         "Rome in Reverse": "Rome in Reverse, the solo project of the Italian-born, Copenhagen-based artist Antonella Pacifico, made its debut in 2014 and quickly found its niche within the crowded electronic music scene. The environment created by Rome in Reverse is a fused collection of club dance music, trance-techno, ambient dub, and dreamlike trip-hop sounds driven by electronic up/downtempo beats and occasionally accompanied by her emotional voice.",
-        "La Banda": "The band is coming.",
+        "la polizia dei sentimenti": "The band is coming.",
         "Marla": "Music expresses that which cannot be said and on which it is impossible to be silent...",
         "Hamaka": "It's time for a bit of Hamaka music.",
         "Miriam Fornari": "Miriam Fornari's musical project is based on an endless search for identity through the search for one's own sound. A new, sincere sound born from the infinite combinations of acoustic and electronic instruments and the silence around them—a dialogue between empty and full, said and unsaid, consciousness and subconscious. Miriam Fornari (Assisi, 1995) is a pianist, singer, keyboardist, and composer, trained at Siena Jazz University. Her thesis 'The Search for Silence' was published in 2020 by Morlacchi Editore. She collaborates with various projects including /handlogic, ELLE trio, Maseeni, Marla Green, and Marta Capponi.",
-        "Animal House": "Every now and then, different animals see each other and do things together.",
+        "ANIMALE ARTIFICIALE": "Every now and then, different animals see each other and do things together.",
         "Nome band a piacere": "Since 2019 with fury. Beware of platforms, everything is always free and updated at bit.ly/noegofilez",
         "Fuorirotta e Sentinella": "Fuorirotta e Sentinella is the stage name of Gianpiero Palermo, a Calabrian author and musician who debuts with Pe (Animal House, 2025). 'Fuorirotta' (Off-course) because he explores alternative paths, 'Sentinella' (Sentry) because he ensures they reach their destination.",
         "Karenina": "Starting in 2010 as Triste Colore Rosa. In 2011 they rebranded as Karenina and debuted with the album 'Il futuro che ricordavo' (2012), an indie/pop record highly acclaimed by critics. After the EP 'Verso' (2013), they released 'Via Crucis' (2014), a concept pop-rock album telling a journey through the ghosts of a troubled country.",
@@ -345,11 +345,11 @@ const BIO_I18N = {
         "Lemon Lights": "Lemon Lights est un producteur romain dont la musique navigue entre techno, IDM, deep et ambient.",
         "Lorenzo Benzoni": "WORK IN PROGRESS",
         "Rome in Reverse": "Rome in Reverse, le projet solo de l'artiste italienne Antonella Pacifico (basée à Copenhague), a fait ses débuts en 2014, trouvant rapidement sa place sur la scène bondée de la musique électronique. L'environnement créé par Rome in Reverse est une collection fusionnée de musique dance de club, trance-techno, ambient dub et de sons trip-hop oniriques, portés par des beats électroniques up/downtempo et parfois accompagnés de sa voix émotionnelle.",
-        "La Banda": "Le groupe arrive.",
+        "la polizia dei sentimenti": "Le groupe arrive.",
         "Marla": "La musique exprime ce qui ne peut être dit et sur quoi il est impossible de rester silencieux...",
         "Hamaka": "Il est temps d'écouter un peu de musique de Hamaka.",
         "Miriam Fornari": "Le projet musical de Miriam Fornari est fondé sur une recherche incessante de son identité à travers la quête de son propre son. Un son nouveau et sincère, né des combinaisons infinies entre instruments acoustiques, électroniques et le silence qui les entoure ; un dialogue entre vides et pleins, dits et non-dits, conscience et subconscient. Miriam Fornari (Assise, 1995) est pianiste, chanteuse, claviériste et compositrice, formée à la Siena Jazz University. Sa thèse 'La recherche du silence' a été publiée en 2020 par Morlacchi Editore. Elle collabore avec divers projets dont /handlogic, ELLE trio, Maseeni, Marla Green et Marta Capponi.",
-        "Animal House": "De temps en temps, différents animaux se retrouvent pour faire des choses ensemble.",
+        "ANIMALE ARTIFICIALE": "De temps en temps, différents animaux se retrouvent pour faire des choses ensemble.",
         "Nome band a piacere": "Depuis 2019 avec fureur. Méfiez-vous des plateformes, tout est toujours gratuit et mis à jour sur bit.ly/noegofilez",
         "Fuorirotta e Sentinella": "Fuorirotta e Sentinella est le nom de scène de Gianpiero Palermo, auteur et musicien calabrais qui fait ses débuts avec Pe (Animal House, 2025). 'Fuorirotta' (Hors-piste) car il explore des chemins alternatifs, 'Sentinella' (Sentinelle) car il s'assure qu'ils arrivent à destination.",
         "Karenina": "Débutant en 2010 sous le nom de Triste Colore Rosa. En 2011, ils sont rebaptisés Karenina et débutent avec l'album 'Il futuro che ricordavo' (2012), un disque indie/pop très apprécié par la critique. Après l'EP 'Verso' (2013), ils publient 'Via Crucis' (2014), un concept-album pop-rock d'auteur racontant un voyage parmi les fantômes d'un pays tourmenté.",
@@ -471,13 +471,15 @@ function artistCard(artist, delay, showPlayer) {
     photo.alt = artist.name;
     photo.loading = "lazy";
     photo.decoding = "async";
-    photo.className = "aspect-square w-full rounded-xl object-cover md:w-36 md:shrink-0";
+    const photoFit = artist.id === "animal-house" ? "object-contain bg-night/55" : "object-cover";
+    photo.className = `aspect-square w-full rounded-xl md:w-36 md:shrink-0 ${photoFit}`;
     const profile = h("div", "flex flex-1 min-w-0 flex-col gap-4 md:flex-row");
     profile.append(photo);
     card.append(profile);
 
     const body = h("div", "flex min-w-0 flex-1 flex-col gap-3");
-    body.append(h("h4", "text-lg uppercase tracking-wide", artist.name));
+    const nameCase = artist.id === "la-banda" ? "normal-case" : "uppercase";
+    body.append(h("h4", `text-lg ${nameCase} tracking-wide`, artist.name));
     body.append(h("p", "text-sm leading-relaxed text-cream/80", artistBio(artist)));
 
     if (artist.link.startsWith("http")) body.append(linkIcon(artist.link));

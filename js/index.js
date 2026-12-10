@@ -158,8 +158,8 @@ document.addEventListener('DOMContentLoaded', function() {
         'OSSERVATORIO': { artists: ['CORASAN', 'CARLO MARTINELLI', 'ANTHONIO', 'VERA DI LECCE', 'FALCO'], side: 'right' },
         'SALOTTO':      { artists: ['CRISTÕF', 'NO LUCIFER', 'LE CAPRE A SONAGLI', 'FISHEYE', 'DODI CONTI'], side: 'left' },
         'CUCINA':       { artists: ['MILKO MALTOSIO', 'CHOCOLATE AND RECORDS'], side: 'right' },
-        'GIARDINO':     { artists: ['MARLA', 'HAMAKA', 'MIRIAM FORNARI', 'ANIMAL HOUSE', 'NOME BAND A PIACERE'], side: 'right' },
-        'CANTINA':      { artists: ['BORSTAL', 'LEMON LIGHTS', 'LORENZO BENZONI', 'ROME IN REVERSE', 'LA BANDA'], side: 'left' },
+        'GIARDINO':     { artists: ['MARLA', 'HAMAKA', 'MIRIAM FORNARI', 'ANIMALE ARTIFICIALE', 'NOME BAND A PIACERE'], side: 'right' },
+        'CANTINA':      { artists: ['BORSTAL', 'LEMON LIGHTS', 'LORENZO BENZONI', 'ROME IN REVERSE', 'la polizia dei sentimenti'], side: 'left' },
         'CAMPETTO':     { artists: ['FUORIROTTA E SENTINELLA', 'KARENINA', 'ZEUS FEBO', 'QVINTO'], side: 'left' }
     };
 
@@ -478,7 +478,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         animaChar.addEventListener('click', (e) => {
             e.stopPropagation();
-            kittenTooltipLink.textContent = 'ANIMAL HOUSE';
+            kittenTooltipLink.textContent = 'ANIMALE ARTIFICIALE';
             kittenTooltipLink.href = 'giardino.html';
             kittenTooltip.style.left = animaChar.style.left;
             kittenTooltip.style.top  = animaChar.style.top;

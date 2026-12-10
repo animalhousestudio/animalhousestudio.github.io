@@ -22,6 +22,7 @@ h1 { font-size: 2.5rem; text-transform: uppercase; letter-spacing: 5px; text-sha
 .bio-box { background-color: #eaddcf; color: #3e3228; border: 2px solid #bda88e; padding: 2.5rem; width: 90%; max-width: 600px; border-radius: 20px; position: relative; text-align: center; margin: auto; }
 .close-btn { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; background: none; border: none; font-family: 'DM Mono'; }
 .bio-img { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 4px solid #3e3228; margin-bottom: 1.5rem; background-color: #bda88e; }
+.bio-img--cover { width: min(100%, 360px); height: auto; border-radius: 12px; object-fit: contain; }
 .bio-name { font-size: 1.8rem; margin-bottom: 1rem; text-transform: uppercase; }
 .bio-text { font-size: 1rem; line-height: 1.6; margin-bottom: 2rem; text-align: justify; }
 .bio-link-btn { display: block; width: 100%; text-align: center; background-color: #3e3228; color: #eaddcf; padding: 1rem; text-decoration: none; font-weight: bold; border-radius: 5px; text-transform: uppercase; }
