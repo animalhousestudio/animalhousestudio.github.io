@@ -31,10 +31,12 @@ const ui = UI[LANG];
 
 // Verifica artista e uscita prima di aggiungere un ID Spotify.
 const SPOTIFY_RELEASES = {
+    "borstal": "track/3t9NqykgF8eS4DcXC8xXT6",
     "carlo-martinelli": "track/6LyrIwQ6GfTebbp0JI5y8h",
     "corasan": "track/6OMgqlyXKNn0GTrKijiRpr",
     "fuorirotta-e-sentinella": "track/7jiduvgksn4ny4CilJ5Kiu",
     "le-capre-a-sonagli": "track/0vHe0IfgFyfP3ChvVVcLhx",
+    "lemon-lights": "track/36TqSlZ74KUGchWqPdsSNm",
     "marla": "track/2yXTtf9qScB404dzAOSDaN",
     "miriam-fornari": "track/76f0bjHhoHYCsfRxIKNREo",
     "no-lucifer": "track/3GsaPHCpFfuI7xvm2Dc9CJ",
