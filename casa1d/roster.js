@@ -8,26 +8,41 @@ const LANG = document.documentElement.lang === "en" || document.documentElement.
 
 const UI = {
     it: {
-        player: "brano in arrivo",
         listen: "Ascolta",
+        otherPlatforms: "Altre piattaforme",
         site: "Sito",
         words: ["alterata", "metafisica", "acustica", "allucinata", "molesta", "atmosferica", "improvvisa", "elettroacustica", "viscerale", "rumorosa"]
     },
     en: {
-        player: "track coming soon",
         listen: "Listen",
+        otherPlatforms: "Other platforms",
         site: "Site",
         words: ["altered", "metaphysical", "acoustic", "hallucinated", "troublesome", "atmospheric", "sudden", "electroacoustic", "visceral", "noisy"]
     },
     fr: {
-        player: "morceau à venir",
         listen: "Écouter",
+        otherPlatforms: "Autres plateformes",
         site: "Site",
         words: ["altérée", "métaphysique", "acoustique", "hallucinée", "importune", "atmosphérique", "soudaine", "électroacoustique", "viscérale", "bruyante"]
     }
 };
 
 const ui = UI[LANG];
+
+// Verifica artista e uscita prima di aggiungere un ID Spotify.
+const SPOTIFY_RELEASES = {
+    "carlo-martinelli": "track/6LyrIwQ6GfTebbp0JI5y8h",
+    "corasan": "track/6OMgqlyXKNn0GTrKijiRpr",
+    "fuorirotta-e-sentinella": "track/7jiduvgksn4ny4CilJ5Kiu",
+    "le-capre-a-sonagli": "track/0vHe0IfgFyfP3ChvVVcLhx",
+    "marla": "track/2yXTtf9qScB404dzAOSDaN",
+    "miriam-fornari": "track/76f0bjHhoHYCsfRxIKNREo",
+    "no-lucifer": "track/3GsaPHCpFfuI7xvm2Dc9CJ",
+    "qvinto": "track/31A9FxdGR4HlPxV8RVX5GJ",
+    "rome-in-reverse": "track/2rnUqq4R4oTjZAZ1isWXV1",
+    "vera-di-lecce": "track/0fCIitWe2mTCldYyLJppzw",
+    "zeus-febo": "track/3MHKgsiSMShWZWTAFxiSbO",
+};
 
 const ROOMS = [
     {
@@ -411,36 +426,19 @@ function linkIcon(url) {
     return link;
 }
 
-function waveform() {
-    const heights = [8, 14, 20, 12, 24, 16, 10, 22, 18, 26, 12, 20, 9, 17, 23, 11, 15, 7];
-    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("viewBox", "0 0 120 28");
-    svg.setAttribute("aria-hidden", "true");
-    svg.setAttribute("class", "h-7 min-w-0 flex-1");
-    heights.forEach((bar, i) => {
-        const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-        const slot = 120 / heights.length;
-        rect.setAttribute("x", String(i * slot));
-        rect.setAttribute("y", String((28 - bar) / 2));
-        rect.setAttribute("width", "3");
-        rect.setAttribute("height", String(bar));
-        rect.setAttribute("rx", "1");
-        rect.setAttribute("fill", i === 0 ? "#d65d0e" : "#bda88e");
-        svg.append(rect);
-    });
-    return svg;
-}
-
-function player() {
-    const box = h("div", "mt-auto flex items-center gap-3 rounded-full border border-tan/35 bg-night/55 px-2 py-1.5");
-    const button = document.createElement("button");
-    button.type = "button";
-    button.disabled = true;
-    button.setAttribute("aria-hidden", "true");
-    button.className = "grid h-9 w-9 shrink-0 place-items-center rounded-full border border-tan/60 text-cream disabled:cursor-not-allowed";
-    button.innerHTML = '<svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-    box.append(button, waveform(), h("span", "shrink-0 text-[0.65rem] uppercase tracking-[0.16em] text-tan", ui.player));
-    return box;
+function spotifyPlayer(artist, spotifyPath) {
+    const panel = h("div", "min-w-0 max-[359px]:-mx-[17px]");
+    const iframe = document.createElement("iframe");
+    iframe.title = `Spotify · ${artist.name}`;
+    iframe.width = "100%";
+    iframe.height = "152";
+    iframe.loading = "lazy";
+    iframe.className = "block w-full rounded-xl border-0";
+    iframe.setAttribute("allow", "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture");
+    iframe.setAttribute("allowfullscreen", "");
+    iframe.src = `https://open.spotify.com/embed/${spotifyPath}?theme=0`;
+    panel.append(iframe);
+    return panel;
 }
 
 function emptyVisibility() {
@@ -463,7 +461,7 @@ function loadVisibility() {
 }
 
 function artistCard(artist, delay, showPlayer) {
-    const card = h("article", "reveal flex flex-col gap-4 rounded-2xl border border-tan/40 bg-white/5 p-4 md:flex-row");
+    const card = h("article", "reveal flex flex-col gap-4 rounded-2xl border border-tan/40 bg-white/5 p-4");
     card.style.transitionDelay = `${delay}ms`;
 
     const photo = document.createElement("img");
@@ -472,7 +470,9 @@ function artistCard(artist, delay, showPlayer) {
     photo.loading = "lazy";
     photo.decoding = "async";
     photo.className = "aspect-square w-full rounded-xl object-cover md:w-36 md:shrink-0";
-    card.append(photo);
+    const profile = h("div", "flex flex-1 min-w-0 flex-col gap-4 md:flex-row");
+    profile.append(photo);
+    card.append(profile);
 
     const body = h("div", "flex min-w-0 flex-1 flex-col gap-3");
     body.append(h("h4", "text-lg uppercase tracking-wide", artist.name));
@@ -480,18 +480,23 @@ function artistCard(artist, delay, showPlayer) {
 
     if (artist.link.startsWith("http")) body.append(linkIcon(artist.link));
 
+    profile.append(body);
     if (showPlayer) {
+        const spotifyPath = SPOTIFY_RELEASES[artist.id];
+        const player = spotifyPath ? spotifyPlayer(artist, spotifyPath) : null;
+        if (player) card.append(player);
         if (artist.release) {
-            const listen = h("a", "mt-auto self-start text-sm text-orange underline", `${ui.listen} · ${artist.release.title}`);
+            const text = player ? ui.otherPlatforms : `${ui.listen} · ${artist.release.title}`;
+            const className = player
+                ? "mt-1 inline-block text-[0.65rem] text-tan underline hover:text-orange max-[359px]:ml-[17px]"
+                : "mt-auto self-start text-sm text-orange underline";
+            const listen = h("a", className, text);
             listen.href = artist.release.url;
             listen.target = "_blank";
             listen.rel = "noopener noreferrer";
-            body.append(listen);
-        } else {
-            body.append(player());
+            (player || body).append(listen);
         }
     }
-    card.append(body);
     return card;
 }
 
