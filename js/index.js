@@ -303,7 +303,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // ── GESTIONE LUCI ────────────────────────────────────────
     function updateLightUI() {
-        houseImage.src = lightsOn ? 'assets/images/casa2.jpg' : 'assets/images/casa.jpg';
+        houseImage.src = lightsOn ? 'assets/images/casa2-rifinita.webp' : 'assets/images/casa.jpg';
         if (lightsOn) {
             btnLight.classList.remove('needs-light');
             document.body.classList.remove('lights-off');
