@@ -159,7 +159,7 @@ document.addEventListener('DOMContentLoaded', function() {
         'SALOTTO':      { artists: ['CRISTÕF', 'NO LUCIFER', 'LE CAPRE A SONAGLI', 'FISHEYE', 'DODI CONTI'], side: 'left' },
         'CUCINA':       { artists: ['MILKO MALTOSIO', 'CHOCOLATE AND RECORDS'], side: 'right' },
         'GIARDINO':     { artists: ['MARLA', 'HAMAKA', 'MIRIAM FORNARI', 'ANIMALE ARTIFICIALE', 'NOME BAND A PIACERE'], side: 'right' },
-        'CANTINA':      { artists: ['BORSTAL', 'LEMON LIGHTS', 'LORENZO BENZONI', 'ROME IN REVERSE', 'la polizia dei sentimenti'], side: 'left' },
+        'CANTINA':      { artists: ['BORSTAL', 'LEMON LIGHTS', 'LORENZO BENZONI', 'ROME IN REVERSE', 'LA POLIZIA DEI SENTIMENTI'], side: 'left' },
         'CAMPETTO':     { artists: ['FUORIROTTA E SENTINELLA', 'KARENINA', 'ZEUS FEBO', 'QVINTO'], side: 'left' }
     };
 
