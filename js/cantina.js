@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { name: "LEMON LIGHTS", img: "assets/images/lemon.png", link: "https://www.instagram.com/lemonlightsofficial/" },
         { name: "LORENZO BENZONI", img: "assets/images/enzbenz.png", link: "https://www.instagram.com/lorenzobenzoni___/" },
         { name: "ROME IN REVERSE", img: "assets/images/romeinreverse.png", link: "https://www.instagram.com/romeinreverse/" },
-        { name: "LA POLIZIA DEI SENTIMENTI", img: "assets/images/labanda.jpg", link: "https://www.nasa.gov/" }
+        { name: "LA POLIZIA DEI SENTIMENTI", img: "assets/images/labanda.jpg", link: "https://www.instagram.com/la_polizia_dei_sentimenti/" }
     ];
 
     const artistListEl = document.getElementById('artistList');
@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
             bioName.textContent = artist.name;
             bioText.textContent = dict.bios[artist.name] || "";
             bioLink.href = artist.link;
-            bioImg.src = artist.img || 'assets/images/placeholder_user.png';
+            bioImg.src = artist.img || 'assets/images/logo2.png';
             bioImg.alt = artist.name;
             bioModal.classList.add('active');
             document.body.style.overflow = 'hidden';

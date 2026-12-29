@@ -104,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Assegna la bio tradotta corrispondente al nome dell'artista
             bioText.textContent = dict.bios[artist.name];
             bioLink.href = artist.link;
-            bioImg.src = artist.img || 'assets/images/placeholder_user.png';
+            bioImg.src = artist.img || 'assets/images/logo2.png';
             bioImg.alt = artist.name;
             bioModal.classList.add('active');
             document.body.style.overflow = 'hidden';
