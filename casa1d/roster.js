@@ -1,6 +1,6 @@
 const IMG = "../assets/images/";
 
-const YOUTUBE_ID = "jfKfPfyJRdk";
+const YOUTUBE_IDS = ["VXmHancpdUo", "TKJOrcGnQSo"];
 
 const LANG = document.documentElement.lang === "en" || document.documentElement.lang === "fr"
     ? document.documentElement.lang
@@ -11,7 +11,7 @@ const UI = {
         listen: "Ascolta",
         otherPlatforms: "Altre piattaforme",
         site: "Sito",
-        words: ["alterata", "metafisica", "acustica", "allucinata", "molesta", "atmosferica", "improvvisa", "elettroacustica", "viscerale", "rumorosa"]
+        words: ["alterato", "metafisico", "acustico", "allucinato", "molesto", "atmosferico", "improvviso", "elettroacustico", "viscerale", "rumoroso"]
     },
     en: {
         listen: "Listen",
@@ -23,7 +23,7 @@ const UI = {
         listen: "Écouter",
         otherPlatforms: "Autres plateformes",
         site: "Site",
-        words: ["altérée", "métaphysique", "acoustique", "hallucinée", "importune", "atmosphérique", "soudaine", "électroacoustique", "viscérale", "bruyante"]
+        words: ["altéré", "métaphysique", "acoustique", "halluciné", "importun", "atmosphérique", "soudain", "électroacoustique", "viscéral", "bruyant"]
     }
 };
 
@@ -633,8 +633,9 @@ function stickNav() {
 document.addEventListener("DOMContentLoaded", () => {
     loadVisibility().then((visibility) => {
         const scroller = renderRooms(visibility);
-        const video = document.getElementById("party-video");
-        video.src = `https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}`;
+        document.querySelectorAll("#party iframe").forEach((video, index) => {
+            video.src = `https://www.youtube-nocookie.com/embed/${YOUTUBE_IDS[index]}`;
+        });
         watchRooms(scroller);
         watchReveals();
         cyclePartyWord();
