@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
             linkBtn: "LINK",
             bios: {
                 "MARLA": "La musica esprime ciò che non può essere detto e su cui è impossibile restare in silenzio...",
-                "HAMAKA": "È tempo di un po' di musica degli Hamaka.",
+                "HAMAKA": "È tempo di un po' di musica da Hamaka.",
                 "MIRIAM FORNARI": "Il progetto musicale di Miriam Fornari è basato su una ricerca senza sosta, una ricerca della propria identità che passa attraverso la ricerca del proprio suono. Un suono nuovo, riconoscibile e sincero, che nasce attraverso le infinite combinazioni fra strumenti acustici, elettronici e il silenzio che ne rimane attorno, un dialogo fra vuoti e pieni, detti e non detti, coscienza e subconscio. Miriam Fornari (Assisi, 1995) è pianista, cantante, tastierista e compositrice, formata presso la Siena Jazz University. La sua tesi 'La ricerca del Silenzio' è stata pubblicata nel 2020 da Morlacchi Editore. Collabora con diversi progetti tra cui /handlogic, ELLE trio, Maseeni, Marla Green e Marta Capponi.",
                 "ANIMALE ARTIFICIALE": "Ogni tanto gli animali diversi si vedono che fanno le cose insieme.",
                 "NOME BAND A PIACERE": "Dal 2019 con furore. Diffida delle piattaforme, sempre tutto free e aggiornato su bit.ly/noegofilez"
@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
             linkBtn: "LINK",
             bios: {
                 "MARLA": "Music expresses that which cannot be said and on which it is impossible to be silent...",
-                "HAMAKA": "It's time for a bit of Hamaka music.",
+                "HAMAKA": "It's time for a bit of music from Hamaka.",
                 "MIRIAM FORNARI": "Miriam Fornari's musical project is based on an endless search for identity through the search for one's own sound. A new, sincere sound born from the infinite combinations of acoustic and electronic instruments and the silence around them—a dialogue between empty and full, said and unsaid, consciousness and subconscious. Miriam Fornari (Assisi, 1995) is a pianist, singer, keyboardist, and composer, trained at Siena Jazz University. Her thesis 'The Search for Silence' was published in 2020 by Morlacchi Editore. She collaborates with various projects including /handlogic, ELLE trio, Maseeni, Marla Green, and Marta Capponi.",
                 "ANIMALE ARTIFICIALE": "Every now and then, different animals see each other and do things together.",
                 "NOME BAND A PIACERE": "Since 2019 with fury. Beware of platforms, everything is always free and updated at bit.ly/noegofilez"
@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
             bioName.textContent = artist.name;
             bioText.textContent = dict.bios[artist.name] || "Bio non disponibile.";
             bioLink.href = artist.link;
-            bioImg.src = artist.img || 'assets/images/placeholder_user.png';
+            bioImg.src = artist.img || 'assets/images/logo2.png';
             bioImg.alt = artist.name;
             bioImg.classList.toggle('bio-img--cover', artist.name === 'ANIMALE ARTIFICIALE');
             bioModal.classList.add('active');

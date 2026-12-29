@@ -191,10 +191,10 @@ const ROOMS = [
             },
             {
                 id: "la-banda",
-                name: "la polizia dei sentimenti",
+                name: "LA POLIZIA DEI SENTIMENTI",
                 img: "labanda.jpg",
-                link: "https://www.nasa.gov/",
-                bio: "La banda sta arrivando."
+                link: "https://www.instagram.com/la_polizia_dei_sentimenti/",
+                bio: "La polizia dei sentimenti nasce a Roma nel 2026, con approccio romantico scrive canzoni di getto e consuma moltissime caramelle gommose. La polizia nasce come terzetto ma la formazione si allarga spesso fino a comprendere chitarre batteria tastiere e macchine rumorose."
             }
         ]
     },
@@ -216,7 +216,7 @@ const ROOMS = [
                 name: "Hamaka",
                 img: "hamaka.png",
                 link: "https://www.instagram.com/marina_on_mars/",
-                bio: "È tempo di un po' di musica degli Hamaka."
+                bio: "È tempo di un po' di musica da Hamaka."
             },
             {
                 id: "miriam-fornari",
@@ -317,9 +317,9 @@ const BIO_I18N = {
         "Lemon Lights": "Lemon Lights is a producer from Rome whose music navigates both techno, IDM territories, deep and ambient.",
         "Lorenzo Benzoni": "WORK IN PROGRESS",
         "Rome in Reverse": "Rome in Reverse, the solo project of the Italian-born, Copenhagen-based artist Antonella Pacifico, made its debut in 2014 and quickly found its niche within the crowded electronic music scene. The environment created by Rome in Reverse is a fused collection of club dance music, trance-techno, ambient dub, and dreamlike trip-hop sounds driven by electronic up/downtempo beats and occasionally accompanied by her emotional voice.",
-        "la polizia dei sentimenti": "The band is coming.",
+        "LA POLIZIA DEI SENTIMENTI": "La Polizia dei Sentimenti was formed in Rome in 2026. With a romantic approach, the band writes songs spontaneously and consumes vast quantities of gummy sweets. Originally a trio, the line-up often expands to include guitars, drums, keyboards and noisy machines.",
         "Marla": "Music expresses that which cannot be said and on which it is impossible to be silent...",
-        "Hamaka": "It's time for a bit of Hamaka music.",
+        "Hamaka": "It's time for a bit of music from Hamaka.",
         "Miriam Fornari": "Miriam Fornari's musical project is based on an endless search for identity through the search for one's own sound. A new, sincere sound born from the infinite combinations of acoustic and electronic instruments and the silence around them—a dialogue between empty and full, said and unsaid, consciousness and subconscious. Miriam Fornari (Assisi, 1995) is a pianist, singer, keyboardist, and composer, trained at Siena Jazz University. Her thesis 'The Search for Silence' was published in 2020 by Morlacchi Editore. She collaborates with various projects including /handlogic, ELLE trio, Maseeni, Marla Green, and Marta Capponi.",
         "ANIMALE ARTIFICIALE": "Every now and then, different animals see each other and do things together.",
         "Nome band a piacere": "Since 2019 with fury. Beware of platforms, everything is always free and updated at bit.ly/noegofilez",
@@ -345,7 +345,7 @@ const BIO_I18N = {
         "Lemon Lights": "Lemon Lights est un producteur romain dont la musique navigue entre techno, IDM, deep et ambient.",
         "Lorenzo Benzoni": "WORK IN PROGRESS",
         "Rome in Reverse": "Rome in Reverse, le projet solo de l'artiste italienne Antonella Pacifico (basée à Copenhague), a fait ses débuts en 2014, trouvant rapidement sa place sur la scène bondée de la musique électronique. L'environnement créé par Rome in Reverse est une collection fusionnée de musique dance de club, trance-techno, ambient dub et de sons trip-hop oniriques, portés par des beats électroniques up/downtempo et parfois accompagnés de sa voix émotionnelle.",
-        "la polizia dei sentimenti": "Le groupe arrive.",
+        "LA POLIZIA DEI SENTIMENTI": "La Polizia dei Sentimenti naît à Rome en 2026. Avec une approche romantique, le groupe écrit des chansons d’un seul jet et consomme énormément de bonbons gélifiés. Né en trio, le groupe élargit souvent sa formation pour y inclure guitares, batterie, claviers et machines bruyantes.",
         "Marla": "La musique exprime ce qui ne peut être dit et sur quoi il est impossible de rester silencieux...",
         "Hamaka": "Il est temps d'écouter un peu de musique de Hamaka.",
         "Miriam Fornari": "Le projet musical de Miriam Fornari est fondé sur une recherche incessante de son identité à travers la quête de son propre son. Un son nouveau et sincère, né des combinaisons infinies entre instruments acoustiques, électroniques et le silence qui les entoure ; un dialogue entre vides et pleins, dits et non-dits, conscience et subconscient. Miriam Fornari (Assise, 1995) est pianiste, chanteuse, claviériste et compositrice, formée à la Siena Jazz University. Sa thèse 'La recherche du silence' a été publiée en 2020 par Morlacchi Editore. Elle collabore avec divers projets dont /handlogic, ELLE trio, Maseeni, Marla Green et Marta Capponi.",
@@ -478,8 +478,7 @@ function artistCard(artist, delay, showPlayer) {
     card.append(profile);
 
     const body = h("div", "flex min-w-0 flex-1 flex-col gap-3");
-    const nameCase = artist.id === "la-banda" ? "normal-case" : "uppercase";
-    body.append(h("h4", `text-lg ${nameCase} tracking-wide`, artist.name));
+    body.append(h("h4", "text-lg uppercase tracking-wide", artist.name));
     body.append(h("p", "text-sm leading-relaxed text-cream/80", artistBio(artist)));
 
     if (artist.link.startsWith("http")) body.append(linkIcon(artist.link));
