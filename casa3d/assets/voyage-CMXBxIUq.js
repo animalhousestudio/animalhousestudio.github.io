@@ -1,4 +1,4 @@
-import{G as A,b1 as O,g as w,Z as re,a0 as ce,M as k,B as C,S as q,P as fe,z as he,ad as de,at as pe,b2 as ue,aV as ve,aj as me,ak as xe,a7 as ge,k as ye,p as F,V as we,_ as be,Q as ze}from"./navigation-8k0jH7q2.js";import{a as Me}from"./firstPersonBody-5ecAUZlU.js";import{h as ke,E as Pe}from"./soundtrack-CfGbEi_0.js";function U(e){return new q({toneMapped:!1,defines:{DOME:e?1:0},vertexShader:`
+import{G as A,b1 as O,g as w,Z as re,a0 as ce,M as k,B as C,S as q,P as fe,z as he,ad as de,at as pe,b2 as ue,aV as ve,aj as me,ak as xe,a7 as ge,k as ye,p as F,V as we,_ as be,Q as ze}from"./navigation-CraZZI9B.js";import{a as Me}from"./firstPersonBody-BtnB2R17.js";import{h as ke,E as Pe}from"./soundtrack-CSAtUNNR.js";function U(e){return new q({toneMapped:!1,defines:{DOME:e?1:0},vertexShader:`
       varying vec3 n,eye;
       varying float radial;
       void main(){
