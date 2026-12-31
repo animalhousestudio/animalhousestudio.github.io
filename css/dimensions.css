@@ -1,0 +1,55 @@
+/* Shared dimension selector: the enclosing Casa3D dialog already has its own menu. */
+.dimension-switcher {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    gap: 5px;
+    color: #fff;
+    font: 400 12px/1.2 'DM Mono', monospace;
+    white-space: nowrap;
+    text-shadow: 0 1px 3px #000;
+}
+.dimension-switcher a,
+.dimension-switcher [aria-current="page"] {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    color: #fff;
+    text-decoration: none;
+    padding: 0 2px;
+}
+.dimension-switcher a:hover { opacity: .8; }
+.dimension-switcher a:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
+.dimension-switcher [aria-current="page"] { color: #aaa; }
+.dimension-switcher [aria-hidden="true"] { pointer-events: none; }
+html[data-dimensions-embedded] .dimension-switcher { display: none !important; }
+
+/* Casa1D: keep the original navigation intact on its own row, including on mobile. */
+html:not([data-dimensions-embedded]) #nav:has(.dimension-switcher--1d) {
+    height: calc(3.5rem + 32px);
+}
+.dimension-switcher--1d { height: 32px; margin-left: max(20px, env(safe-area-inset-left)); }
+html:not([data-dimensions-embedded]) #nav:has(.dimension-switcher--1d) > div {
+    height: 3.5rem;
+}
+html:not([data-dimensions-embedded]) body:has(.dimension-switcher--1d) #casa { padding-top: calc(3.5rem + 32px); }
+html:not([data-dimensions-embedded]) body:has(.dimension-switcher--1d) #room-index { top: calc(3.5rem + 32px); }
+html:not([data-dimensions-embedded]) body:has(.dimension-switcher--1d) :is(#casa, #manifesto, #roster, #party, #contatto) {
+    scroll-margin-top: calc(4.5rem + 32px);
+}
+html:not([data-dimensions-embedded]) body:has(.dimension-switcher--1d) .room { scroll-margin-top: calc(7.5rem + 32px); }
+
+/* Casa2D: keep the map and its existing toolbar independent. */
+.dimension-switcher--2d {
+    position: fixed;
+    top: max(20px, env(safe-area-inset-top));
+    left: max(20px, env(safe-area-inset-left));
+    z-index: 10001;
+}
+@media (max-width: 768px) {
+    .dimension-switcher--2d { top: max(10px, env(safe-area-inset-top)); left: max(10px, env(safe-area-inset-left)); }
+}
+@media (max-width: 375px) {
+    body:has(.toolbar.active) .dimension-switcher--2d { top: max(60px, calc(env(safe-area-inset-top) + 50px)); }
+}
+.dimension-switcher--room { margin: 8px 0 0 max(20px, env(safe-area-inset-left)); }
