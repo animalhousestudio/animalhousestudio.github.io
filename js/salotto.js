@@ -6,7 +6,6 @@ document.addEventListener('DOMContentLoaded', () => {
         it: {
             back: "< TORNA ALLA CASA",
             title: "SALOTTO",
-            desc: "Il luogo del ritrovo, dove si chiacchiera e si ascolta.",
             entities: "ENTITÀ PRESENTI",
             linkBtn: "LINK",
             bios: {
@@ -20,7 +19,6 @@ document.addEventListener('DOMContentLoaded', () => {
         en: {
             back: "< BACK TO THE HOUSE",
             title: "LIVING ROOM",
-            desc: "The meeting place, where we chat and listen.",
             entities: "PRESENT ENTITIES",
             linkBtn: "LINK",
             bios: {
@@ -34,7 +32,6 @@ document.addEventListener('DOMContentLoaded', () => {
         fr: {
             back: "< RETOUR À LA MAISON",
             title: "SALON",
-            desc: "Le lieu de rencontre, où l'on discute et l'on écoute.",
             entities: "ENTITÉS PRÉSENTES",
             linkBtn: "LIEN",
             bios: {
@@ -52,7 +49,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.title = dict.title + " - Animal House";
     document.getElementById('ui-back').textContent = dict.back;
     document.getElementById('ui-title').textContent = dict.title;
-    document.getElementById('ui-desc').textContent = dict.desc;
     document.getElementById('ui-entities').textContent = dict.entities;
     document.getElementById('bioLink').textContent = dict.linkBtn;
 

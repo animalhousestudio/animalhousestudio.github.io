@@ -8,7 +8,6 @@ document.addEventListener('DOMContentLoaded', () => {
         it: {
             back: "< TORNA ALLA CASA",
             title: "OSSERVATORIO",
-            desc: "Dall'osservatorio si guardano le stelle.",
             entities: "ENTITÀ PRESENTI",
             linkBtn: "LINK",
             bios: {
@@ -22,7 +21,6 @@ document.addEventListener('DOMContentLoaded', () => {
         en: {
             back: "< BACK TO THE HOUSE",
             title: "OBSERVATORY",
-            desc: "From the observatory you look at the stars.",
             entities: "PRESENT ENTITIES",
             linkBtn: "LINK",
             bios: {
@@ -36,7 +34,6 @@ document.addEventListener('DOMContentLoaded', () => {
         fr: {
             back: "< RETOUR À LA MAISON",
             title: "OBSERVATOIRE",
-            desc: "Depuis l'observatoire on regarde les étoiles.",
             entities: "ENTITÉS PRÉSENTES",
             linkBtn: "LIEN",
             bios: {
@@ -55,7 +52,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.title = dict.title + " - Animal House";
     document.getElementById('ui-back').textContent = dict.back;
     document.getElementById('ui-title').textContent = dict.title;
-    document.getElementById('ui-desc').textContent = dict.desc;
     document.getElementById('ui-entities').textContent = dict.entities;
     document.getElementById('bioLink').textContent = dict.linkBtn;
 

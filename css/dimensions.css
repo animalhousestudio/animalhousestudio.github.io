@@ -33,11 +33,10 @@ html:not([data-dimensions-embedded]) #nav:has(.dimension-switcher--1d) > div {
     height: 3.5rem;
 }
 html:not([data-dimensions-embedded]) body:has(.dimension-switcher--1d) #casa { padding-top: calc(3.5rem + 32px); }
-html:not([data-dimensions-embedded]) body:has(.dimension-switcher--1d) #room-index { top: calc(3.5rem + 32px); }
 html:not([data-dimensions-embedded]) body:has(.dimension-switcher--1d) :is(#casa, #manifesto, #roster, #party, #contatto) {
     scroll-margin-top: calc(4.5rem + 32px);
 }
-html:not([data-dimensions-embedded]) body:has(.dimension-switcher--1d) .room { scroll-margin-top: calc(7.5rem + 32px); }
+html:not([data-dimensions-embedded]) body:has(.dimension-switcher--1d) .room { scroll-margin-top: calc(4.5rem + 32px); }
 
 /* Casa2D: keep the map and its existing toolbar independent. */
 .dimension-switcher--2d {

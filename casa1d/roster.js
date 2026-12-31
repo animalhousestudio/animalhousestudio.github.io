@@ -478,7 +478,7 @@ function artistCard(artist, delay, showPlayer) {
     card.append(profile);
 
     const body = h("div", "flex min-w-0 flex-1 flex-col gap-3");
-    body.append(h("h4", "text-lg uppercase tracking-wide", artist.name));
+    body.append(h("h3", "text-lg uppercase tracking-wide", artist.name));
     body.append(h("p", "text-sm leading-relaxed text-cream/80", artistBio(artist)));
 
     if (artist.link.startsWith("http")) body.append(linkIcon(artist.link));
@@ -504,86 +504,27 @@ function artistCard(artist, delay, showPlayer) {
 }
 
 function renderRooms(visibility) {
-    const index = document.getElementById("room-index");
     const rooms = document.getElementById("rooms");
-    const scroller = h("div", "room-index mx-auto flex max-w-6xl gap-6 overflow-x-auto px-5 py-3 text-xs uppercase tracking-[0.18em]");
     let shown = 0;
 
+    // One continuous roster: room pictures are visual interludes, not sections.
     ROOMS.forEach((room) => {
         const artists = room.artists.filter((artist) => !visibility.hiddenArtists.has(artist.id));
         if (!artists.length) return;
 
-        const text = roomText(room);
-        const anchor = h("a", "room-link shrink-0", text.name);
-        anchor.href = `#room-${room.id}`;
-        anchor.dataset.roomLink = room.id;
-        scroller.append(anchor);
-
-        const block = h("section", `room ${shown ? "border-t border-tan/25" : ""} py-14 md:py-16`);
-        shown += 1;
-        block.id = `room-${room.id}`;
-
-        const head = h("div", "grid items-end gap-6 md:grid-cols-[16rem_1fr]");
         const image = document.createElement("img");
+        image.id = `room-${room.id}`;
         image.src = IMG + room.image;
-        image.alt = text.name;
+        image.alt = roomText(room).name;
         image.loading = "lazy";
         image.decoding = "async";
-        image.className = "aspect-[4/3] w-full rounded-2xl border border-tan/40 object-cover";
-        const copy = h("div");
-        copy.append(h("h3", "text-3xl uppercase md:text-4xl", text.name));
-        copy.append(h("p", "mt-3 max-w-xl text-cream/80", text.desc));
-        head.append(image, copy);
+        image.className = "room aspect-[4/3] w-full max-w-sm self-center justify-self-center rounded-2xl object-cover";
+        rooms.append(image);
 
-        const grid = h("div", "mt-8 grid gap-5 md:grid-cols-2");
-        artists.forEach((artist, i) => {
-            grid.append(artistCard(artist, (i % 4) * 70, !visibility.hiddenPlayers.has(artist.id)));
+        artists.forEach((artist) => {
+            rooms.append(artistCard(artist, (shown++ % 4) * 70, !visibility.hiddenPlayers.has(artist.id)));
         });
-        block.append(head, grid);
-        rooms.append(block);
     });
-
-    index.append(scroller);
-    return scroller;
-}
-
-function watchRooms(scroller) {
-    const links = [...scroller.querySelectorAll("[data-room-link]")];
-    let currentId = "";
-    const setActive = (id) => {
-        if (id === currentId) return;
-        currentId = id;
-        links.forEach((link) => {
-            const on = link.dataset.roomLink === id;
-            link.classList.toggle("is-active", on);
-            if (on) link.setAttribute("aria-current", "true");
-            else link.removeAttribute("aria-current");
-        });
-        const current = links.find((link) => link.dataset.roomLink === id);
-        if (!current) return;
-        const start = scroller.scrollLeft;
-        const end = start + scroller.clientWidth;
-        const linkStart = current.offsetLeft;
-        const linkEnd = linkStart + current.offsetWidth;
-        if (linkStart < start || linkEnd > end) {
-            scroller.scrollTo({
-                left: linkStart - scroller.clientWidth / 2 + current.offsetWidth / 2,
-                behavior: "smooth"
-            });
-        }
-    };
-
-    const rooms = [...document.querySelectorAll(".room")];
-    const update = () => {
-        const marker = 160;
-        let id = rooms[0]?.id.replace("room-", "") || "";
-        rooms.forEach((room) => {
-            if (room.getBoundingClientRect().top <= marker) id = room.id.replace("room-", "");
-        });
-        if (id) setActive(id);
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
 }
 
 function watchReveals() {
@@ -631,11 +572,10 @@ function stickNav() {
 
 document.addEventListener("DOMContentLoaded", () => {
     loadVisibility().then((visibility) => {
-        const scroller = renderRooms(visibility);
+        renderRooms(visibility);
         document.querySelectorAll("#party iframe").forEach((video, index) => {
             video.src = `https://www.youtube-nocookie.com/embed/${YOUTUBE_IDS[index]}`;
         });
-        watchRooms(scroller);
         watchReveals();
         cyclePartyWord();
         stickNav();
