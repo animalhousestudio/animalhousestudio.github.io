@@ -40,7 +40,7 @@
         }
 
         #casa, #manifesto, #roster, #party, #contatto { scroll-margin-top: 4.5rem; }
-        .room { scroll-margin-top: 7.5rem; }
+        .room { scroll-margin-top: 4.5rem; }
 
         @keyframes logo-in {
             from { opacity: 0; transform: scale(0.86); }
@@ -86,11 +86,8 @@
             backdrop-filter: blur(12px);
         }
 
-        .room-index, .nav-scroll { scrollbar-width: none; }
-        .room-index::-webkit-scrollbar, .nav-scroll::-webkit-scrollbar { display: none; }
-        .room-link { color: #eaddcf; opacity: 0.7; }
-        .room-link:hover,
-        .room-link.is-active { color: #d65d0e; opacity: 1; }
+        .nav-scroll { scrollbar-width: none; }
+        .nav-scroll::-webkit-scrollbar { display: none; }
 
         .party-word {
             display: inline-block;
@@ -185,8 +182,7 @@
                 <p class="reveal text-xs uppercase tracking-[0.28em] text-orange">Roster</p>
                 <h2 class="reveal mt-4 max-w-3xl text-3xl uppercase leading-tight md:text-5xl">Projects in the house</h2>
             </div>
-            <div id="room-index" class="sticky top-14 z-30 mt-8 border-y border-tan/30 bg-night/90 backdrop-blur"></div>
-            <div id="rooms" class="mx-auto max-w-6xl px-5"></div>
+            <div id="rooms" class="mx-auto mt-8 grid max-w-6xl gap-5 px-5 md:grid-cols-2"></div>
         </section>
 
         <section id="party" class="bg-cream text-ink">
